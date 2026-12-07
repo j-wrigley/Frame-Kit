@@ -23,6 +23,10 @@ export interface RulerSliderProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   fineStep?: number;
   /** Alt+arrow and PageUp/PageDown increment. @default step * 10 */
   coarseStep?: number;
+  /** Response curve exponent. Above 1 gives small values (or values near
+   *  zero, for a range across zero) more of the track; the full range stays
+   *  reachable and keys still step in real units. @default 1 */
+  curve?: number;
   /** Called with the next numeric value. */
   onValueChange: (value: number) => void;
   /** Control height. @default 'md' */
@@ -46,6 +50,7 @@ export const RulerSlider = forwardRef<HTMLDivElement, RulerSliderProps>(function
     step = 1,
     fineStep,
     coarseStep,
+    curve = 1,
     onValueChange,
     size = 'md',
     showLabel = true,
@@ -59,7 +64,7 @@ export const RulerSlider = forwardRef<HTMLDivElement, RulerSliderProps>(function
   },
   ref
 ) {
-  const progress = valueProgress(value, min, max);
+  const progress = valueProgress(value, min, max, curve);
   const { onKeyDown, onPointerDown, onPointerMove } = useValueControl({
     value,
     min,
@@ -67,6 +72,7 @@ export const RulerSlider = forwardRef<HTMLDivElement, RulerSliderProps>(function
     step,
     fineStep,
     coarseStep,
+    curve,
     onValueChange,
     disabled,
   });

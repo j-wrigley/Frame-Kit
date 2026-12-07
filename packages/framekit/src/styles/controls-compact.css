@@ -1,0 +1,25 @@
+/* Compact controls for Frame (the default design).
+   Frame's controls are 30px. Put data-controls="compact" on a panel, section
+   or the root and every kit control inside shares the 24px row height:
+   medium fields (dropdowns, segmented switches, inputs, colour fields,
+   steppers, drag values) take the small height, and the rows that set their
+   own — checkbox rows, switch rows, disclosure headers — match them. Rulers
+   take their small track. It sizes controls only: Sidebar's `density` prop
+   (data-density) still owns panel spacing. Studio has its own densities, so
+   this rule stays out of its way. */
+:root:not([data-design='studio'])[data-controls='compact'],
+:root:not([data-design='studio']) [data-controls='compact'] {
+  --fk-control-h-md: var(--fk-control-h-sm);
+  --fk-segmented-option-h: 18px;
+  --fk-drag-value-h-md: var(--fk-control-h-sm);
+  --fk-drag-value-h-lg: var(--fk-control-h-sm);
+  --fk-color-field-h: var(--fk-control-h-sm);
+  --fk-checkbox-row-min-h: var(--fk-control-h-sm);
+  --fk-checkbox-row-pad-y: 2px;
+  --fk-toggle-row-compact-min-h: var(--fk-control-h-sm);
+  --fk-toggle-row-compact-pad-y: 2px;
+  --fk-disclosure-soft-trigger-h: var(--fk-control-h-sm);
+  --fk-disclosure-plain-trigger-h: var(--fk-control-h-sm);
+  --fk-ruler-slider-h-md: var(--fk-ruler-slider-h-sm, 26px);
+  --fk-ruler-slider-gap-md: var(--fk-ruler-slider-gap-sm, 6px);
+}

@@ -13,8 +13,18 @@
 | Studio   | `data-design="studio"`  | A pro design-tool look: 11px Inter at 450/550, filled borderless fields with values set left beside their prefix, plain rows on hairline sections, rounded menus whose highlighted item is solid blue (a step darker than the panels in dark), one blue for action and selection, thin Tabler line icons. |
 
 Studio has two densities: `compact` (24px controls, the default) and
-`comfortable` (28px), set with `data-density="comfortable"`. Frame has one
-density; the attribute does nothing there.
+`comfortable` (28px), set with `data-density="comfortable"`. Frame's controls
+are 30px; `data-controls="compact"` on the root, or on any panel or section,
+brings every kit control inside to one 24px row height: medium fields
+(dropdowns, segmented switches, inputs, colour fields, steppers, drag values)
+take the small height, checkbox rows, switch rows and disclosure headers match
+them, and rulers take their small track. Use it for dense inspectors where
+mixed controls should line up. It sizes controls only; Sidebar's `density`
+prop (`data-density`) still sets panel spacing.
+
+```html
+<section data-controls="compact">…</section>
+```
 
 ## Switching
 

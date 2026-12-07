@@ -6,6 +6,7 @@ import {
   EyeOpenIcon,
   ImageIcon,
   LayerRow,
+  LayersIcon,
   TextIcon,
   TrashIcon,
   VideoIcon,
@@ -16,6 +17,12 @@ const LAYERS = [
   { id: 'hero', label: 'Hero image', meta: '1920 × 1080', icon: <ImageIcon /> },
   { id: 'caption', label: 'Caption overlay', meta: 'Text', icon: <TextIcon /> },
   { id: 'cutaway', label: 'B-roll cutaway', meta: '00:08', icon: <VideoIcon /> },
+];
+
+const STACK_MEDIA = [
+  { id: 'photo-1', label: 'Photo 1' },
+  { id: 'photo-2', label: 'Photo 2' },
+  { id: 'photo-3', label: 'Photo 3' },
 ];
 
 const PRESETS = [
@@ -33,6 +40,24 @@ export function LayerRows() {
     cutaway: false,
   });
   const [lastAction, setLastAction] = useState('Hero image selected');
+  const [stackOpen, setStackOpen] = useState(true);
+  const [stackSelected, setStackSelected] = useState('photo-2');
+  const [stackVisible, setStackVisible] = useState<Record<string, boolean>>({
+    headline: true,
+    'photo-1': true,
+    'photo-2': true,
+    'photo-3': false,
+  });
+  const stackEye = (id: string, label: string) => {
+    const visible = stackVisible[id];
+    return {
+      id: 'visibility',
+      label: `${visible ? 'Hide' : 'Show'} ${label}`,
+      icon: visible ? <EyeOpenIcon /> : <EyeClosedIcon />,
+      pinned: !visible,
+      onSelect: () => setStackVisible((current) => ({ ...current, [id]: !visible })),
+    };
+  };
 
   const toggleVisibility = (id: string, label: string) => {
     const nextVisible = !visibleLayers[id];
@@ -150,6 +175,52 @@ export function LayerRows() {
           A preset row omits <code>icon</code>; its metadata still uses the compact mono treatment
           so scanning remains consistent with the layer variation.
         </p>
+      </Section>
+
+      <Section title="Compact nested stack">
+        <p className="section-intro">
+          <code>size="sm"</code> gives a 28px row for dense layer stacks. A disclosure arrow opens
+          a row's contents, <code>depth</code> indents them, and <code>reserveDisclosure</code>{' '}
+          keeps plain rows aligned with it. A pinned eye stays on a hidden layer.
+        </p>
+        <div className="demo">
+          <div className="layer-row-showcase" aria-label="Compact layer stack">
+            <LayerRow
+              size="sm"
+              reserveDisclosure
+              label="Headline"
+              icon={<TextIcon />}
+              selected={stackSelected === 'headline'}
+              onSelect={() => setStackSelected('headline')}
+              actions={[stackEye('headline', 'Headline')]}
+            />
+            <LayerRow
+              size="sm"
+              expanded={stackOpen}
+              onExpandedChange={setStackOpen}
+              expandLabel="Show the template's media"
+              label="Template"
+              meta={String(STACK_MEDIA.length)}
+              icon={<LayersIcon />}
+              selected={stackSelected === 'template'}
+              onSelect={() => setStackSelected('template')}
+            />
+            {stackOpen &&
+              STACK_MEDIA.map((item) => (
+                <LayerRow
+                  key={item.id}
+                  size="sm"
+                  depth={1}
+                  reserveDisclosure
+                  label={item.label}
+                  icon={<ImageIcon />}
+                  selected={stackSelected === item.id}
+                  onSelect={() => setStackSelected(item.id)}
+                  actions={[stackEye(item.id, item.label)]}
+                />
+              ))}
+          </div>
+        </div>
       </Section>
 
       <Section title="Keep the hierarchy quiet">

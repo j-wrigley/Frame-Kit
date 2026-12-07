@@ -58,6 +58,9 @@
 @import './components/color-picker.css';
 @import './components/toolbar.css';
 
+/* Compact controls for Frame: data-controls="compact" on any element. */
+@import './controls-compact.css';
+
 /* Designs — whole alternative looks, switched by data-design on the root.
    After the components: a design overrides their :root tokens. */
 @import './designs/studio.css';

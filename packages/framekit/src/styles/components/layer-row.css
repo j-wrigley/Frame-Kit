@@ -49,6 +49,23 @@
    --fk-layer-row-action-danger-text-hover: var(--fk-danger-text)
    --fk-layer-row-action-danger-bg-hover: var(--fk-danger-subtle)
    --fk-layer-row-action-danger-outline: var(--fk-danger)
+   --fk-layer-row-indent: 16px
+   --fk-layer-row-disclosure-size: 16px
+   --fk-layer-row-disclosure-pad: 4px
+   --fk-layer-row-disclosure-icon: var(--fk-icon-xs)
+   --fk-layer-row-disclosure-text: var(--fk-text-tertiary)
+   --fk-layer-row-disclosure-text-hover: var(--fk-text-primary)
+   --fk-layer-row-sm-min-h: 28px
+   --fk-layer-row-sm-primary-min-h: 26px
+   --fk-layer-row-sm-primary-gap: 6px
+   --fk-layer-row-sm-primary-pad-start: var(--fk-space-2)
+   --fk-layer-row-sm-label-size: var(--fk-fs-1)
+   --fk-layer-row-sm-icon-size: var(--fk-icon-md)
+   --fk-layer-row-sm-action-size: 22px
+   --fk-layer-row-sm-action-icon: var(--fk-icon-sm)
+   --fk-layer-row-drop-color: var(--fk-accent)
+   --fk-layer-row-drop-width: 2px
+   --fk-layer-row-dragging-opacity: 0.4
    --fk-layer-row-duration: var(--fk-duration-fast)
    --fk-layer-row-ease: var(--fk-ease)
  */
@@ -59,6 +76,8 @@
   align-items: center;
   min-width: 0;
   min-height: var(--fk-layer-row-min-h, 36px);
+  /* Nesting indents inside the row, so hover and selection keep the full width. */
+  padding-left: calc(var(--fk-layer-row-depth, 0) * var(--fk-layer-row-indent, 16px));
   color: var(--fk-layer-row-text, var(--fk-text-secondary));
   background: transparent;
   border: var(--fk-layer-row-border-width, var(--fk-border-width)) solid transparent;
@@ -158,17 +177,19 @@
   align-items: center;
   gap: var(--fk-layer-row-actions-gap, 2px);
   padding-right: var(--fk-layer-row-actions-pad-end, 4px);
+}
+
+/* Actions wait for hover, focus, or selection; a pinned one always shows and
+   keeps its place, since the hidden ones still hold theirs. */
+.fk-layer-row__action:not([data-pinned]) {
   pointer-events: none;
   opacity: 0;
   transform: translateX(var(--fk-layer-row-actions-shift, 2px));
-  transition:
-    opacity var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease)),
-    transform var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease));
 }
 
-.fk-layer-row:hover .fk-layer-row__actions,
-.fk-layer-row:focus-within .fk-layer-row__actions,
-.fk-layer-row[data-selected] .fk-layer-row__actions {
+.fk-layer-row:hover .fk-layer-row__action,
+.fk-layer-row:focus-within .fk-layer-row__action,
+.fk-layer-row[data-selected] .fk-layer-row__action {
   pointer-events: auto;
   opacity: 1;
   transform: translateX(0);
@@ -189,7 +210,9 @@
   transition:
     color var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease)),
     background var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease)),
-    border-color var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease));
+    border-color var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease)),
+    opacity var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease)),
+    transform var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease));
 }
 
 .fk-layer-row__action svg {
@@ -221,6 +244,121 @@
   outline-color: var(--fk-layer-row-action-danger-outline, var(--fk-danger));
 }
 
+/* Disclosure: a 16px arrow slot ahead of the primary control. Rows with
+   nothing inside can reserve the slot so icons line up down the list. */
+.fk-layer-row[data-disclosure] {
+  grid-template-columns: var(--fk-layer-row-disclosure-size, 16px) minmax(0, 1fr) auto;
+  padding-left: calc(
+    var(--fk-layer-row-disclosure-pad, 4px) +
+      var(--fk-layer-row-depth, 0) * var(--fk-layer-row-indent, 16px)
+  );
+}
+
+.fk-layer-row[data-disclosure] .fk-layer-row__primary {
+  padding-left: var(--fk-layer-row-disclosure-pad, 4px);
+}
+
+.fk-layer-row__disclosure {
+  display: grid;
+  width: var(--fk-layer-row-disclosure-size, 16px);
+  height: var(--fk-layer-row-disclosure-size, 16px);
+  place-items: center;
+  padding: 0;
+  color: var(--fk-layer-row-disclosure-text, var(--fk-text-tertiary));
+  background: transparent;
+  border: 0;
+  border-radius: var(--fk-radius-xs);
+}
+
+button.fk-layer-row__disclosure {
+  cursor: pointer;
+}
+
+button.fk-layer-row__disclosure:hover:not(:disabled) {
+  color: var(--fk-layer-row-disclosure-text-hover, var(--fk-text-primary));
+}
+
+button.fk-layer-row__disclosure:focus-visible {
+  outline: var(--fk-focus-outline);
+  outline-offset: 0;
+}
+
+.fk-layer-row__disclosure svg {
+  width: var(--fk-layer-row-disclosure-icon, var(--fk-icon-xs));
+  height: var(--fk-layer-row-disclosure-icon, var(--fk-icon-xs));
+  transition: transform var(--fk-layer-row-duration, var(--fk-duration-fast)) var(--fk-layer-row-ease, var(--fk-ease));
+}
+
+.fk-layer-row__disclosure[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+/* Small: the 28px row for dense layer stacks. Hover is a fill alone; a border
+   on every row of a tight list reads as noise. */
+.fk-layer-row--sm {
+  min-height: var(--fk-layer-row-sm-min-h, 28px);
+}
+
+.fk-layer-row--sm:not([data-disabled]):hover,
+.fk-layer-row--sm:focus-within {
+  border-color: transparent;
+}
+
+.fk-layer-row--sm .fk-layer-row__primary {
+  min-height: var(--fk-layer-row-sm-primary-min-h, 26px);
+  gap: var(--fk-layer-row-sm-primary-gap, 6px);
+  padding: 0 var(--fk-layer-row-primary-pad-end, 7px) 0 var(--fk-layer-row-sm-primary-pad-start, var(--fk-space-2));
+}
+
+.fk-layer-row--sm .fk-layer-row__label {
+  font-size: var(--fk-layer-row-sm-label-size, var(--fk-fs-1));
+}
+
+.fk-layer-row--sm .fk-layer-row__icon svg {
+  width: var(--fk-layer-row-sm-icon-size, var(--fk-icon-md));
+  height: var(--fk-layer-row-sm-icon-size, var(--fk-icon-md));
+}
+
+.fk-layer-row--sm .fk-layer-row__action {
+  width: var(--fk-layer-row-sm-action-size, 22px);
+  height: var(--fk-layer-row-sm-action-size, 22px);
+}
+
+.fk-layer-row--sm .fk-layer-row__action svg {
+  width: var(--fk-layer-row-sm-action-icon, var(--fk-icon-sm));
+  height: var(--fk-layer-row-sm-action-icon, var(--fk-icon-sm));
+}
+
+/* Reordering: a line where the dragged row will land, drawn in the gap above
+   or below this row and indented with it. */
+.fk-layer-row[data-drop] {
+  position: relative;
+}
+
+.fk-layer-row[data-drop]::after {
+  position: absolute;
+  right: 0;
+  left: calc(var(--fk-layer-row-depth, 0) * var(--fk-layer-row-indent, 16px));
+  z-index: 1;
+  height: var(--fk-layer-row-drop-width, 2px);
+  pointer-events: none;
+  content: '';
+  background: var(--fk-layer-row-drop-color, var(--fk-accent));
+  border-radius: 1px;
+}
+
+.fk-layer-row[data-drop='before']::after {
+  top: calc(-1 * var(--fk-layer-row-drop-width, 2px) - 1px);
+}
+
+.fk-layer-row[data-drop='after']::after {
+  bottom: calc(-1 * var(--fk-layer-row-drop-width, 2px) - 1px);
+}
+
+.fk-layer-row[data-dragging] {
+  opacity: var(--fk-layer-row-dragging-opacity, 0.4);
+}
+
 .fk-layer-row[data-disabled] .fk-layer-row__icon,
 .fk-layer-row[data-disabled] .fk-layer-row__label,
 .fk-layer-row[data-disabled] .fk-layer-row__meta,
@@ -234,8 +372,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fk-layer-row,
-  .fk-layer-row__actions,
-  .fk-layer-row__action {
+  .fk-layer-row__action,
+  .fk-layer-row__disclosure svg {
     transition: none;
   }
 }
@@ -245,8 +383,13 @@
     border-color: Highlight;
   }
 
+  .fk-layer-row[data-drop]::after {
+    background: Highlight;
+  }
+
   .fk-layer-row__primary:focus-visible,
-  .fk-layer-row__action:focus-visible {
+  .fk-layer-row__action:focus-visible,
+  button.fk-layer-row__disclosure:focus-visible {
     outline: 1px solid Highlight;
   }
 }

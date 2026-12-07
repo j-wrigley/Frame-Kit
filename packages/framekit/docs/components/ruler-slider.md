@@ -40,6 +40,7 @@ while adjusting.
 | `min` / `max` / `step` | `number`                    | `0` / `100` / `1` | Bounds and normal pointer/arrow increment.                    |
 | `fineStep`             | `number`                    | `step / 10`       | Increment used by Shift+Arrow.                                |
 | `coarseStep`           | `number`                    | `step * 10`       | Increment used by Alt+Arrow and Page keys.                    |
+| `curve`                | `number`                    | `1`               | Response curve exponent. Above 1 gives small values (or values near zero, for a range across zero) more travel without narrowing the range. |
 | `size`                 | `'sm' \| 'md' \| 'lg'`      | `'md'`            | Ruler height and thumb scale.                                 |
 | `showLabel`            | `boolean`                   | `true`            | Hides the visual header while retaining the accessible label. |
 | `formatValue`          | `(value: number) => string` | `String`          | Formats the visible and accessible value.                     |
@@ -50,6 +51,7 @@ Forwards rest props and `className` to the root.
 
 - The interactive area uses `role="slider"` with complete min, max, now, and text value attributes.
 - Arrow keys use `step`; Shift+Arrow uses `fineStep`; Alt+Arrow and Page Up/Down use `coarseStep`.
+- With `curve`, the pointer follows the curve while the keys still step in real units, so a curved slider stays precise from the keyboard.
 - Home and End jump to the declared range boundaries.
 - Drag anywhere on the scale to set the value directly.
 

@@ -42,6 +42,7 @@ visual references.
 | `onValueChange`           | `(value: number) => void`                 | —                         | Receives the next numeric value.                                            |
 | `min` / `max` / `step`    | `number`                                  | `0` / `100` / `1`         | Bounds and normal increment.                                                |
 | `fineStep` / `coarseStep` | `number`                                  | `step / 10` / `step * 10` | Precision increments for keyboard adjustment.                               |
+| `curve`                   | `number`                                  | `1`                       | Response curve exponent. Above 1 gives small values (or values near zero) more travel; the full range stays reachable. |
 | `variant`                 | `'fill' \| 'bipolar' \| 'bare'`           | `'fill'`                  | Progress fill, zero-centered fill, or quiet row treatment.                  |
 | `decoration`              | `'none' \| 'handle' \| 'ticks' \| 'zero'` | `'none'`                  | Optional active-edge handle, measurement ticks, or zero reference.          |
 | `resetValue`              | `number`                                  | —                         | Value restored with double click; omit to disable reset.                    |
