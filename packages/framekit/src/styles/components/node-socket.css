@@ -8,6 +8,31 @@
    reads under a grey (graphite) accent, where colour alone cannot.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-node-socket-glyph-size: 8px
+   --fk-node-socket-glyph-stroke: 1.5px
+   --fk-node-socket-glyph-corner: 1.5px
+   --fk-node-socket-glyph-dot: 2px
+   --fk-node-socket-hit-size: 12px
+   --fk-node-socket-radius: var(--fk-radius-xs)
+   --fk-node-socket-fill: var(--fk-bg-raised)
+   --fk-node-socket-gap: 1.5px
+   --fk-node-socket-ring-width: 1.5px
+   --fk-node-socket-text: var(--fk-text-tertiary)
+   --fk-node-socket-text-active: var(--fk-accent)
+   --fk-node-socket-text-disabled: var(--fk-text-disabled)
+   --fk-node-socket-ring-active: var(--fk-accent)
+   --fk-node-socket-ring-hint: rgba(var(--fk-accent-rgb), 0.6)
+   --fk-node-socket-tint-amount: 40%
+   --fk-node-socket-scale-target: 1.2
+   --fk-node-socket-opacity-incompatible: 0.3
+   --fk-node-socket-focus-offset: 3px
+   --fk-node-socket-duration: var(--fk-duration-fast)
+   --fk-node-socket-ease: var(--fk-ease)
+ */
+
 .fk-node-socket {
   /* A zoomable canvas sets --fk-node-socket-zoom (its scale) ONCE on its
      workspace, and every glyph inside keeps a 7px minimum ON SCREEN, so the
@@ -22,8 +47,8 @@
      on the card edge); the row makes room on its label side instead
      (node-row.css), so the grown glyph and ring never crowd the label. */
   --fk-node-socket-grow: clamp(1, calc(0.875 / var(--fk-node-socket-zoom, 1)), 2.5);
-  --fk-node-socket-size: calc(8px * var(--fk-node-socket-grow));
-  --fk-node-socket-stroke: calc(1.5px * var(--fk-node-socket-grow));
+  --fk-node-socket-size: calc(var(--fk-node-socket-glyph-size, 8px) * var(--fk-node-socket-grow));
+  --fk-node-socket-stroke: calc(var(--fk-node-socket-glyph-stroke, 1.5px) * var(--fk-node-socket-grow));
   --fk-node-socket-ring: transparent;
 
   position: relative;
@@ -33,16 +58,16 @@
   box-sizing: border-box;
   /* The hit pad is inherited, not declared here, so a canvas can grow every
      socket's target at low zoom from one property on its workspace. */
-  width: var(--fk-node-socket-hit, 12px);
-  height: var(--fk-node-socket-hit, 12px);
+  width: var(--fk-node-socket-hit, var(--fk-node-socket-hit-size, 12px));
+  height: var(--fk-node-socket-hit, var(--fk-node-socket-hit-size, 12px));
   margin: 0;
   padding: 0;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-node-socket-text, var(--fk-text-tertiary));
   font: inherit;
   line-height: 0;
   background: transparent;
   border: 0;
-  border-radius: var(--fk-radius-xs);
+  border-radius: var(--fk-node-socket-radius, var(--fk-radius-xs));
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -59,19 +84,21 @@ button.fk-node-socket {
   height: var(--fk-node-socket-size);
   /* Filled with the card surface so a wire running behind never shows
      through an open socket. Override where sockets sit on another surface. */
-  background: var(--fk-node-socket-surface, var(--fk-bg-raised));
+  background: var(--fk-node-socket-surface, var(--fk-node-socket-fill, var(--fk-bg-raised)));
   border: var(--fk-node-socket-stroke) solid currentColor;
   border-radius: 50%;
   /* Gap then ring: the state ring stays readable against a filled glyph.
      The gap is a fixed 1.5px; the ring outside it grows with the glyph. */
   box-shadow:
-    0 0 0 1.5px var(--fk-node-socket-surface, var(--fk-bg-raised)),
-    0 0 0 calc(1.5px + 1.5px * var(--fk-node-socket-grow)) var(--fk-node-socket-ring);
+    0 0 0 var(--fk-node-socket-gap, 1.5px) var(--fk-node-socket-surface, var(--fk-node-socket-fill, var(--fk-bg-raised))),
+    0 0 0
+      calc(var(--fk-node-socket-gap, 1.5px) + var(--fk-node-socket-ring-width, 1.5px) * var(--fk-node-socket-grow))
+      var(--fk-node-socket-ring);
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease),
-    box-shadow var(--fk-duration-fast) var(--fk-ease),
-    transform var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-node-socket-duration, var(--fk-duration-fast)) var(--fk-node-socket-ease, var(--fk-ease)),
+    background var(--fk-node-socket-duration, var(--fk-duration-fast)) var(--fk-node-socket-ease, var(--fk-ease)),
+    box-shadow var(--fk-node-socket-duration, var(--fk-duration-fast)) var(--fk-node-socket-ease, var(--fk-ease)),
+    transform var(--fk-node-socket-duration, var(--fk-duration-fast)) var(--fk-node-socket-ease, var(--fk-ease));
 }
 
 /* The inner mark of the two compound glyphs. currentColor, so it follows
@@ -87,12 +114,12 @@ button.fk-node-socket {
 
 .fk-node-socket[data-lane='pixels'] .fk-node-socket__glyph,
 .fk-node-socket[data-lane='mask'] .fk-node-socket__glyph {
-  border-radius: calc(1.5px * var(--fk-node-socket-grow));
+  border-radius: calc(var(--fk-node-socket-glyph-corner, 1.5px) * var(--fk-node-socket-grow));
 }
 
 /* Element: a ring with a 2px centre dot (grown with the glyph). */
 .fk-node-socket[data-lane='element'] .fk-node-socket__glyph::after {
-  --fk-node-socket-dot: calc(2px * var(--fk-node-socket-grow));
+  --fk-node-socket-dot: calc(var(--fk-node-socket-glyph-dot, 2px) * var(--fk-node-socket-grow));
 
   top: 50%;
   left: 50%;
@@ -114,7 +141,7 @@ button.fk-node-socket {
 
 .fk-node-socket[data-connected],
 .fk-node-socket[data-state='source'] {
-  color: var(--fk-accent);
+  color: var(--fk-node-socket-text-active, var(--fk-accent));
 }
 
 /* Only the single-mark glyphs fill solid; the compound glyphs keep their
@@ -135,24 +162,24 @@ button.fk-node-socket {
   .fk-node-socket__glyph {
   background: color-mix(
     in srgb,
-    currentColor 40%,
-    var(--fk-node-socket-surface, var(--fk-bg-raised))
+    currentColor var(--fk-node-socket-tint-amount, 40%),
+    var(--fk-node-socket-surface, var(--fk-node-socket-fill, var(--fk-bg-raised)))
   );
 }
 
 button.fk-node-socket:hover:not(:disabled) {
-  --fk-node-socket-ring: var(--fk-accent);
+  --fk-node-socket-ring: var(--fk-node-socket-ring-active, var(--fk-accent));
 
-  color: var(--fk-accent);
+  color: var(--fk-node-socket-text-active, var(--fk-accent));
 }
 
 .fk-node-socket[data-state='compatible'],
 .fk-node-socket[data-state='source'] {
-  --fk-node-socket-ring: var(--fk-accent);
+  --fk-node-socket-ring: var(--fk-node-socket-ring-active, var(--fk-accent));
 }
 
 .fk-node-socket[data-state='compatible'] {
-  color: var(--fk-accent);
+  color: var(--fk-node-socket-text-active, var(--fk-accent));
 }
 
 /* A preview of a legal partner before any drag starts: present, but
@@ -161,16 +188,16 @@ button.fk-node-socket:hover:not(:disabled) {
    a canvas without re-rendering a single socket. A live drag state wins. */
 .fk-node-socket[data-state='hint'],
 .fk-node-socket[data-compat='hint']:not([data-state]) {
-  --fk-node-socket-ring: rgba(var(--fk-accent-rgb), 0.6);
+  --fk-node-socket-ring: var(--fk-node-socket-ring-hint, rgba(var(--fk-accent-rgb), 0.6));
 }
 
 /* The live drop target under the pointer. */
 button.fk-node-socket[data-state='compatible']:hover .fk-node-socket__glyph {
-  transform: scale(1.2);
+  transform: scale(var(--fk-node-socket-scale-target, 1.2));
 }
 
 .fk-node-socket[data-state='incompatible'] {
-  opacity: 0.3;
+  opacity: var(--fk-node-socket-opacity-incompatible, 0.3);
 }
 
 /* An illegal socket never lights up because the pointer passes over it. */
@@ -181,15 +208,15 @@ button.fk-node-socket[data-state='incompatible'] {
 button.fk-node-socket[data-state='incompatible']:hover {
   --fk-node-socket-ring: transparent;
 
-  color: var(--fk-text-tertiary);
+  color: var(--fk-node-socket-text, var(--fk-text-tertiary));
 }
 
 button.fk-node-socket[data-connected][data-state='incompatible']:hover {
-  color: var(--fk-accent);
+  color: var(--fk-node-socket-text-active, var(--fk-accent));
 }
 
 button.fk-node-socket:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-node-socket-text-disabled, var(--fk-text-disabled));
   cursor: default;
 }
 
@@ -199,7 +226,7 @@ button.fk-node-socket:focus-visible {
 
 button.fk-node-socket:focus-visible .fk-node-socket__glyph {
   outline: var(--fk-focus-outline);
-  outline-offset: 3px;
+  outline-offset: var(--fk-node-socket-focus-offset, 3px);
 }
 
 @media (prefers-reduced-motion: reduce) {

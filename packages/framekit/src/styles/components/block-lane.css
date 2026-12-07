@@ -1,0 +1,333 @@
+/* ─────────────────────────────────────────────────────────────
+   Frame Kit — Block lane
+   Row-scale blocks for multi-track timelines: things that happen
+   for a while, beside keyframes on the same ruler. Sized like the
+   compact video timeline's clips; soft, rounded and quiet until
+   hovered or selected.
+   ───────────────────────────────────────────────────────────── */
+
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-block-lane-inset: 4px
+   --fk-block-lane-radius: var(--fk-radius-md)
+   --fk-block-lane-bg: var(--fk-bg-raised)
+   --fk-block-lane-bg-hover: color-mix(in srgb, var(--fk-bg-raised) 92%, var(--fk-text-primary))
+   --fk-block-lane-border: color-mix(in srgb, var(--fk-text-primary) 12%, transparent)
+   --fk-block-lane-border-hover: color-mix(in srgb, var(--fk-text-primary) 22%, transparent)
+   --fk-block-lane-ring-active: var(--fk-accent)
+   --fk-block-lane-bg-active: color-mix(in srgb, var(--fk-bg-raised) 90%, var(--fk-accent))
+   --fk-block-lane-shadow-dragging: 0 4px 14px rgba(18, 18, 23, 0.14), 0 1px 3px rgba(18, 18, 23, 0.08)
+   --fk-block-lane-label: var(--fk-text-primary)
+   --fk-block-lane-meta: var(--fk-text-tertiary)
+   --fk-block-lane-meta-live: var(--fk-text-primary)
+   --fk-block-lane-icon: var(--fk-text-tertiary)
+   --fk-block-lane-icon-active: var(--fk-text-primary)
+   --fk-block-lane-font-size: var(--fk-fs-1)
+   --fk-block-lane-meta-size: var(--fk-fs-0)
+   --fk-block-lane-pad-x: 10px
+   --fk-block-lane-ramp: color-mix(in srgb, var(--fk-text-primary) 5%, transparent)
+   --fk-block-lane-ramp-curve: color-mix(in srgb, var(--fk-text-primary) 28%, transparent)
+   --fk-block-lane-ramp-active: color-mix(in srgb, var(--fk-accent) 9%, transparent)
+   --fk-block-lane-ramp-curve-active: color-mix(in srgb, var(--fk-accent) 55%, transparent)
+   --fk-block-lane-ramp-curve-w: 1.25px
+   --fk-block-lane-trim: 10px
+   --fk-block-lane-trim-w: 3px
+   --fk-block-lane-trim-color: color-mix(in srgb, var(--fk-accent) 70%, transparent)
+   --fk-block-lane-trim-color-active: var(--fk-accent)
+   --fk-block-lane-ramp-handle-w: 4px
+   --fk-block-lane-ramp-handle-h: 14px
+   --fk-block-lane-ramp-handle-bg: var(--fk-bg-raised)
+   --fk-block-lane-ramp-handle-border: color-mix(in srgb, var(--fk-text-primary) 26%, transparent)
+   --fk-block-lane-ramp-handle-shadow: 0 1px 2px rgba(18, 18, 23, 0.16)
+   --fk-block-lane-ramp-handle-active: var(--fk-accent)
+   --fk-block-lane-duration: 140ms
+ */
+
+.fk-block-lane {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.fk-block-lane__block {
+  position: absolute;
+  min-width: 2px;
+  box-sizing: border-box;
+  padding: var(--fk-block-lane-inset, 4px) 0;
+}
+
+.fk-block-lane__block:hover,
+.fk-block-lane__block[data-active],
+.fk-block-lane__block[data-selected],
+.fk-block-lane__block[data-dragging] {
+  z-index: 1;
+}
+
+.fk-block-lane__body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  /* The block's own colour, shared with the words' backing. */
+  --fk-block-lane-surface: var(--fk-block-lane-bg, var(--fk-bg-raised));
+  /* The words never move: always left-aligned; ramps draw behind them. */
+  padding: 0 var(--fk-block-lane-pad-x, 10px);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--fk-block-lane-radius, var(--fk-radius-md));
+  outline: none;
+  background: var(--fk-block-lane-surface);
+  /* The edge is an inset ring, so selection can thicken it without the
+     block shifting or doubling up with a focus outline. */
+  box-shadow: inset 0 0 0 1px var(--fk-block-lane-border, color-mix(in srgb, var(--fk-text-primary) 12%, transparent));
+  color: var(--fk-block-lane-label, var(--fk-text-primary));
+  font: inherit;
+  text-align: left;
+  cursor: grab;
+  transition:
+    box-shadow var(--fk-block-lane-duration, 140ms) ease,
+    background var(--fk-block-lane-duration, 140ms) ease;
+}
+
+.fk-block-lane__body:hover {
+  --fk-block-lane-surface: var(--fk-block-lane-bg-hover, color-mix(in srgb, var(--fk-bg-raised) 92%, var(--fk-text-primary)));
+  box-shadow: inset 0 0 0 1px var(--fk-block-lane-border-hover, color-mix(in srgb, var(--fk-text-primary) 22%, transparent));
+}
+
+.fk-block-lane__body:focus-visible,
+.fk-block-lane__block[data-active] .fk-block-lane__body,
+.fk-block-lane__block[data-selected] .fk-block-lane__body {
+  --fk-block-lane-surface: var(--fk-block-lane-bg-active, color-mix(in srgb, var(--fk-bg-raised) 90%, var(--fk-accent)));
+  box-shadow: inset 0 0 0 1.5px var(--fk-block-lane-ring-active, var(--fk-accent));
+}
+
+.fk-block-lane__block[data-dragging] .fk-block-lane__body {
+  cursor: grabbing;
+  box-shadow:
+    inset 0 0 0 1.5px var(--fk-block-lane-ring-active, var(--fk-accent)),
+    var(--fk-block-lane-shadow-dragging, 0 4px 14px rgba(18, 18, 23, 0.14), 0 1px 3px rgba(18, 18, 23, 0.08));
+}
+
+/* Driven elsewhere: a dashed outline, and it cannot be dragged. */
+.fk-block-lane__block[data-locked] .fk-block-lane__body {
+  --fk-block-lane-surface: transparent;
+  box-shadow: none;
+  outline: 1px dashed var(--fk-block-lane-border-hover, color-mix(in srgb, var(--fk-text-primary) 22%, transparent));
+  outline-offset: -1px;
+  cursor: default;
+}
+
+/* Icon and words, always in the same place; ramps draw behind them. */
+.fk-block-lane__chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.fk-block-lane__icon {
+  display: inline-flex;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--fk-block-lane-icon, var(--fk-text-tertiary));
+  transition: color var(--fk-block-lane-duration, 140ms) ease;
+}
+
+.fk-block-lane__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fk-block-lane__block[data-active] .fk-block-lane__icon,
+.fk-block-lane__block[data-selected] .fk-block-lane__icon {
+  color: var(--fk-block-lane-icon-active, var(--fk-text-primary));
+}
+
+/* Name over a quiet detail line, as the video timeline's clips. */
+.fk-block-lane__copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fk-block-lane__label,
+.fk-block-lane__meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fk-block-lane__label {
+  font-size: var(--fk-block-lane-font-size, var(--fk-fs-1));
+  font-weight: var(--fk-fw-medium, 500);
+  line-height: 1.1;
+}
+
+.fk-block-lane__meta {
+  color: var(--fk-block-lane-meta, var(--fk-text-tertiary));
+  font-size: var(--fk-block-lane-meta-size, var(--fk-fs-0));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+/* While dragging: the exact times it lands on. */
+.fk-block-lane__meta[data-live] {
+  color: var(--fk-block-lane-meta-live, var(--fk-text-primary));
+}
+
+/* Entrance and exit: a soft tint under a smooth ease curve, rising from
+   the start or settling to the end; clipped by the block's rounded edge. */
+.fk-block-lane__ramp {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fk-block-lane__ramp[data-side='in'] {
+  left: 0;
+}
+
+.fk-block-lane__ramp[data-side='out'] {
+  right: 0;
+}
+
+.fk-block-lane__ramp-area {
+  fill: var(--fk-block-lane-ramp, color-mix(in srgb, var(--fk-text-primary) 5%, transparent));
+  transition: fill var(--fk-block-lane-duration, 140ms) ease;
+}
+
+.fk-block-lane__ramp-curve {
+  fill: none;
+  stroke: var(--fk-block-lane-ramp-curve, color-mix(in srgb, var(--fk-text-primary) 28%, transparent));
+  stroke-width: var(--fk-block-lane-ramp-curve-w, 1.25px);
+  stroke-linecap: round;
+  transition: stroke var(--fk-block-lane-duration, 140ms) ease;
+}
+
+.fk-block-lane__block[data-active] .fk-block-lane__ramp-area,
+.fk-block-lane__block[data-selected] .fk-block-lane__ramp-area {
+  fill: var(--fk-block-lane-ramp-active, color-mix(in srgb, var(--fk-accent) 9%, transparent));
+}
+
+.fk-block-lane__block[data-active] .fk-block-lane__ramp-curve,
+.fk-block-lane__block[data-selected] .fk-block-lane__ramp-curve {
+  stroke: var(--fk-block-lane-ramp-curve-active, color-mix(in srgb, var(--fk-accent) 55%, transparent));
+}
+
+/* Trim handles: a hit area at each end; a rounded accent cap runs down the
+   very edge on hover and when selected, firmer while dragged. */
+.fk-block-lane__trim {
+  position: absolute;
+  z-index: 2;
+  top: var(--fk-block-lane-inset, 4px);
+  bottom: var(--fk-block-lane-inset, 4px);
+  width: var(--fk-block-lane-trim, 10px);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.fk-block-lane__trim[data-side='start'] {
+  left: 0;
+}
+
+.fk-block-lane__trim[data-side='end'] {
+  right: 0;
+}
+
+.fk-block-lane__trim::before {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  width: var(--fk-block-lane-trim-w, 3px);
+  border-radius: 999px;
+  background: var(--fk-block-lane-trim-color, color-mix(in srgb, var(--fk-accent) 70%, transparent));
+  content: '';
+  opacity: 0;
+  transition:
+    opacity var(--fk-block-lane-duration, 140ms) ease,
+    background var(--fk-block-lane-duration, 140ms) ease;
+}
+
+.fk-block-lane__trim[data-side='start']::before {
+  left: 3px;
+}
+
+.fk-block-lane__trim[data-side='end']::before {
+  right: 3px;
+}
+
+.fk-block-lane__block:hover .fk-block-lane__trim::before,
+.fk-block-lane__block[data-active] .fk-block-lane__trim::before,
+.fk-block-lane__block[data-selected] .fk-block-lane__trim::before {
+  opacity: 1;
+}
+
+.fk-block-lane__trim:hover::before,
+.fk-block-lane__trim[data-dragging]::before {
+  background: var(--fk-block-lane-trim-color-active, var(--fk-accent));
+}
+
+/* Ramp handles: a small white pill where each ramp ends — drag it to
+   lengthen or shorten the entrance or exit. Shown on hover and when
+   selected; it takes the accent while hovered or dragged. */
+.fk-block-lane__ramp-handle {
+  position: absolute;
+  z-index: 3;
+  top: var(--fk-block-lane-inset, 4px);
+  bottom: var(--fk-block-lane-inset, 4px);
+  width: 8px;
+  cursor: ew-resize;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity var(--fk-block-lane-duration, 140ms) ease;
+}
+
+.fk-block-lane__ramp-handle::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: var(--fk-block-lane-ramp-handle-w, 4px);
+  height: var(--fk-block-lane-ramp-handle-h, 14px);
+  border: 1px solid var(--fk-block-lane-ramp-handle-border, color-mix(in srgb, var(--fk-text-primary) 26%, transparent));
+  border-radius: 999px;
+  background: var(--fk-block-lane-ramp-handle-bg, var(--fk-bg-raised));
+  box-shadow: var(--fk-block-lane-ramp-handle-shadow, 0 1px 2px rgba(18, 18, 23, 0.16));
+  content: '';
+  transform: translate(-50%, -50%);
+  transition:
+    background var(--fk-block-lane-duration, 140ms) ease,
+    border-color var(--fk-block-lane-duration, 140ms) ease;
+}
+
+.fk-block-lane__block:hover .fk-block-lane__ramp-handle,
+.fk-block-lane__block[data-active] .fk-block-lane__ramp-handle,
+.fk-block-lane__block[data-selected] .fk-block-lane__ramp-handle {
+  opacity: 1;
+}
+
+.fk-block-lane__ramp-handle:hover::before,
+.fk-block-lane__ramp-handle[data-dragging]::before {
+  border-color: var(--fk-block-lane-ramp-handle-active, var(--fk-accent));
+  background: var(--fk-block-lane-ramp-handle-active, var(--fk-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-block-lane__body,
+  .fk-block-lane__icon,
+  .fk-block-lane__ramp-area,
+  .fk-block-lane__ramp-curve,
+  .fk-block-lane__trim::before,
+  .fk-block-lane__ramp-handle,
+  .fk-block-lane__ramp-handle::before {
+    transition: none;
+  }
+}

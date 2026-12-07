@@ -3,6 +3,31 @@
    Direct waveform preview for procedural motion and effects.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-modulation-strip-surface-bg: var(--fk-bg-control)
+   --fk-modulation-strip-surface-border: var(--fk-border-control)
+   --fk-modulation-strip-surface-border-width: var(--fk-border-width)
+   --fk-modulation-strip-guide-color: var(--fk-text-tertiary)
+   --fk-modulation-strip-wave-color: var(--fk-accent)
+   --fk-modulation-strip-wave-width: 1.75
+   --fk-modulation-strip-wave-shadow-width: 4
+   --fk-modulation-strip-handle-bg: var(--fk-bg-raised)
+   --fk-modulation-strip-handle-bg-active: var(--fk-accent)
+   --fk-modulation-strip-handle-border: var(--fk-accent)
+   --fk-modulation-strip-handle-border-width: 2
+   --fk-modulation-strip-handle-center: var(--fk-accent)
+   --fk-modulation-strip-handle-center-active: var(--fk-bg-raised)
+   --fk-modulation-strip-focus-color: var(--fk-accent)
+   --fk-modulation-strip-focus-width: 2
+   --fk-modulation-strip-axis-color: var(--fk-text-tertiary)
+   --fk-modulation-strip-axis-font: var(--fk-font-mono)
+   --fk-modulation-strip-axis-size: 7px
+   --fk-modulation-strip-axis-weight: var(--fk-fw-medium)
+   --fk-modulation-strip-disabled-opacity: 0.55
+ */
+
 .fk-modulation-strip {
   min-width: 0;
 }
@@ -18,14 +43,14 @@
 }
 
 .fk-modulation-strip__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-modulation-strip-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-modulation-strip-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-modulation-strip-surface-border-width, var(--fk-border-width));
 }
 
 .fk-modulation-strip__guides path {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-modulation-strip-guide-color, var(--fk-text-tertiary));
   stroke-dasharray: 2 4;
   stroke-opacity: 0.34;
   stroke-width: 0.75;
@@ -37,19 +62,19 @@
 
 .fk-modulation-strip__wave-shadow {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-modulation-strip-wave-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-opacity: 0.18;
-  stroke-width: 4;
+  stroke-width: var(--fk-modulation-strip-wave-shadow-width, 4);
 }
 
 .fk-modulation-strip__wave {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-modulation-strip-wave-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.75;
+  stroke-width: var(--fk-modulation-strip-wave-width, 1.75);
 }
 
 .fk-modulation-strip__interaction {
@@ -83,36 +108,36 @@
 .fk-modulation-strip__handle-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 2;
+  stroke-width: var(--fk-modulation-strip-focus-width, 2);
 }
 
 .fk-modulation-strip__handle-outer {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 2;
+  fill: var(--fk-modulation-strip-handle-bg, var(--fk-bg-raised));
+  stroke: var(--fk-modulation-strip-handle-border, var(--fk-accent));
+  stroke-width: var(--fk-modulation-strip-handle-border-width, 2);
 }
 
 .fk-modulation-strip__handle-center {
-  fill: var(--fk-accent);
+  fill: var(--fk-modulation-strip-handle-center, var(--fk-accent));
 }
 
 .fk-modulation-strip__interaction[data-dragging] .fk-modulation-strip__handle-outer {
-  fill: var(--fk-accent);
+  fill: var(--fk-modulation-strip-handle-bg-active, var(--fk-accent));
 }
 
 .fk-modulation-strip__interaction[data-dragging] .fk-modulation-strip__handle-center {
-  fill: var(--fk-bg-raised);
+  fill: var(--fk-modulation-strip-handle-center-active, var(--fk-bg-raised));
 }
 
 .fk-modulation-strip__handle:focus-visible .fk-modulation-strip__handle-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-modulation-strip-focus-color, var(--fk-accent));
 }
 
 .fk-modulation-strip__axis text {
-  fill: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: 7px;
-  font-weight: var(--fk-fw-medium);
+  fill: var(--fk-modulation-strip-axis-color, var(--fk-text-tertiary));
+  font-family: var(--fk-modulation-strip-axis-font, var(--fk-font-mono));
+  font-size: var(--fk-modulation-strip-axis-size, 7px);
+  font-weight: var(--fk-modulation-strip-axis-weight, var(--fk-fw-medium));
 }
 
 .fk-modulation-strip__axis text:last-child {
@@ -120,7 +145,7 @@
 }
 
 .fk-modulation-strip__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-modulation-strip-disabled-opacity, 0.55);
 }
 
 @media (forced-colors: active) {

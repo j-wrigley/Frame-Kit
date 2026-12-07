@@ -3,25 +3,47 @@
    Compact compass controls for spatial and motion decisions.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-direction-pad-cell-sm: var(--fk-control-h-sm)
+   --fk-direction-pad-cell-md: 32px
+   --fk-direction-pad-gap: 2px
+   --fk-direction-pad-bg: var(--fk-bg-control)
+   --fk-direction-pad-border-width: var(--fk-border-width)
+   --fk-direction-pad-border: var(--fk-border-control)
+   --fk-direction-pad-radius: var(--fk-radius-md)
+   --fk-direction-pad-button-radius: var(--fk-radius-sm)
+   --fk-direction-pad-button-text: var(--fk-text-tertiary)
+   --fk-direction-pad-button-text-hover: var(--fk-text-primary)
+   --fk-direction-pad-button-text-focus: var(--fk-text-primary)
+   --fk-direction-pad-button-text-selected: var(--fk-accent)
+   --fk-direction-pad-button-bg-hover: var(--fk-bg-control-hover)
+   --fk-direction-pad-button-bg-selected: var(--fk-accent-subtle)
+   --fk-direction-pad-button-border-selected: var(--fk-accent-muted)
+   --fk-direction-pad-icon: var(--fk-icon-md)
+   --fk-direction-pad-focus-offset: -2px
+   --fk-direction-pad-disabled-opacity: 0.58
+ */
+
 .fk-direction-pad {
-  --fk-direction-pad-cell: 32px;
-  --fk-direction-pad-gap: 2px;
+  --fk-direction-pad-cell: var(--fk-direction-pad-cell-md, 32px);
   display: inline-grid;
   grid-template-columns: repeat(3, var(--fk-direction-pad-cell));
   grid-template-rows: repeat(3, var(--fk-direction-pad-cell));
-  gap: var(--fk-direction-pad-gap);
-  padding: var(--fk-direction-pad-gap);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-md);
+  gap: var(--fk-direction-pad-gap, 2px);
+  padding: var(--fk-direction-pad-gap, 2px);
+  background: var(--fk-direction-pad-bg, var(--fk-bg-control));
+  border: var(--fk-direction-pad-border-width, var(--fk-border-width)) solid var(--fk-direction-pad-border, var(--fk-border-control));
+  border-radius: var(--fk-direction-pad-radius, var(--fk-radius-md));
 }
 
 .fk-direction-pad--sm {
-  --fk-direction-pad-cell: 24px;
+  --fk-direction-pad-cell: var(--fk-direction-pad-cell-sm, var(--fk-control-h-sm));
 }
 
 .fk-direction-pad--md {
-  --fk-direction-pad-cell: 32px;
+  --fk-direction-pad-cell: var(--fk-direction-pad-cell-md, 32px);
 }
 
 .fk-direction-pad__button,
@@ -36,11 +58,11 @@
   display: grid;
   place-items: center;
   padding: 0;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-direction-pad-button-text, var(--fk-text-tertiary));
   cursor: pointer;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--fk-radius-sm);
+  border: var(--fk-direction-pad-border-width, var(--fk-border-width)) solid transparent;
+  border-radius: var(--fk-direction-pad-button-radius, var(--fk-radius-sm));
   transition:
     color var(--fk-duration-fast) var(--fk-ease),
     background var(--fk-duration-fast) var(--fk-ease),
@@ -48,8 +70,8 @@
 }
 
 .fk-direction-pad__button svg {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-direction-pad-icon, var(--fk-icon-md));
+  height: var(--fk-direction-pad-icon, var(--fk-icon-md));
 }
 
 .fk-direction-pad__icon {
@@ -75,29 +97,29 @@
 }
 
 .fk-direction-pad__button:hover:not(:disabled) {
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control-hover);
+  color: var(--fk-direction-pad-button-text-hover, var(--fk-text-primary));
+  background: var(--fk-direction-pad-button-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-direction-pad__button[data-selected] {
-  color: var(--fk-accent);
-  background: var(--fk-accent-subtle);
-  border-color: var(--fk-accent-muted);
+  color: var(--fk-direction-pad-button-text-selected, var(--fk-accent));
+  background: var(--fk-direction-pad-button-bg-selected, var(--fk-accent-subtle));
+  border-color: var(--fk-direction-pad-button-border-selected, var(--fk-accent-muted));
 }
 
 .fk-direction-pad__button:focus-visible {
   z-index: 1;
-  color: var(--fk-text-primary);
+  color: var(--fk-direction-pad-button-text-focus, var(--fk-text-primary));
   outline: var(--fk-focus-outline);
-  outline-offset: -2px;
+  outline-offset: var(--fk-direction-pad-focus-offset, -2px);
 }
 
 .fk-direction-pad__button[data-selected]:focus-visible {
-  color: var(--fk-accent);
+  color: var(--fk-direction-pad-button-text-selected, var(--fk-accent));
 }
 
 .fk-direction-pad--disabled {
-  opacity: 0.58;
+  opacity: var(--fk-direction-pad-disabled-opacity, 0.58);
 }
 
 .fk-direction-pad__button:disabled {

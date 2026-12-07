@@ -3,6 +3,23 @@
    Viewport-aware, non-modal panels for compact tool controls.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-popover-w-sm: 192px
+   --fk-popover-w-md: 264px
+   --fk-popover-w-lg: 340px
+   --fk-popover-gap: var(--fk-space-3)
+   --fk-popover-pad: var(--fk-space-3)
+   --fk-popover-text: var(--fk-text-primary)
+   --fk-popover-bg: var(--fk-bg-raised)
+   --fk-popover-border: var(--fk-border-control)
+   --fk-popover-radius: var(--fk-radius-md)
+   --fk-popover-shadow: var(--fk-shadow-md)
+   --fk-popover-duration: var(--fk-duration)
+   --fk-popover-ease: var(--fk-ease)
+ */
+
 .fk-popover {
   display: inline-flex;
 }
@@ -12,32 +29,32 @@
 }
 
 .fk-popover__surface {
-  --fk-popover-width: 264px;
+  --fk-popover-width: var(--fk-popover-w-md, 264px);
 
   position: fixed;
   z-index: var(--fk-z-popover, 1100);
   display: flex;
   flex-direction: column;
-  gap: var(--fk-space-3);
+  gap: var(--fk-popover-gap, var(--fk-space-3));
   width: min(var(--fk-popover-width), calc(100vw - var(--fk-space-6)));
   max-height: calc(100vh - var(--fk-space-6));
-  padding: var(--fk-space-3);
+  padding: var(--fk-popover-pad, var(--fk-space-3));
   overflow: auto;
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-raised);
+  color: var(--fk-popover-text, var(--fk-text-primary));
+  background: var(--fk-popover-bg, var(--fk-bg-raised));
   -webkit-backdrop-filter: var(--fk-surface-backdrop-filter);
   backdrop-filter: var(--fk-surface-backdrop-filter);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-md);
-  box-shadow: var(--fk-shadow-md);
+  border: var(--fk-border-width) solid var(--fk-popover-border, var(--fk-border-control));
+  border-radius: var(--fk-popover-radius, var(--fk-radius-md));
+  box-shadow: var(--fk-popover-shadow, var(--fk-shadow-md));
 }
 
 .fk-popover__surface--sm {
-  --fk-popover-width: 192px;
+  --fk-popover-width: var(--fk-popover-w-sm, 192px);
 }
 
 .fk-popover__surface--lg {
-  --fk-popover-width: 340px;
+  --fk-popover-width: var(--fk-popover-w-lg, 340px);
 }
 
 .fk-popover__surface--auto {
@@ -62,7 +79,7 @@
 }
 
 .fk-popover__surface[data-positioned='true'] {
-  animation: fk-popover-in var(--fk-duration) var(--fk-ease) both;
+  animation: fk-popover-in var(--fk-popover-duration, var(--fk-duration)) var(--fk-popover-ease, var(--fk-ease)) both;
 }
 
 @keyframes fk-popover-in {

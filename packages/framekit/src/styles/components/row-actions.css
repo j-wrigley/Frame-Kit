@@ -5,11 +5,32 @@
    whether or not each row has an 'i'.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-row-actions-gap: 2px
+   --fk-row-info-size: 16px
+   --fk-row-info-icon: var(--fk-icon-xs)
+   --fk-row-info-text: var(--fk-text-tertiary)
+   --fk-row-info-radius: var(--fk-radius-xs)
+   --fk-row-info-text-hover: var(--fk-text-primary)
+   --fk-row-info-bg-hover: var(--fk-bg-control-hover)
+   --fk-row-add-button-h: var(--fk-control-h-xs)
+   --fk-row-add-button-icon: var(--fk-icon-xs)
+   --fk-row-add-text: var(--fk-text-tertiary)
+   --fk-row-add-radius: var(--fk-radius-xs)
+   --fk-row-add-text-hover: var(--fk-text-primary)
+   --fk-row-add-text-open: var(--fk-accent-text)
+   --fk-row-add-bg-open: var(--fk-bg-control-active)
+   --fk-row-actions-duration: var(--fk-duration-fast)
+   --fk-row-actions-ease: var(--fk-ease)
+ */
+
 .fk-row-actions {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 2px;
+  gap: var(--fk-row-actions-gap, 2px);
 }
 
 .fk-row-actions__info,
@@ -20,13 +41,13 @@
 }
 
 .fk-row-actions[data-reserve] .fk-row-actions__info {
-  width: 16px;
-  height: 16px;
+  width: var(--fk-row-info-size, 16px);
+  height: var(--fk-row-info-size, 16px);
 }
 
 .fk-row-actions[data-reserve] .fk-row-actions__add {
-  width: 20px;
-  height: 20px;
+  width: var(--fk-row-add-button-h, var(--fk-control-h-xs));
+  height: var(--fk-row-add-button-h, var(--fk-control-h-xs));
 }
 
 /* ── 'i' ── */
@@ -34,30 +55,30 @@
 .fk-row-info {
   display: inline-grid;
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: var(--fk-row-info-size, 16px);
+  height: var(--fk-row-info-size, 16px);
   place-items: center;
   padding: 0;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-row-info-text, var(--fk-text-tertiary));
   /* It explains on hover and focus; a click does nothing, so no hand cursor. */
   cursor: default;
   background: transparent;
   border: 0;
-  border-radius: var(--fk-radius-xs);
+  border-radius: var(--fk-row-info-radius, var(--fk-radius-xs));
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-row-actions-duration, var(--fk-duration-fast)) var(--fk-row-actions-ease, var(--fk-ease)),
+    background var(--fk-row-actions-duration, var(--fk-duration-fast)) var(--fk-row-actions-ease, var(--fk-ease));
 }
 
 .fk-row-info svg {
-  width: 12px;
-  height: 12px;
+  width: var(--fk-row-info-icon, var(--fk-icon-xs));
+  height: var(--fk-row-info-icon, var(--fk-icon-xs));
 }
 
 .fk-row-info:hover,
 .fk-row-info[aria-expanded='true'] {
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control-hover);
+  color: var(--fk-row-info-text-hover, var(--fk-text-primary));
+  background: var(--fk-row-info-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-row-info:focus-visible {
@@ -68,21 +89,21 @@
 /* ── '+' — the sidebar section-action size on the kit's ghost button ── */
 
 .fk-button.fk-row-add {
-  --fk-button-height: 20px;
-  --fk-button-icon: 12px;
+  --fk-button-height: var(--fk-row-add-button-h, var(--fk-control-h-xs));
+  --fk-button-icon: var(--fk-row-add-button-icon, var(--fk-icon-xs));
 
   flex: none;
-  color: var(--fk-text-tertiary);
-  border-radius: var(--fk-radius-xs);
+  color: var(--fk-row-add-text, var(--fk-text-tertiary));
+  border-radius: var(--fk-row-add-radius, var(--fk-radius-xs));
 }
 
 .fk-button.fk-row-add:hover:not(:disabled) {
-  color: var(--fk-text-primary);
+  color: var(--fk-row-add-text-hover, var(--fk-text-primary));
 }
 
 .fk-button.fk-row-add[aria-expanded='true'] {
-  color: var(--fk-accent-text);
-  background: var(--fk-bg-control-active);
+  color: var(--fk-row-add-text-open, var(--fk-accent-text));
+  background: var(--fk-row-add-bg-open, var(--fk-bg-control-active));
 }
 
 .fk-button.fk-row-add:focus-visible {

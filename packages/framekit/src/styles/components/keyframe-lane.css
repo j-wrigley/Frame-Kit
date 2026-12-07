@@ -3,6 +3,41 @@
    Compact temporal editing for motion and effect inspectors.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-keyframe-lane-line-width: 1
+   --fk-keyframe-lane-surface-fill: var(--fk-bg-control)
+   --fk-keyframe-lane-surface-stroke: var(--fk-border-control)
+   --fk-keyframe-lane-tick-stroke: var(--fk-border)
+   --fk-keyframe-lane-tick-opacity: 0.62
+   --fk-keyframe-lane-tick-text: var(--fk-text-tertiary)
+   --fk-keyframe-lane-tick-font: var(--fk-font-mono)
+   --fk-keyframe-lane-tick-size: 7px
+   --fk-keyframe-lane-range-fill: var(--fk-accent-subtle)
+   --fk-keyframe-lane-segment-fill: var(--fk-bg-raised)
+   --fk-keyframe-lane-segment-stroke: var(--fk-border-control)
+   --fk-keyframe-lane-segment-fill-active: var(--fk-accent-subtle)
+   --fk-keyframe-lane-segment-stroke-active: var(--fk-accent-muted)
+   --fk-keyframe-lane-track-stroke: var(--fk-border-control-hover)
+   --fk-keyframe-lane-track-width: 2
+   --fk-keyframe-lane-track-opacity-bar: 0.48
+   --fk-keyframe-lane-playhead: var(--fk-accent)
+   --fk-keyframe-lane-playhead-opacity: 0.8
+   --fk-keyframe-lane-marker-fill: var(--fk-bg-raised)
+   --fk-keyframe-lane-marker-stroke: var(--fk-text-tertiary)
+   --fk-keyframe-lane-marker-stroke-width: 1.25
+   --fk-keyframe-lane-marker-stroke-width-dot: 1.5
+   --fk-keyframe-lane-marker-active: var(--fk-accent)
+   --fk-keyframe-lane-marker-scale-hover: 1.16
+   --fk-keyframe-lane-marker-duration: 150ms
+   --fk-keyframe-lane-marker-ease: cubic-bezier(0.2, 0.8, 0.2, 1)
+   --fk-keyframe-lane-marker-paint-ease: ease
+   --fk-keyframe-lane-focus-stroke: var(--fk-accent)
+   --fk-keyframe-lane-focus-width: 2
+   --fk-keyframe-lane-opacity-disabled: 0.55
+ */
+
 .fk-keyframe-lane {
   min-width: 0;
 }
@@ -22,21 +57,21 @@
 }
 
 .fk-keyframe-lane__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-keyframe-lane-surface-fill, var(--fk-bg-control));
+  stroke: var(--fk-keyframe-lane-surface-stroke, var(--fk-border-control));
+  stroke-width: var(--fk-keyframe-lane-line-width, 1);
 }
 
 .fk-keyframe-lane__ticks path {
-  stroke: var(--fk-border);
-  stroke-opacity: 0.62;
-  stroke-width: 1;
+  stroke: var(--fk-keyframe-lane-tick-stroke, var(--fk-border));
+  stroke-opacity: var(--fk-keyframe-lane-tick-opacity, 0.62);
+  stroke-width: var(--fk-keyframe-lane-line-width, 1);
 }
 
 .fk-keyframe-lane__ticks text {
-  fill: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: 7px;
+  fill: var(--fk-keyframe-lane-tick-text, var(--fk-text-tertiary));
+  font-family: var(--fk-keyframe-lane-tick-font, var(--fk-font-mono));
+  font-size: var(--fk-keyframe-lane-tick-size, 7px);
   text-anchor: middle;
 }
 
@@ -54,36 +89,36 @@
 }
 
 .fk-keyframe-lane__range {
-  fill: var(--fk-accent-subtle);
+  fill: var(--fk-keyframe-lane-range-fill, var(--fk-accent-subtle));
 }
 
 .fk-keyframe-lane__bar-segment {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-keyframe-lane-segment-fill, var(--fk-bg-raised));
+  stroke: var(--fk-keyframe-lane-segment-stroke, var(--fk-border-control));
+  stroke-width: var(--fk-keyframe-lane-line-width, 1);
   pointer-events: none;
 }
 
 .fk-keyframe-lane__bar-segment[data-active] {
-  fill: var(--fk-accent-subtle);
-  stroke: var(--fk-accent-muted);
+  fill: var(--fk-keyframe-lane-segment-fill-active, var(--fk-accent-subtle));
+  stroke: var(--fk-keyframe-lane-segment-stroke-active, var(--fk-accent-muted));
 }
 
 .fk-keyframe-lane__track {
   fill: none;
-  stroke: var(--fk-border-control-hover);
+  stroke: var(--fk-keyframe-lane-track-stroke, var(--fk-border-control-hover));
   stroke-linecap: round;
-  stroke-width: 2;
+  stroke-width: var(--fk-keyframe-lane-track-width, 2);
 }
 
 .fk-keyframe-lane__playhead path {
-  stroke: var(--fk-accent);
-  stroke-opacity: 0.8;
-  stroke-width: 1;
+  stroke: var(--fk-keyframe-lane-playhead, var(--fk-accent));
+  stroke-opacity: var(--fk-keyframe-lane-playhead-opacity, 0.8);
+  stroke-width: var(--fk-keyframe-lane-line-width, 1);
 }
 
 .fk-keyframe-lane__playhead circle {
-  fill: var(--fk-accent);
+  fill: var(--fk-keyframe-lane-playhead, var(--fk-accent));
 }
 
 .fk-keyframe-lane__marker {
@@ -108,41 +143,41 @@
 .fk-keyframe-lane__marker-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 2;
+  stroke-width: var(--fk-keyframe-lane-focus-width, 2);
 }
 
 .fk-keyframe-lane__marker-shape {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-text-tertiary);
-  stroke-width: 1.25;
+  fill: var(--fk-keyframe-lane-marker-fill, var(--fk-bg-raised));
+  stroke: var(--fk-keyframe-lane-marker-stroke, var(--fk-text-tertiary));
+  stroke-width: var(--fk-keyframe-lane-marker-stroke-width, 1.25);
   transform-box: fill-box;
   transform-origin: center;
   transition:
-    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    fill 150ms ease,
-    stroke 150ms ease;
+    transform var(--fk-keyframe-lane-marker-duration, 150ms) var(--fk-keyframe-lane-marker-ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    fill var(--fk-keyframe-lane-marker-duration, 150ms) var(--fk-keyframe-lane-marker-paint-ease, ease),
+    stroke var(--fk-keyframe-lane-marker-duration, 150ms) var(--fk-keyframe-lane-marker-paint-ease, ease);
   will-change: transform;
 }
 
 .fk-keyframe-lane--bar .fk-keyframe-lane__track {
-  stroke-opacity: 0.48;
+  stroke-opacity: var(--fk-keyframe-lane-track-opacity-bar, 0.48);
 }
 
 .fk-keyframe-lane--dot .fk-keyframe-lane__marker-shape {
-  stroke-width: 1.5;
+  stroke-width: var(--fk-keyframe-lane-marker-stroke-width-dot, 1.5);
 }
 
 .fk-keyframe-lane__marker[data-active] .fk-keyframe-lane__marker-shape,
 .fk-keyframe-lane__marker[data-dragging] .fk-keyframe-lane__marker-shape {
-  fill: var(--fk-accent);
-  stroke: var(--fk-accent);
+  fill: var(--fk-keyframe-lane-marker-active, var(--fk-accent));
+  stroke: var(--fk-keyframe-lane-marker-active, var(--fk-accent));
 }
 
 @media (hover: hover) {
   .fk-keyframe-lane:not(.fk-keyframe-lane--readonly)
     .fk-keyframe-lane__marker:hover
     .fk-keyframe-lane__marker-shape {
-    transform: scale(1.16);
+    transform: scale(var(--fk-keyframe-lane-marker-scale-hover, 1.16));
   }
 }
 
@@ -153,11 +188,11 @@
 }
 
 .fk-keyframe-lane__marker:focus-visible .fk-keyframe-lane__marker-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-keyframe-lane-focus-stroke, var(--fk-accent));
 }
 
 .fk-keyframe-lane__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-keyframe-lane-opacity-disabled, 0.55);
 }
 
 @media (forced-colors: active) {

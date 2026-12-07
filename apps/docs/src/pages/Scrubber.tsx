@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Scrubber } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { unit, useDesign } from '../lib/design-store';
 
 const percent = (value: number) => `${Math.round(value)}%`;
-const pixels = (value: number) => `${Math.round(value)} PX`;
+const pixels = (value: number) => `${Math.round(value)} ${unit('px')}`;
 
 export function ScrubberPage() {
+  useDesign(); // units follow the design
   const [exposure, setExposure] = useState(54);
   const [mix, setMix] = useState(68);
   const [spacing, setSpacing] = useState(24);

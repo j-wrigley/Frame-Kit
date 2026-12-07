@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { useTokens } from '../lib/use-tokens';
 
 const TOKENS = [
   {
@@ -14,6 +15,10 @@ const TOKENS = [
 
 export function Motion() {
   const [open, setOpen] = useState(false);
+  // Each design times its own motion; show the active design's values.
+  const live = useTokens(TOKENS.map((t) => t.token));
+  const fast = live['--fk-duration-fast'] || '120ms';
+  const base = live['--fk-duration'] || '180ms';
 
   return (
     <>
@@ -28,7 +33,7 @@ export function Motion() {
           {TOKENS.map((t) => (
             <div className="token-row" key={t.token}>
               <code className="token-name">{t.token}</code>
-              <span className="token-value">{t.value}</span>
+              <span className="token-value">{live[t.token] || t.value}</span>
               <span className="token-usage">{t.use}</span>
             </div>
           ))}
@@ -39,7 +44,7 @@ export function Motion() {
         <div className="motion-grid">
           <div className="motion-demo">
             <div>
-              <span className="motion-demo-title">Fast · 120ms</span>
+              <span className="motion-demo-title">Fast · {fast}</span>
               <span className="motion-demo-note">
                 Hover or focus the track — press-and-hover feedback.
               </span>
@@ -47,7 +52,7 @@ export function Motion() {
             <button
               type="button"
               className="motion-track"
-              aria-label="Preview the 120ms transition"
+              aria-label={`Preview the ${fast} transition`}
             >
               <span className="motion-puck" />
             </button>
@@ -55,9 +60,9 @@ export function Motion() {
 
           <div className="motion-demo">
             <div>
-              <span className="motion-demo-title">Base · 180ms</span>
+              <span className="motion-demo-title">Base · {base}</span>
               <span className="motion-demo-note">
-                Reveals and popovers — one 180ms move, in and out.
+                Reveals and popovers — one {base} move, in and out.
               </span>
             </div>
             <div className="motion-toggle-area">

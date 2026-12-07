@@ -71,6 +71,27 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   boundaryPadding?: number;
   /** Accessible name for the icon-only drag handle. @default 'Move sidebar' */
   dragLabel?: string;
+  /**
+   * Adds a resize handle on the edge facing the workspace: the right edge for
+   * `side="left"`, the left edge for `side="right"`. Drag it, use the arrow keys
+   * (Shift for bigger steps), or double-click / Home to return to the starting
+   * width. @default false
+   */
+  resizable?: boolean;
+  /** Narrowest width a resize can reach, in pixels. @default 200 */
+  minWidth?: number;
+  /** Widest width a resize can reach, in pixels. @default 480 */
+  maxWidth?: number;
+  /**
+   * Called with every new width while resizing. Supplying it makes `width`
+   * controlled: store the value and pass it back. Without it the sidebar keeps
+   * its own width, starting from `width`.
+   */
+  onWidthChange?: (width: number) => void;
+  /** Width that double-click and Home return to. @default the starting `width` */
+  resetWidth?: number;
+  /** Accessible name for the resize handle. @default 'Resize sidebar' */
+  resizeLabel?: string;
 }
 
 export interface SidebarSectionProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
@@ -95,6 +116,7 @@ interface DragState {
 }
 
 const DEFAULT_POSITION: SidebarPosition = { x: 16, y: 16 };
+const DEFAULT_WIDTH = 288;
 
 function finitePosition(position: SidebarPosition | undefined): SidebarPosition {
   return {
@@ -126,7 +148,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     headerless = false,
     side = 'left',
     density = 'default',
-    width = 288,
+    width = DEFAULT_WIDTH,
     draggable = false,
     position,
     defaultPosition = DEFAULT_POSITION,
@@ -134,6 +156,12 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     bounds = 'parent',
     boundaryPadding = 8,
     dragLabel = 'Move sidebar',
+    resizable = false,
+    minWidth = 200,
+    maxWidth = 480,
+    onWidthChange,
+    resetWidth,
+    resizeLabel = 'Resize sidebar',
     className,
     style,
     'aria-label': ariaLabel,
@@ -160,6 +188,61 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   currentPositionRef.current = currentPosition;
   isControlledRef.current = isControlled;
   onPositionChangeRef.current = onPositionChange;
+
+  // Resizing. A numeric width is the starting point (or the controlled value
+  // when onWidthChange is supplied); a CSS width is measured on first resize.
+  const startWidth = typeof width === 'number' && Number.isFinite(width) ? width : null;
+  const [internalWidth, setInternalWidth] = useState<number | null>(startWidth);
+  const [isResizing, setIsResizing] = useState(false);
+  const widthControlled = onWidthChange !== undefined;
+  const shownWidth = resizable ? (widthControlled ? startWidth : internalWidth) : startWidth;
+  const resizeRef = useRef<{ pointerId: number; startX: number; origin: number } | null>(null);
+  const firstWidthRef = useRef(startWidth ?? DEFAULT_WIDTH);
+  const lowest = Math.max(0, Math.min(minWidth, maxWidth));
+  const highest = Math.max(minWidth, maxWidth);
+  const resizeFromRight = side !== 'right';
+
+  const commitWidth = (next: number) => {
+    const clamped = Math.round(clamp(next, lowest, highest));
+    if (!widthControlled) setInternalWidth(clamped);
+    onWidthChange?.(clamped);
+  };
+  const measuredWidth = () =>
+    shownWidth ?? rootRef.current?.getBoundingClientRect().width ?? firstWidthRef.current;
+
+  const handleResizePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    resizeRef.current = { pointerId: event.pointerId, startX: event.clientX, origin: measuredWidth() };
+    setIsResizing(true);
+  };
+  const handleResizePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const resize = resizeRef.current;
+    if (!resize || resize.pointerId !== event.pointerId) return;
+    const delta = event.clientX - resize.startX;
+    commitWidth(resize.origin + (resizeFromRight ? delta : -delta));
+  };
+  const handleResizePointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (resizeRef.current?.pointerId !== event.pointerId) return;
+    resizeRef.current = null;
+    setIsResizing(false);
+  };
+  const resetToStart = () => commitWidth(resetWidth ?? firstWidthRef.current);
+  const handleResizeKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Home' || event.key === 'Enter') {
+      event.preventDefault();
+      resetToStart();
+      return;
+    }
+    const step = event.shiftKey ? 32 : 8;
+    let delta = 0;
+    if (event.key === 'ArrowLeft') delta = -step;
+    if (event.key === 'ArrowRight') delta = step;
+    if (!delta) return;
+    event.preventDefault();
+    commitWidth(measuredWidth() + (resizeFromRight ? delta : -delta));
+  };
 
   const setRootRef = (node: HTMLElement | null) => {
     rootRef.current = node;
@@ -321,7 +404,8 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     .join(' ');
   const rootStyle = {
     ...style,
-    '--fk-sidebar-width': typeof width === 'number' ? `${width}px` : width,
+    '--fk-sidebar-width':
+      shownWidth != null ? `${shownWidth}px` : typeof width === 'number' ? `${width}px` : width,
     '--fk-sidebar-x': `${currentPosition.x}px`,
     '--fk-sidebar-y': `${currentPosition.y}px`,
   } as CSSProperties;
@@ -341,6 +425,8 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
       data-density={density}
       data-draggable={canDrag || undefined}
       data-dragging={isDragging || undefined}
+      data-resizable={resizable || undefined}
+      data-resizing={isResizing || undefined}
       data-bounds={variant === 'floating' ? bounds : undefined}
       data-x={variant === 'floating' ? Math.round(currentPosition.x) : undefined}
       data-y={variant === 'floating' ? Math.round(currentPosition.y) : undefined}
@@ -381,6 +467,26 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
       )}
       <div className="fk-sidebar__body">{children}</div>
       {footer != null && <footer className="fk-sidebar__footer">{footer}</footer>}
+      {resizable && (
+        <div
+          className="fk-sidebar__resize"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label={resizeLabel}
+          aria-valuenow={Math.round(measuredWidth())}
+          aria-valuemin={lowest}
+          aria-valuemax={highest}
+          tabIndex={0}
+          data-edge={resizeFromRight ? 'end' : 'start'}
+          onPointerDown={handleResizePointerDown}
+          onPointerMove={handleResizePointerMove}
+          onPointerUp={handleResizePointerEnd}
+          onPointerCancel={handleResizePointerEnd}
+          onLostPointerCapture={handleResizePointerEnd}
+          onDoubleClick={resetToStart}
+          onKeyDown={handleResizeKeyDown}
+        />
+      )}
       {canDrag && (
         <span id={instructionId} className="fk-sidebar__drag-instructions">
           Drag with a pointer. Use arrow keys for one pixel steps, Shift and arrow keys for ten

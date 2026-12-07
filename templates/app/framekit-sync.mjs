@@ -10,7 +10,7 @@
 // version goes back, package.json and the lockfile exactly as they were.
 // No network, a slow registry or FRAMEKIT_SYNC=off: nothing happens and the
 // app starts as usual. This never stops `npm run dev`.
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const PACKAGE = "@presentstandards/framekit-ui";
@@ -30,13 +30,12 @@ const readJson = (file) => {
 const current = readJson(`node_modules/${PACKAGE}/package.json`)?.version;
 if (!current) process.exit(0);
 
-// The registry directly: `npm view` takes seconds to start.
+// The registry directly through curl: `npm view` takes seconds to start, and
+// Node's own fetch can stall seconds on a connection curl answers at once.
 let latest;
 try {
-  const response = await fetch(`https://registry.npmjs.org/${PACKAGE.replace("/", "%2f")}/latest`, {
-    signal: AbortSignal.timeout(3000),
-  });
-  latest = response.ok ? (await response.json()).version : undefined;
+  const url = `https://registry.npmjs.org/${PACKAGE.replace("/", "%2f")}/latest`;
+  latest = JSON.parse(execFileSync("curl", ["-fsS", "--max-time", "5", url], { encoding: "utf8" })).version;
 } catch {
   process.exit(0);
 }
@@ -73,7 +72,7 @@ const putBack = () => {
 };
 
 say(`updating ${current} → ${latest}`);
-if (!npm(["install", `${PACKAGE}@${latest}`, "--save-exact", "--no-audit", "--no-fund"])) {
+if (!npm(["install", `${PACKAGE}@${latest}`, "--save-exact", "--prefer-online", "--no-audit", "--no-fund"])) {
   putBack();
   say(`couldn't install ${latest}; staying on ${current}.`);
   process.exit(0);

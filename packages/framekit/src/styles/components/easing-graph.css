@@ -3,6 +3,25 @@
    Cubic-bezier editing for animation and creative-tool panels.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-easing-graph-surface-bg: var(--fk-bg-control)
+   --fk-easing-graph-surface-border: var(--fk-border-control)
+   --fk-easing-graph-surface-border-width: var(--fk-border-width)
+   --fk-easing-graph-grid-color: var(--fk-border)
+   --fk-easing-graph-guide-color: var(--fk-text-tertiary)
+   --fk-easing-graph-curve-color: var(--fk-accent)
+   --fk-easing-graph-curve-width: 2.25
+   --fk-easing-graph-handle-bg: var(--fk-bg-raised)
+   --fk-easing-graph-handle-bg-active: var(--fk-accent)
+   --fk-easing-graph-handle-border: var(--fk-accent)
+   --fk-easing-graph-handle-border-width: 2
+   --fk-easing-graph-focus-color: var(--fk-accent)
+   --fk-easing-graph-focus-width: 2
+   --fk-easing-graph-disabled-opacity: 0.55
+ */
+
 .fk-easing-graph {
   min-width: 0;
 }
@@ -18,14 +37,14 @@
 }
 
 .fk-easing-graph__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-easing-graph-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-easing-graph-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-easing-graph-surface-border-width, var(--fk-border-width));
 }
 
 .fk-easing-graph__grid {
   fill: none;
-  stroke: var(--fk-border);
+  stroke: var(--fk-easing-graph-grid-color, var(--fk-border));
   stroke-opacity: 0.34;
   stroke-width: 1;
   shape-rendering: crispEdges;
@@ -33,23 +52,32 @@
 
 .fk-easing-graph__diagonal {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-easing-graph-guide-color, var(--fk-text-tertiary));
   stroke-dasharray: 2 5;
   stroke-opacity: 0.22;
   stroke-width: 1;
 }
 
+/* With curveFunction, the 0 and 1 levels when the plot widens past them. */
+.fk-easing-graph__level {
+  fill: none;
+  stroke: var(--fk-easing-graph-guide-color, var(--fk-text-tertiary));
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
 .fk-easing-graph__curve {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-easing-graph-curve-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 2.25;
+  stroke-width: var(--fk-easing-graph-curve-width, 2.25);
 }
 
 .fk-easing-graph__handle-line {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-easing-graph-guide-color, var(--fk-text-tertiary));
   stroke-dasharray: 2 4;
   stroke-opacity: 0.42;
   stroke-width: 1;
@@ -73,30 +101,31 @@
 .fk-easing-graph__handle-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 2;
+  stroke-width: var(--fk-easing-graph-focus-width, 2);
 }
 
 .fk-easing-graph__handle-outer {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 2;
+  fill: var(--fk-easing-graph-handle-bg, var(--fk-bg-raised));
+  stroke: var(--fk-easing-graph-handle-border, var(--fk-accent));
+  stroke-width: var(--fk-easing-graph-handle-border-width, 2);
 }
 
 .fk-easing-graph__handle[data-dragging] .fk-easing-graph__handle-outer {
-  fill: var(--fk-accent);
+  fill: var(--fk-easing-graph-handle-bg-active, var(--fk-accent));
 }
 
 .fk-easing-graph__handle:focus-visible .fk-easing-graph__handle-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-easing-graph-focus-color, var(--fk-accent));
 }
 
 .fk-easing-graph__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-easing-graph-disabled-opacity, 0.55);
 }
 
 @media (forced-colors: active) {
   .fk-easing-graph__surface,
   .fk-easing-graph__grid,
+  .fk-easing-graph__level,
   .fk-easing-graph__curve,
   .fk-easing-graph__handle-line,
   .fk-easing-graph__handle-focus,
@@ -112,6 +141,7 @@
 
   .fk-easing-graph__grid,
   .fk-easing-graph__diagonal,
+  .fk-easing-graph__level,
   .fk-easing-graph__handle-line {
     stroke: GrayText;
   }

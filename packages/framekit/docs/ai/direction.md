@@ -59,6 +59,7 @@ Establish the visual and structural foundation before feature work. The user's f
 
 | Foundation input | Required direction                                                                                                                                                |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design           | Frame (default) or Studio. Studio uses `data-design="studio"` or `applyFrameKitDesign('studio')`, plus `data-density="comfortable"` for 28px controls. |
 | Accent           | Name the exact Frame Kit preset or custom hex. Use `data-accent="preset"` or `applyAccent("#HEX")`, not hard-coded interface colours.                             |
 | Style            | Choose base or transparent. Base is unchanged; transparent uses `data-style="transparent"` or `applyFrameKitStyle('transparent')` and keeps the app canvas solid. |
 | Themes           | State whether the tool supports light, dark, or both. For custom colours, reapply the accent after a theme change.                                                |

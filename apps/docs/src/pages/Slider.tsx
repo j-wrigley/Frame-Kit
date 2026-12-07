@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Slider } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { unit, useDesign } from '../lib/design-store';
 
 const percent = (value: number) => `${Math.round(value)}%`;
 
 export function SliderPage() {
+  useDesign(); // units follow the design
   const [opacity, setOpacity] = useState(72);
   const [scale, setScale] = useState(100);
   const [feather, setFeather] = useState(18);
@@ -60,7 +62,7 @@ export function SliderPage() {
                 size="sm"
                 value={feather}
                 onValueChange={setFeather}
-                formatValue={(value) => `${value} PX`}
+                formatValue={(value) => `${value} ${unit('px')}`}
               />
             </div>
             <div className="value-control-sample">
@@ -69,7 +71,7 @@ export function SliderPage() {
                 aria-label="Medium feather"
                 value={feather}
                 onValueChange={setFeather}
-                formatValue={(value) => `${value} PX`}
+                formatValue={(value) => `${value} ${unit('px')}`}
               />
             </div>
             <div className="value-control-sample">
@@ -79,7 +81,7 @@ export function SliderPage() {
                 size="lg"
                 value={feather}
                 onValueChange={setFeather}
-                formatValue={(value) => `${value} PX`}
+                formatValue={(value) => `${value} ${unit('px')}`}
               />
             </div>
           </div>

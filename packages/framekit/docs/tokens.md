@@ -139,3 +139,27 @@ micro labels, `--fk-tracking-tight` for display sizes.
 - Scrollbars: `--fk-scrollbar-thumb`, `--fk-scrollbar-thumb-hover`.
 - Motion: `--fk-ease`, `--fk-duration-fast`(120ms), `--fk-duration`(180ms).
   All motion collapses under `prefers-reduced-motion: reduce` (base.css).
+
+## Design layer
+
+The values a design (`data-design`, see [designs](./designs.md)) restyles. The
+defaults below are the Frame design; Studio's values are in brackets.
+
+| Token                                   | Frame                     | Studio (compact)          | Role                                                    |
+| --------------------------------------- | ------------------------- | ------------------------- | ------------------------------------------------------- |
+| `--fk-control-h-xs` / `-sm` / `-md` / `-lg` | 20 / 24 / 30 / 34px   | 16 / 20 / 24 / 28px (comfortable 20 / 24 / 28 / 32) | The control height ladder every control shares |
+| `--fk-icon-xs` / `-sm` / `-md` / `-lg`  | 12 / 13 / 14 / 15px       | 11 / 12 / 14 / 16px       | Icon glyphs inside controls                             |
+| `--fk-icon-stroke`                      | 1.25                      | 1.25                      | Line weight of stroke-drawn icon sets (Studio's icons)  |
+| `--fk-lh-none` … `--fk-lh-relaxed`      | 1 / 1.2 / 1.25 / 1.35 / 1.45 | 1 / 1.25 / 1.3 / 1.45 / 1.5 | Line heights                                       |
+| `--fk-fw-control` / `--fk-fw-strong`    | 500 / 600                 | 450 / 550                 | Button and tab labels / headings and emphasis           |
+| `--fk-tracking-ui`                      | normal                    | 0.005em                   | Letter spacing of plain UI text                         |
+| `--fk-border-width`                     | 1px                       | 1px                       | Hairlines                                               |
+| `--fk-field-*`                          | control tint, outlined    | filled, borderless at rest, blue on focus | Inputs, steppers, dropdown and combobox triggers |
+| `--fk-label-*`                          | mono, 11px, 500, uppercase | sans, 11px, 450, sentence case | The micro-label voice (`.fk-tag`)                 |
+| `--fk-menu-*`                           | 6px radius, 4px padding, 28/30px items | 12px radius, 8px padding, 24px items | Dropdown, combobox and context-menu surfaces |
+
+Every component also reads its own `--fk-<component>-*` tokens, listed with
+their Frame defaults in a comment at the top of its stylesheet. Each is read
+with its default as a `var()` fallback, so you can set it on the root, under a
+design, or on any wrapper to restyle that component there. Override tokens,
+not selectors.

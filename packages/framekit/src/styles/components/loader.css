@@ -3,8 +3,28 @@
    Compact currentColor activity indicators for tool UI controls.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-loader-size-sm: 12px
+   --fk-loader-size-md: 16px
+   --fk-loader-size-lg: 20px
+   --fk-loader-gap: 2px
+   --fk-loader-cell-radius: 1px
+   --fk-loader-stroke: var(--fk-border-width)
+   --fk-loader-ease: var(--fk-ease)
+   --fk-loader-grid-duration: 900ms
+   --fk-loader-bars-duration: 720ms
+   --fk-loader-steps-duration: 780ms
+   --fk-loader-pulse-duration: 1s
+   --fk-loader-orbit-duration: 1s
+   --fk-loader-wave-duration: 820ms
+   --fk-loader-flip-duration: 900ms
+   --fk-loader-scan-duration: 900ms
+ */
+
 .fk-loader {
-  --fk-loader-size: 16px;
+  --fk-loader-size: var(--fk-loader-size-md, 16px);
 
   position: relative;
   display: inline-grid;
@@ -16,25 +36,25 @@
 }
 
 .fk-loader--sm {
-  --fk-loader-size: 12px;
+  --fk-loader-size: var(--fk-loader-size-sm, 12px);
 }
 
 .fk-loader--lg {
-  --fk-loader-size: 20px;
+  --fk-loader-size: var(--fk-loader-size-lg, 20px);
 }
 
 /* ── Grid: four square cells step through a compact matrix. ── */
 
 .fk-loader--grid {
   grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
+  gap: var(--fk-loader-gap, 2px);
 }
 
 .fk-loader--grid .fk-loader__cell {
   display: block;
   background: currentColor;
-  border-radius: 1px;
-  animation: fk-loader-grid 900ms var(--fk-ease) infinite;
+  border-radius: var(--fk-loader-cell-radius, 1px);
+  animation: fk-loader-grid var(--fk-loader-grid-duration, 900ms) var(--fk-loader-ease, var(--fk-ease)) infinite;
 }
 
 .fk-loader--grid .fk-loader__cell:nth-child(2) {
@@ -68,16 +88,16 @@
 .fk-loader--bars {
   display: flex;
   align-items: stretch;
-  gap: 2px;
+  gap: var(--fk-loader-gap, 2px);
   padding: 2px 1px;
 }
 
 .fk-loader--bars .fk-loader__cell {
-  width: calc((100% - 4px) / 3);
+  width: calc((100% - 2 * var(--fk-loader-gap, 2px)) / 3);
   background: currentColor;
-  border-radius: 1px;
+  border-radius: var(--fk-loader-cell-radius, 1px);
   transform-origin: center;
-  animation: fk-loader-bars 720ms var(--fk-ease) infinite alternate;
+  animation: fk-loader-bars var(--fk-loader-bars-duration, 720ms) var(--fk-loader-ease, var(--fk-ease)) infinite alternate;
 }
 
 .fk-loader--bars .fk-loader__cell:nth-child(2) {
@@ -105,16 +125,16 @@
 .fk-loader--steps {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--fk-loader-gap, 2px);
   padding: 0 1px;
 }
 
 .fk-loader--steps .fk-loader__cell {
-  width: calc((100% - 4px) / 3);
+  width: calc((100% - 2 * var(--fk-loader-gap, 2px)) / 3);
   aspect-ratio: 1;
   background: currentColor;
-  border-radius: 1px;
-  animation: fk-loader-steps 780ms var(--fk-ease) infinite;
+  border-radius: var(--fk-loader-cell-radius, 1px);
+  animation: fk-loader-steps var(--fk-loader-steps-duration, 780ms) var(--fk-loader-ease, var(--fk-ease)) infinite;
 }
 
 .fk-loader--steps .fk-loader__cell:nth-child(2) {
@@ -146,9 +166,9 @@
   position: absolute;
   inset: 2px;
   content: '';
-  border: 1px solid currentColor;
-  border-radius: 1px;
-  animation: fk-loader-pulse 1s var(--fk-ease) infinite;
+  border: var(--fk-loader-stroke, var(--fk-border-width)) solid currentColor;
+  border-radius: var(--fk-loader-cell-radius, 1px);
+  animation: fk-loader-pulse var(--fk-loader-pulse-duration, 1s) var(--fk-loader-ease, var(--fk-ease)) infinite;
 }
 
 .fk-loader--pulse::after {
@@ -181,8 +201,8 @@
   height: 30%;
   content: '';
   background: currentColor;
-  border-radius: 1px;
-  animation: fk-loader-orbit 1s var(--fk-ease) infinite;
+  border-radius: var(--fk-loader-cell-radius, 1px);
+  animation: fk-loader-orbit var(--fk-loader-orbit-duration, 1s) var(--fk-loader-ease, var(--fk-ease)) infinite;
 }
 
 @keyframes fk-loader-orbit {
@@ -215,16 +235,16 @@
 .fk-loader--wave {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--fk-loader-gap, 2px);
   padding: 1px 0;
 }
 
 .fk-loader--wave .fk-loader__cell {
-  width: calc((100% - 6px) / 4);
+  width: calc((100% - 3 * var(--fk-loader-gap, 2px)) / 4);
   aspect-ratio: 1;
   background: currentColor;
-  border-radius: 1px;
-  animation: fk-loader-wave 820ms var(--fk-ease) infinite;
+  border-radius: var(--fk-loader-cell-radius, 1px);
+  animation: fk-loader-wave var(--fk-loader-wave-duration, 820ms) var(--fk-loader-ease, var(--fk-ease)) infinite;
 }
 
 .fk-loader--wave .fk-loader__cell:nth-child(2) {
@@ -258,16 +278,16 @@
 .fk-loader--flip {
   display: flex;
   align-items: stretch;
-  gap: 2px;
+  gap: var(--fk-loader-gap, 2px);
   padding: 1px;
   perspective: 32px;
 }
 
 .fk-loader--flip .fk-loader__cell {
-  width: calc((100% - 2px) / 2);
+  width: calc((100% - var(--fk-loader-gap, 2px)) / 2);
   background: currentColor;
-  border-radius: 1px;
-  animation: fk-loader-flip 900ms var(--fk-ease) infinite;
+  border-radius: var(--fk-loader-cell-radius, 1px);
+  animation: fk-loader-flip var(--fk-loader-flip-duration, 900ms) var(--fk-loader-ease, var(--fk-ease)) infinite;
 }
 
 .fk-loader--flip .fk-loader__cell:nth-child(2) {
@@ -302,8 +322,8 @@
   width: 30%;
   content: '';
   background: currentColor;
-  border-radius: 1px;
-  animation: fk-loader-scan 900ms var(--fk-ease) infinite;
+  border-radius: var(--fk-loader-cell-radius, 1px);
+  animation: fk-loader-scan var(--fk-loader-scan-duration, 900ms) var(--fk-loader-ease, var(--fk-ease)) infinite;
 }
 
 @keyframes fk-loader-scan {

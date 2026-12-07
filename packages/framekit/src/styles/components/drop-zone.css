@@ -3,53 +3,113 @@
    A general-purpose target for any DataTransfer payload.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-drop-zone-h-sm: 76px
+   --fk-drop-zone-h-md: 124px
+   --fk-drop-zone-h-lg: 172px
+   --fk-drop-zone-pad-sm: var(--fk-space-3)
+   --fk-drop-zone-pad-md: var(--fk-space-4)
+   --fk-drop-zone-pad-lg: var(--fk-space-5)
+   --fk-drop-zone-gap-sm: var(--fk-space-1)
+   --fk-drop-zone-gap-md: var(--fk-space-2)
+   --fk-drop-zone-icon-box-sm: 16px
+   --fk-drop-zone-icon-box-md: 20px
+   --fk-drop-zone-icon-box-lg: 24px
+   --fk-drop-zone-glyph-sm: 13px
+   --fk-drop-zone-glyph-md: 16px
+   --fk-drop-zone-glyph-lg: 18px
+   --fk-drop-zone-radius: var(--fk-radius-md)
+   --fk-drop-zone-border-width: var(--fk-border-width)
+   --fk-drop-zone-border-style: dashed
+   --fk-drop-zone-bg: var(--fk-bg-control)
+   --fk-drop-zone-border: var(--fk-border-strong)
+   --fk-drop-zone-text: var(--fk-text-secondary)
+   --fk-drop-zone-bg-hover: var(--fk-bg-control-hover)
+   --fk-drop-zone-border-hover: var(--fk-border-control-hover)
+   --fk-drop-zone-text-hover: var(--fk-text-primary)
+   --fk-drop-zone-bg-dragging: var(--fk-accent-subtle)
+   --fk-drop-zone-border-dragging: var(--fk-accent)
+   --fk-drop-zone-text-dragging: var(--fk-accent-text)
+   --fk-drop-zone-shadow-dragging: inset 0 0 0 1px var(--fk-accent)
+   --fk-drop-zone-opacity-disabled: 0.56
+   --fk-drop-zone-inset: var(--fk-space-1)
+   --fk-drop-zone-inner-radius: var(--fk-radius-sm)
+   --fk-drop-zone-inner-border-dragging: var(--fk-accent-muted)
+   --fk-drop-zone-icon-text: var(--fk-text-tertiary)
+   --fk-drop-zone-icon-text-hover: var(--fk-accent-text)
+   --fk-drop-zone-icon-text-dragging: var(--fk-accent-text)
+   --fk-drop-zone-icon-lift: -1px
+   --fk-drop-zone-copy-gap: 3px
+   --fk-drop-zone-title-text: var(--fk-text-secondary)
+   --fk-drop-zone-title-font: var(--fk-font-sans)
+   --fk-drop-zone-title-size: var(--fk-fs-1)
+   --fk-drop-zone-title-weight: var(--fk-fw-regular)
+   --fk-drop-zone-title-line-height: var(--fk-lh-snug)
+   --fk-drop-zone-description-text: var(--fk-text-tertiary)
+   --fk-drop-zone-description-font: var(--fk-font-sans)
+   --fk-drop-zone-description-size: var(--fk-fs-0)
+   --fk-drop-zone-description-line-height: var(--fk-lh-normal)
+   --fk-drop-zone-action-text: var(--fk-accent-text)
+   --fk-drop-zone-action-font: var(--fk-label-font)
+   --fk-drop-zone-action-size: 8px
+   --fk-drop-zone-action-weight: var(--fk-label-weight)
+   --fk-drop-zone-action-tracking: var(--fk-label-tracking)
+   --fk-drop-zone-action-transform: var(--fk-label-transform)
+   --fk-drop-zone-action-line-height: var(--fk-lh-tight)
+   --fk-drop-zone-duration: var(--fk-duration-fast)
+   --fk-drop-zone-ease: var(--fk-ease)
+ */
+
 .fk-drop-zone {
-  --fk-drop-zone-min-height: 124px;
-  --fk-drop-zone-icon-size: 20px;
+  --fk-drop-zone-min-height: var(--fk-drop-zone-h-md, 124px);
+  --fk-drop-zone-icon-size: var(--fk-drop-zone-icon-box-md, 20px);
 
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   align-content: center;
-  gap: var(--fk-space-2);
+  gap: var(--fk-drop-zone-gap-md, var(--fk-space-2));
   min-height: var(--fk-drop-zone-min-height);
-  padding: var(--fk-space-4);
+  padding: var(--fk-drop-zone-pad-md, var(--fk-space-4));
   overflow: hidden;
-  color: var(--fk-text-secondary);
-  background: var(--fk-bg-control);
-  border: 1px dashed var(--fk-border-strong);
-  border-radius: var(--fk-radius-md);
+  color: var(--fk-drop-zone-text, var(--fk-text-secondary));
+  background: var(--fk-drop-zone-bg, var(--fk-bg-control));
+  border: var(--fk-drop-zone-border-width, var(--fk-border-width)) var(--fk-drop-zone-border-style, dashed)
+    var(--fk-drop-zone-border, var(--fk-border-strong));
+  border-radius: var(--fk-drop-zone-radius, var(--fk-radius-md));
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    box-shadow var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-drop-zone-duration, var(--fk-duration-fast)) var(--fk-drop-zone-ease, var(--fk-ease)),
+    background var(--fk-drop-zone-duration, var(--fk-duration-fast)) var(--fk-drop-zone-ease, var(--fk-ease)),
+    border-color var(--fk-drop-zone-duration, var(--fk-duration-fast)) var(--fk-drop-zone-ease, var(--fk-ease)),
+    box-shadow var(--fk-drop-zone-duration, var(--fk-duration-fast)) var(--fk-drop-zone-ease, var(--fk-ease));
 }
 
 .fk-drop-zone::before {
   position: absolute;
-  inset: var(--fk-space-1);
+  inset: var(--fk-drop-zone-inset, var(--fk-space-1));
   pointer-events: none;
   content: '';
-  border: 1px solid transparent;
-  border-radius: var(--fk-radius-sm);
-  transition: border-color var(--fk-duration-fast) var(--fk-ease);
+  border: var(--fk-drop-zone-border-width, var(--fk-border-width)) solid transparent;
+  border-radius: var(--fk-drop-zone-inner-radius, var(--fk-radius-sm));
+  transition: border-color var(--fk-drop-zone-duration, var(--fk-duration-fast)) var(--fk-drop-zone-ease, var(--fk-ease));
 }
 
 .fk-drop-zone--sm {
-  --fk-drop-zone-min-height: 76px;
-  --fk-drop-zone-icon-size: 16px;
+  --fk-drop-zone-min-height: var(--fk-drop-zone-h-sm, 76px);
+  --fk-drop-zone-icon-size: var(--fk-drop-zone-icon-box-sm, 16px);
 
-  gap: var(--fk-space-1);
-  padding: var(--fk-space-3);
+  gap: var(--fk-drop-zone-gap-sm, var(--fk-space-1));
+  padding: var(--fk-drop-zone-pad-sm, var(--fk-space-3));
 }
 
 .fk-drop-zone--lg {
-  --fk-drop-zone-min-height: 172px;
-  --fk-drop-zone-icon-size: 24px;
+  --fk-drop-zone-min-height: var(--fk-drop-zone-h-lg, 172px);
+  --fk-drop-zone-icon-size: var(--fk-drop-zone-icon-box-lg, 24px);
 
-  padding: var(--fk-space-5);
+  padding: var(--fk-drop-zone-pad-lg, var(--fk-space-5));
 }
 
 .fk-drop-zone--interactive {
@@ -57,9 +117,9 @@
 }
 
 .fk-drop-zone--interactive:hover {
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control-hover);
-  border-color: var(--fk-border-control-hover);
+  color: var(--fk-drop-zone-text-hover, var(--fk-text-primary));
+  background: var(--fk-drop-zone-bg-hover, var(--fk-bg-control-hover));
+  border-color: var(--fk-drop-zone-border-hover, var(--fk-border-control-hover));
 }
 
 .fk-drop-zone--interactive:focus-visible {
@@ -68,20 +128,20 @@
 }
 
 .fk-drop-zone--dragging {
-  color: var(--fk-accent-text);
-  background: var(--fk-accent-subtle);
-  border-color: var(--fk-accent);
-  box-shadow: inset 0 0 0 1px var(--fk-accent);
+  color: var(--fk-drop-zone-text-dragging, var(--fk-accent-text));
+  background: var(--fk-drop-zone-bg-dragging, var(--fk-accent-subtle));
+  border-color: var(--fk-drop-zone-border-dragging, var(--fk-accent));
+  box-shadow: var(--fk-drop-zone-shadow-dragging, inset 0 0 0 1px var(--fk-accent));
 }
 
 .fk-drop-zone--dragging::before {
-  border-color: var(--fk-accent-muted);
+  border-color: var(--fk-drop-zone-inner-border-dragging, var(--fk-accent-muted));
 }
 
 .fk-drop-zone--disabled,
 .fk-drop-zone--busy {
   cursor: not-allowed;
-  opacity: 0.56;
+  opacity: var(--fk-drop-zone-opacity-disabled, 0.56);
 }
 
 .fk-drop-zone__icon {
@@ -91,34 +151,34 @@
   width: var(--fk-drop-zone-icon-size);
   height: var(--fk-drop-zone-icon-size);
   place-items: center;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-drop-zone-icon-text, var(--fk-text-tertiary));
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    transform var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-drop-zone-duration, var(--fk-duration-fast)) var(--fk-drop-zone-ease, var(--fk-ease)),
+    transform var(--fk-drop-zone-duration, var(--fk-duration-fast)) var(--fk-drop-zone-ease, var(--fk-ease));
 }
 
 .fk-drop-zone__icon svg {
-  width: 16px;
-  height: 16px;
+  width: var(--fk-drop-zone-glyph-md, 16px);
+  height: var(--fk-drop-zone-glyph-md, 16px);
 }
 
 .fk-drop-zone--sm .fk-drop-zone__icon svg {
-  width: 13px;
-  height: 13px;
+  width: var(--fk-drop-zone-glyph-sm, 13px);
+  height: var(--fk-drop-zone-glyph-sm, 13px);
 }
 
 .fk-drop-zone--lg .fk-drop-zone__icon svg {
-  width: 18px;
-  height: 18px;
+  width: var(--fk-drop-zone-glyph-lg, 18px);
+  height: var(--fk-drop-zone-glyph-lg, 18px);
 }
 
 .fk-drop-zone--interactive:hover .fk-drop-zone__icon {
-  color: var(--fk-accent-text);
+  color: var(--fk-drop-zone-icon-text-hover, var(--fk-accent-text));
 }
 
 .fk-drop-zone--dragging .fk-drop-zone__icon {
-  color: var(--fk-accent-text);
-  transform: translateY(-1px);
+  color: var(--fk-drop-zone-icon-text-dragging, var(--fk-accent-text));
+  transform: translateY(var(--fk-drop-zone-icon-lift, -1px));
 }
 
 .fk-drop-zone__copy {
@@ -126,38 +186,38 @@
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 3px;
+  gap: var(--fk-drop-zone-copy-gap, 3px);
   min-width: 0;
   text-align: center;
 }
 
 .fk-drop-zone__copy strong {
   overflow: hidden;
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-regular);
-  line-height: 1.25;
+  color: var(--fk-drop-zone-title-text, var(--fk-text-secondary));
+  font-family: var(--fk-drop-zone-title-font, var(--fk-font-sans));
+  font-size: var(--fk-drop-zone-title-size, var(--fk-fs-1));
+  font-weight: var(--fk-drop-zone-title-weight, var(--fk-fw-regular));
+  line-height: var(--fk-drop-zone-title-line-height, var(--fk-lh-snug));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-drop-zone__description {
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  line-height: 1.35;
+  color: var(--fk-drop-zone-description-text, var(--fk-text-tertiary));
+  font-family: var(--fk-drop-zone-description-font, var(--fk-font-sans));
+  font-size: var(--fk-drop-zone-description-size, var(--fk-fs-0));
+  line-height: var(--fk-drop-zone-description-line-height, var(--fk-lh-normal));
 }
 
 .fk-drop-zone__action {
   margin-top: 2px;
-  color: var(--fk-accent-text);
-  font-family: var(--fk-font-mono);
-  font-size: 8px;
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: var(--fk-tracking-label);
-  line-height: 1.2;
-  text-transform: uppercase;
+  color: var(--fk-drop-zone-action-text, var(--fk-accent-text));
+  font-family: var(--fk-drop-zone-action-font, var(--fk-label-font, var(--fk-font-mono)));
+  font-size: var(--fk-drop-zone-action-size, 8px);
+  font-weight: var(--fk-drop-zone-action-weight, var(--fk-label-weight, var(--fk-fw-medium)));
+  letter-spacing: var(--fk-drop-zone-action-tracking, var(--fk-label-tracking, var(--fk-tracking-label)));
+  line-height: var(--fk-drop-zone-action-line-height, var(--fk-lh-tight));
+  text-transform: var(--fk-drop-zone-action-transform, var(--fk-label-transform, uppercase));
 }
 
 @media (prefers-reduced-motion: reduce) {

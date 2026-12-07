@@ -3,10 +3,67 @@
    A precise two-lane editor for colour and opacity stops.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-gradient-editor-text: var(--fk-text-primary)
+   --fk-gradient-editor-border-width: var(--fk-border-width)
+   --fk-gradient-editor-title-size: var(--fk-fs-1)
+   --fk-gradient-editor-title-weight: var(--fk-fw-medium)
+   --fk-gradient-editor-meta-text: var(--fk-text-tertiary)
+   --fk-gradient-editor-meta-font: var(--fk-font-mono)
+   --fk-gradient-editor-meta-size: var(--fk-fs-0)
+   --fk-gradient-editor-meta-lh: var(--fk-lh-none)
+   --fk-gradient-editor-caption-text: var(--fk-text-secondary)
+   --fk-gradient-editor-caption-font: var(--fk-font-sans)
+   --fk-gradient-editor-caption-weight: var(--fk-fw-medium)
+   --fk-gradient-editor-actions-gap: 2px
+   --fk-gradient-editor-toolbar-h: 34px
+   --fk-gradient-editor-toolbar-h-compact: 24px
+   --fk-gradient-editor-workspace-bg: var(--fk-bg-control)
+   --fk-gradient-editor-workspace-border: var(--fk-border-control)
+   --fk-gradient-editor-workspace-radius: var(--fk-radius-sm)
+   --fk-gradient-editor-workspace-shadow: inset 0 1px 0
+    color-mix(in srgb, var(--fk-text-primary) 3%, transparent)
+   --fk-gradient-editor-workspace-pad: var(--fk-space-2) 10px var(--fk-space-1)
+   --fk-gradient-editor-workspace-pad-compact: var(--fk-space-1) var(--fk-space-2) 2px
+   --fk-gradient-editor-track-border: var(--fk-border-control)
+   --fk-gradient-editor-track-radius: 2px
+   --fk-gradient-editor-ramp-height: 46px
+   --fk-gradient-editor-ramp-height-compact: 36px
+   --fk-gradient-editor-ramp-border: var(--fk-border-control-hover)
+   --fk-gradient-editor-ramp-radius: var(--fk-radius-xs)
+   --fk-gradient-editor-stop-bg: var(--fk-bg-raised)
+   --fk-gradient-editor-stop-border: var(--fk-border-control-hover)
+   --fk-gradient-editor-stop-border-active: var(--fk-accent)
+   --fk-gradient-editor-stop-halo-active: color-mix(in srgb, var(--fk-accent) 18%, transparent)
+   --fk-gradient-editor-stop-halo-width: 3px
+   --fk-gradient-editor-stop-drop: 0 1px 1px rgb(0 0 0 / 20%)
+   --fk-gradient-editor-alpha-stop-radius: 3px 3px 2px 2px
+   --fk-gradient-editor-alpha-stop-shadow: 0 1px 1px rgb(0 0 0 / 18%)
+   --fk-gradient-editor-color-stop-ring-width: 2px
+   --fk-gradient-editor-color-stop-radius: 3px
+   --fk-gradient-editor-midpoint-size: 8px
+   --fk-gradient-editor-midpoint-bg: rgb(255 255 255 / 92%)
+   --fk-gradient-editor-midpoint-border: rgb(20 24 32 / 68%)
+   --fk-gradient-editor-midpoint-radius: 1px
+   --fk-gradient-editor-midpoint-shadow: 0 1px 2px rgb(0 0 0 / 28%)
+   --fk-gradient-editor-midpoint-bg-active: var(--fk-accent)
+   --fk-gradient-editor-focus-color: var(--fk-accent)
+   --fk-gradient-editor-focus-offset: 3px
+   --fk-gradient-editor-opacity-readonly: 0.58
+   --fk-gradient-picker-width: 220px
+   --fk-gradient-picker-gap: var(--fk-space-2)
+   --fk-gradient-picker-ramp-height: 130px
+   --fk-gradient-picker-alpha-stop-radius: 2px
+   --fk-gradient-picker-color-stop-ring-width: 1px
+   --fk-gradient-picker-color-stop-radius: 2px
+ */
+
 .fk-gradient-editor {
   min-width: 0;
   width: 100%;
-  color: var(--fk-text-primary);
+  color: var(--fk-gradient-editor-text, var(--fk-text-primary));
   container-type: inline-size;
 }
 
@@ -23,7 +80,7 @@
 .fk-gradient-editor__toolbar {
   justify-content: space-between;
   gap: var(--fk-space-3);
-  min-height: 34px;
+  min-height: var(--fk-gradient-editor-toolbar-h, 34px);
   margin-bottom: var(--fk-space-2);
 }
 
@@ -35,17 +92,17 @@
 
 .fk-gradient-editor__summary > span {
   flex: 0 0 auto;
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
+  font-size: var(--fk-gradient-editor-title-size, var(--fk-fs-1));
+  font-weight: var(--fk-gradient-editor-title-weight, var(--fk-fw-medium));
 }
 
 .fk-gradient-editor__summary output,
 .fk-gradient-editor__lane-heading,
 .fk-gradient-editor__axis {
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-fs-0);
-  line-height: 1;
+  color: var(--fk-gradient-editor-meta-text, var(--fk-text-tertiary));
+  font-family: var(--fk-gradient-editor-meta-font, var(--fk-font-mono));
+  font-size: var(--fk-gradient-editor-meta-size, var(--fk-fs-0));
+  line-height: var(--fk-gradient-editor-meta-lh, var(--fk-lh-none));
 }
 
 .fk-gradient-editor__summary output {
@@ -56,7 +113,7 @@
 
 .fk-gradient-editor__actions {
   flex: 0 0 auto;
-  gap: 2px;
+  gap: var(--fk-gradient-editor-actions-gap, 2px);
 }
 
 .fk-gradient-editor__actions .fk-button {
@@ -65,11 +122,12 @@
 
 .fk-gradient-editor__workspace {
   min-width: 0;
-  padding: var(--fk-space-2) 10px var(--fk-space-1);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fk-text-primary) 3%, transparent);
+  padding: var(--fk-gradient-editor-workspace-pad, var(--fk-space-2) 10px var(--fk-space-1));
+  background: var(--fk-gradient-editor-workspace-bg, var(--fk-bg-control));
+  border: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-workspace-border, var(--fk-border-control));
+  border-radius: var(--fk-gradient-editor-workspace-radius, var(--fk-radius-sm));
+  box-shadow: var(--fk-gradient-editor-workspace-shadow, inset 0 1px 0
+    color-mix(in srgb, var(--fk-text-primary) 3%, transparent));
 }
 
 .fk-gradient-editor__lane-heading {
@@ -80,9 +138,9 @@
 
 .fk-gradient-editor__lane-heading > span:first-child,
 .fk-gradient-editor__axis > span:first-child {
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-weight: var(--fk-fw-medium);
+  color: var(--fk-gradient-editor-caption-text, var(--fk-text-secondary));
+  font-family: var(--fk-gradient-editor-caption-font, var(--fk-font-sans));
+  font-weight: var(--fk-gradient-editor-caption-weight, var(--fk-fw-medium));
 }
 
 .fk-gradient-editor__alpha-lane,
@@ -115,12 +173,12 @@
   background-size:
     100% 100%,
     6px 6px;
-  border: 1px solid var(--fk-border-control);
-  border-radius: 2px;
+  border: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-track-border, var(--fk-border-control));
+  border-radius: var(--fk-gradient-editor-track-radius, 2px);
 }
 
 .fk-gradient-editor__ramp {
-  height: 46px;
+  height: var(--fk-gradient-editor-ramp-height, 46px);
   overflow: visible;
   background-color: var(--fk-bg-raised);
   background-image: conic-gradient(
@@ -131,8 +189,8 @@
     transparent 0
   );
   background-size: 8px 8px;
-  border: 1px solid var(--fk-border-control-hover);
-  border-radius: var(--fk-radius-xs);
+  border: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-ramp-border, var(--fk-border-control-hover));
+  border-radius: var(--fk-gradient-editor-ramp-radius, var(--fk-radius-xs));
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--fk-bg-canvas) 22%, transparent),
     0 1px 1px color-mix(in srgb, var(--fk-bg-canvas) 30%, transparent);
@@ -143,7 +201,7 @@
   inset: 0;
   overflow: hidden;
   background: var(--fk-gradient-editor-colors);
-  border-radius: calc(var(--fk-radius-xs) - 1px);
+  border-radius: calc(var(--fk-gradient-editor-ramp-radius, var(--fk-radius-xs)) - var(--fk-gradient-editor-border-width, var(--fk-border-width)));
   -webkit-mask-image: var(--fk-gradient-editor-alpha);
   mask-image: var(--fk-gradient-editor-alpha);
 }
@@ -194,9 +252,9 @@
   width: 6px;
   height: 6px;
   content: '';
-  background: var(--fk-bg-raised);
-  border-right: 1px solid var(--fk-border-control-hover);
-  border-bottom: 1px solid var(--fk-border-control-hover);
+  background: var(--fk-gradient-editor-stop-bg, var(--fk-bg-raised));
+  border-right: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-stop-border, var(--fk-border-control-hover));
+  border-bottom: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-stop-border, var(--fk-border-control-hover));
   transform: rotate(45deg);
 }
 
@@ -216,9 +274,9 @@
   background-size:
     100% 100%,
     4px 4px;
-  border: 1px solid var(--fk-border-control-hover);
-  border-radius: 3px 3px 2px 2px;
-  box-shadow: 0 1px 1px rgb(0 0 0 / 18%);
+  border: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-stop-border, var(--fk-border-control-hover));
+  border-radius: var(--fk-gradient-editor-alpha-stop-radius, 3px 3px 2px 2px);
+  box-shadow: var(--fk-gradient-editor-alpha-stop-shadow, 0 1px 1px rgb(0 0 0 / 18%));
 }
 
 /* Colour stops point up into the ramp and carry a real swatch. */
@@ -237,9 +295,9 @@
   width: 6px;
   height: 6px;
   content: '';
-  background: var(--fk-bg-raised);
-  border-top: 1px solid var(--fk-border-control-hover);
-  border-left: 1px solid var(--fk-border-control-hover);
+  background: var(--fk-gradient-editor-stop-bg, var(--fk-bg-raised));
+  border-top: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-stop-border, var(--fk-border-control-hover));
+  border-left: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-stop-border, var(--fk-border-control-hover));
   transform: rotate(45deg);
 }
 
@@ -249,35 +307,35 @@
   z-index: 1;
   display: block;
   background: var(--fk-gradient-editor-stop-color);
-  border: 2px solid var(--fk-bg-raised);
-  border-radius: 3px;
+  border: var(--fk-gradient-editor-color-stop-ring-width, 2px) solid var(--fk-gradient-editor-stop-bg, var(--fk-bg-raised));
+  border-radius: var(--fk-gradient-editor-color-stop-radius, 3px);
   box-shadow:
-    0 0 0 1px var(--fk-border-control-hover),
-    0 1px 1px rgb(0 0 0 / 20%);
+    0 0 0 var(--fk-gradient-editor-border-width, var(--fk-border-width)) var(--fk-gradient-editor-stop-border, var(--fk-border-control-hover)),
+    var(--fk-gradient-editor-stop-drop, 0 1px 1px rgb(0 0 0 / 20%));
 }
 
 .fk-gradient-editor__stop--alpha[data-active] > span,
 .fk-gradient-editor__stop--color[data-active] > span {
   box-shadow:
-    0 0 0 1px var(--fk-accent),
-    0 0 0 3px color-mix(in srgb, var(--fk-accent) 18%, transparent),
-    0 1px 1px rgb(0 0 0 / 20%);
+    0 0 0 var(--fk-gradient-editor-border-width, var(--fk-border-width)) var(--fk-gradient-editor-stop-border-active, var(--fk-accent)),
+    0 0 0 var(--fk-gradient-editor-stop-halo-width, 3px) var(--fk-gradient-editor-stop-halo-active, color-mix(in srgb, var(--fk-accent) 18%, transparent)),
+    var(--fk-gradient-editor-stop-drop, 0 1px 1px rgb(0 0 0 / 20%));
 }
 
 .fk-gradient-editor__stop--alpha[data-active]::after,
 .fk-gradient-editor__stop--color[data-active]::before {
-  border-color: var(--fk-accent);
+  border-color: var(--fk-gradient-editor-stop-border-active, var(--fk-accent));
 }
 
 .fk-gradient-editor__midpoint {
   top: 50%;
   z-index: 1;
-  width: 8px;
-  height: 8px;
-  background: rgb(255 255 255 / 92%);
-  border: 1px solid rgb(20 24 32 / 68%);
-  border-radius: 1px;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 28%);
+  width: var(--fk-gradient-editor-midpoint-size, 8px);
+  height: var(--fk-gradient-editor-midpoint-size, 8px);
+  background: var(--fk-gradient-editor-midpoint-bg, rgb(255 255 255 / 92%));
+  border: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-midpoint-border, rgb(20 24 32 / 68%));
+  border-radius: var(--fk-gradient-editor-midpoint-radius, 1px);
+  box-shadow: var(--fk-gradient-editor-midpoint-shadow, 0 1px 2px rgb(0 0 0 / 28%));
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
@@ -288,8 +346,8 @@
 }
 
 .fk-gradient-editor__midpoint[data-dragging] {
-  background: var(--fk-accent);
-  border-color: var(--fk-accent);
+  background: var(--fk-gradient-editor-midpoint-bg-active, var(--fk-accent));
+  border-color: var(--fk-gradient-editor-midpoint-bg-active, var(--fk-accent));
 }
 
 .fk-gradient-editor__axis {
@@ -307,19 +365,19 @@
 
 .fk-gradient-editor__stop:focus-visible > span,
 .fk-gradient-editor__midpoint:focus-visible {
-  outline: 1px solid var(--fk-accent);
-  outline-offset: 3px;
+  outline: var(--fk-gradient-editor-border-width, var(--fk-border-width)) solid var(--fk-gradient-editor-focus-color, var(--fk-accent));
+  outline-offset: var(--fk-gradient-editor-focus-offset, 3px);
 }
 
 .fk-gradient-editor--readonly {
-  opacity: 0.58;
+  opacity: var(--fk-gradient-editor-opacity-readonly, 0.58);
 }
 
 /* Compact density supports picker-width compositions without changing the
    editor's stop model or interaction semantics. */
 .fk-gradient-editor--compact .fk-gradient-editor__toolbar {
   justify-content: flex-end;
-  min-height: 24px;
+  min-height: var(--fk-gradient-editor-toolbar-h-compact, 24px);
   margin-bottom: var(--fk-space-1);
 }
 
@@ -333,7 +391,7 @@
 }
 
 .fk-gradient-editor--compact .fk-gradient-editor__workspace {
-  padding: var(--fk-space-1) var(--fk-space-2) 2px;
+  padding: var(--fk-gradient-editor-workspace-pad-compact, var(--fk-space-1) var(--fk-space-2) 2px);
 }
 
 .fk-gradient-editor--compact .fk-gradient-editor__lane-heading {
@@ -353,7 +411,7 @@
 }
 
 .fk-gradient-editor--compact .fk-gradient-editor__ramp {
-  height: 36px;
+  height: var(--fk-gradient-editor-ramp-height-compact, 36px);
 }
 
 .fk-gradient-editor--compact .fk-gradient-editor__color-lane {
@@ -370,13 +428,13 @@
    second editing axis. */
 .fk-gradient-picker {
   display: grid;
-  gap: var(--fk-space-2);
-  width: 220px;
+  gap: var(--fk-gradient-picker-gap, var(--fk-space-2));
+  width: var(--fk-gradient-picker-width, 220px);
   min-width: 0;
 }
 
 .fk-gradient-picker .fk-gradient-editor--compact .fk-gradient-editor__ramp {
-  height: 130px;
+  height: var(--fk-gradient-picker-ramp-height, 130px);
 }
 
 .fk-gradient-picker .fk-gradient-editor__workspace {
@@ -404,7 +462,7 @@
 
 .fk-gradient-picker .fk-gradient-editor__stop--alpha > span {
   inset: 0 1px 6px;
-  border-radius: 2px;
+  border-radius: var(--fk-gradient-picker-alpha-stop-radius, 2px);
 }
 
 .fk-gradient-picker .fk-gradient-editor__stop--color {
@@ -418,8 +476,8 @@
 
 .fk-gradient-picker .fk-gradient-editor__stop--color > span {
   inset: 5px 1px 1px;
-  border-width: 1px;
-  border-radius: 2px;
+  border-width: var(--fk-gradient-picker-color-stop-ring-width, 1px);
+  border-radius: var(--fk-gradient-picker-color-stop-radius, 2px);
 }
 
 .fk-gradient-picker .fk-gradient-editor__axis {

@@ -3,6 +3,29 @@
    Direct ADSR shaping for audio, effects, and generative motion.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-envelope-editor-surface-bg: var(--fk-bg-control)
+   --fk-envelope-editor-surface-border: var(--fk-border-control)
+   --fk-envelope-editor-surface-border-width: var(--fk-border-width)
+   --fk-envelope-editor-grid-color: var(--fk-border)
+   --fk-envelope-editor-baseline-color: var(--fk-text-tertiary)
+   --fk-envelope-editor-area-bg-audio: var(--fk-accent-subtle)
+   --fk-envelope-editor-area-bg-motion: color-mix(in srgb, var(--fk-accent-subtle) 18%, transparent)
+   --fk-envelope-editor-curve-color: var(--fk-accent)
+   --fk-envelope-editor-curve-width: 1.25
+   --fk-envelope-editor-handle-bg: var(--fk-bg-raised)
+   --fk-envelope-editor-handle-bg-active: var(--fk-accent)
+   --fk-envelope-editor-handle-border: var(--fk-text-tertiary)
+   --fk-envelope-editor-handle-border-active: var(--fk-accent)
+   --fk-envelope-editor-handle-border-width: 1.1
+   --fk-envelope-editor-focus-color: var(--fk-accent)
+   --fk-envelope-editor-focus-width: 1.25
+   --fk-envelope-editor-disabled-opacity: 0.55
+   --fk-envelope-editor-readonly-opacity: 0.64
+ */
+
 .fk-envelope-editor {
   min-width: 0;
 }
@@ -18,19 +41,19 @@
 }
 
 .fk-envelope-editor__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-envelope-editor-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-envelope-editor-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-envelope-editor-surface-border-width, var(--fk-border-width));
 }
 
 .fk-envelope-editor__grid line {
-  stroke: var(--fk-border);
+  stroke: var(--fk-envelope-editor-grid-color, var(--fk-border));
   stroke-opacity: 0.18;
   stroke-width: 0.75;
 }
 
 .fk-envelope-editor__baseline {
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-envelope-editor-baseline-color, var(--fk-text-tertiary));
   stroke-opacity: 0.42;
   stroke-width: 0.75;
 }
@@ -40,21 +63,21 @@
 }
 
 .fk-envelope-editor--audio .fk-envelope-editor__area {
-  fill: var(--fk-accent-subtle);
+  fill: var(--fk-envelope-editor-area-bg-audio, var(--fk-accent-subtle));
   fill-opacity: 0.12;
 }
 
 .fk-envelope-editor--motion .fk-envelope-editor__area {
-  fill: color-mix(in srgb, var(--fk-accent-subtle) 18%, transparent);
+  fill: var(--fk-envelope-editor-area-bg-motion, color-mix(in srgb, var(--fk-accent-subtle) 18%, transparent));
 }
 
 .fk-envelope-editor__curve {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-envelope-editor-curve-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-opacity: 0.78;
-  stroke-width: 1.25;
+  stroke-width: var(--fk-envelope-editor-curve-width, 1.25);
 }
 
 .fk-envelope-editor--motion .fk-envelope-editor__curve {
@@ -78,30 +101,30 @@
 .fk-envelope-editor__handle-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 1.25;
+  stroke-width: var(--fk-envelope-editor-focus-width, 1.25);
 }
 
 .fk-envelope-editor__handle-outer {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-text-tertiary);
-  stroke-width: 1.1;
+  fill: var(--fk-envelope-editor-handle-bg, var(--fk-bg-raised));
+  stroke: var(--fk-envelope-editor-handle-border, var(--fk-text-tertiary));
+  stroke-width: var(--fk-envelope-editor-handle-border-width, 1.1);
 }
 
 .fk-envelope-editor__handle[data-dragging] .fk-envelope-editor__handle-outer {
-  fill: var(--fk-accent);
-  stroke: var(--fk-accent);
+  fill: var(--fk-envelope-editor-handle-bg-active, var(--fk-accent));
+  stroke: var(--fk-envelope-editor-handle-border-active, var(--fk-accent));
 }
 
 .fk-envelope-editor__handle:focus-visible .fk-envelope-editor__handle-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-envelope-editor-focus-color, var(--fk-accent));
 }
 
 .fk-envelope-editor__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-envelope-editor-disabled-opacity, 0.55);
 }
 
 .fk-envelope-editor--readonly {
-  opacity: 0.64;
+  opacity: var(--fk-envelope-editor-readonly-opacity, 0.64);
 }
 
 .fk-envelope-editor--compact .fk-envelope-editor__canvas {

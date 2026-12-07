@@ -14,7 +14,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import { FloatingPortal, useAnchoredOverlay } from '../floating-overlay';
+import { FloatingPortal, useAnchoredOverlay, useFloatingLayer } from '../floating-overlay';
 
 export type ToolbarOrientation = 'horizontal' | 'vertical';
 export type ToolbarVariant = 'solid' | 'ghost';
@@ -161,6 +161,7 @@ export const ToolbarGroup = forwardRef<HTMLDivElement, ToolbarGroupProps>(functi
   const isOpen = open ?? uncontrolledOpen;
   const groupRef = useRef<HTMLDivElement>(null);
   const flyoutRef = useRef<HTMLDivElement>(null);
+  const layer = useFloatingLayer(groupRef, flyoutRef);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const openedByHold = useRef(false);
   const flyoutId = useId();
@@ -199,10 +200,7 @@ export const ToolbarGroup = forwardRef<HTMLDivElement, ToolbarGroupProps>(functi
     if (!isOpen) return;
 
     const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (!groupRef.current?.contains(target) && !flyoutRef.current?.contains(target)) {
-        setOpen(false);
-      }
+      if (!layer.contains(event.target)) setOpen(false);
     };
 
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -315,7 +313,7 @@ export const ToolbarGroup = forwardRef<HTMLDivElement, ToolbarGroupProps>(functi
     >
       {triggerElement}
       {isOpen && (
-        <FloatingPortal>
+        <FloatingPortal layer={layer}>
           <div
             ref={flyoutRef}
             id={flyoutId}
@@ -326,7 +324,7 @@ export const ToolbarGroup = forwardRef<HTMLDivElement, ToolbarGroupProps>(functi
             data-side={floatingFlyout.side}
             data-positioned={floatingFlyout.positioned || undefined}
             role="group"
-            style={floatingFlyout.style}
+            style={{ ...floatingFlyout.style, zIndex: layer.zIndex }}
           >
             {children}
           </div>

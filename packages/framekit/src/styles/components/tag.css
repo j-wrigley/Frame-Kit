@@ -5,24 +5,39 @@
    changes in exactly one place.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-tag-font: var(--fk-label-font)
+   --fk-tag-size: var(--fk-label-size)
+   --fk-tag-weight: var(--fk-label-weight)
+   --fk-tag-tracking: var(--fk-label-tracking)
+   --fk-tag-transform: var(--fk-label-transform)
+   --fk-tag-line-height: var(--fk-lh-none)
+   --fk-tag-text: var(--fk-text-tertiary)
+   --fk-tag-text-secondary: var(--fk-text-secondary)
+   --fk-tag-text-primary: var(--fk-text-primary)
+   --fk-tag-text-accent: var(--fk-accent-text)
+ */
+
 .fk-tag {
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: var(--fk-tracking-label);
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--fk-text-tertiary);
+  font-family: var(--fk-tag-font, var(--fk-label-font, var(--fk-font-mono)));
+  font-size: var(--fk-tag-size, var(--fk-label-size, var(--fk-fs-0)));
+  font-weight: var(--fk-tag-weight, var(--fk-label-weight, var(--fk-fw-medium)));
+  letter-spacing: var(--fk-tag-tracking, var(--fk-label-tracking, var(--fk-tracking-label)));
+  line-height: var(--fk-tag-line-height, var(--fk-lh-none));
+  text-transform: var(--fk-tag-transform, var(--fk-label-transform, uppercase));
+  color: var(--fk-tag-text, var(--fk-text-tertiary));
 }
 
 .fk-tag--secondary {
-  color: var(--fk-text-secondary);
+  color: var(--fk-tag-text-secondary, var(--fk-text-secondary));
 }
 
 .fk-tag--primary {
-  color: var(--fk-text-primary);
+  color: var(--fk-tag-text-primary, var(--fk-text-primary));
 }
 
 .fk-tag--accent {
-  color: var(--fk-accent-text);
+  color: var(--fk-tag-text-accent, var(--fk-accent-text));
 }

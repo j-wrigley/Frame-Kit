@@ -3,6 +3,83 @@
    Contained patching graph for creative workflows.
    ───────────────────────────────────────────────────────────── */
 
+/* Geometry is mirrored in JS and stays raw here: the node width (148px,
+   NODE_WIDTH), header height (32px, NODE_HEADER_HEIGHT), port-row height
+   (22px, PORT_ROW_HEIGHT) and the ports' 8px top/bottom padding (PORTS_TOP,
+   PORTS_BOTTOM) in NodeCanvas.tsx place every wire end. Change them together
+   or the wires miss the ports. Only the look is tokenised below. */
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-node-canvas-border-width: var(--fk-border-width)
+   --fk-node-canvas-bg: var(--fk-bg-control)
+   --fk-node-canvas-border: var(--fk-border-control)
+   --fk-node-canvas-radius: var(--fk-radius-sm)
+   --fk-node-canvas-scrollbar: var(--fk-border-control-hover)
+   --fk-node-canvas-grid: var(--fk-border-subtle)
+   --fk-node-canvas-grid-size: 24px
+   --fk-node-canvas-wire: var(--fk-accent)
+   --fk-node-canvas-wire-width: 1.5
+   --fk-node-canvas-wire-width-hover: 2.25
+   --fk-node-canvas-wire-focus: var(--fk-text-primary)
+   --fk-node-canvas-wire-width-focus: 2.5
+   --fk-node-canvas-wire-opacity-preview: 0.78
+   --fk-node-canvas-wire-end-fill: var(--fk-bg-raised)
+   --fk-node-canvas-wire-end-width: 1.25
+   --fk-node-canvas-node-text: var(--fk-text-secondary)
+   --fk-node-canvas-node-bg: var(--fk-bg-raised)
+   --fk-node-canvas-node-border: var(--fk-border-control-hover)
+   --fk-node-canvas-node-border-hover: var(--fk-accent-muted)
+   --fk-node-canvas-node-radius: var(--fk-radius-sm)
+   --fk-node-canvas-node-shadow: 0 1px 0 rgb(0 0 0 / 12%)
+   --fk-node-canvas-node-ring-active: var(--fk-accent)
+   --fk-node-canvas-node-shadow-active: 0 4px 14px rgb(0 0 0 / 14%)
+   --fk-node-canvas-duration: var(--fk-duration-fast)
+   --fk-node-canvas-ease: var(--fk-ease)
+   --fk-node-canvas-header-text: var(--fk-text-primary)
+   --fk-node-canvas-header-bg: var(--fk-bg-surface)
+   --fk-node-canvas-divider: var(--fk-border-subtle)
+   --fk-node-canvas-title-size: var(--fk-fs-1)
+   --fk-node-canvas-title-weight: var(--fk-fw-medium)
+   --fk-node-canvas-title-lh: var(--fk-lh-tight)
+   --fk-node-canvas-kind-text: var(--fk-text-tertiary)
+   --fk-node-canvas-kind-font: var(--fk-label-font)
+   --fk-node-canvas-kind-size: 8px
+   --fk-node-canvas-kind-weight: var(--fk-label-weight)
+   --fk-node-canvas-kind-tracking: var(--fk-label-tracking)
+   --fk-node-canvas-kind-transform: var(--fk-label-transform)
+   --fk-node-canvas-content-bg: var(--fk-bg-surface)
+   --fk-node-canvas-content-pad: 6px
+   --fk-node-canvas-stripe-width: 2px
+   --fk-node-canvas-stripe-accent: var(--fk-accent)
+   --fk-node-canvas-stripe-success: var(--fk-success)
+   --fk-node-canvas-stripe-warning: var(--fk-warning)
+   --fk-node-canvas-stripe-danger: var(--fk-danger)
+   --fk-node-canvas-port-text: var(--fk-text-secondary)
+   --fk-node-canvas-port-text-focus: var(--fk-accent)
+   --fk-node-canvas-port-font: var(--fk-font-sans)
+   --fk-node-canvas-port-size: var(--fk-fs-0)
+   --fk-node-canvas-port-lh: var(--fk-lh-tight)
+   --fk-node-canvas-port-gap: 5px
+   --fk-node-canvas-port-dot-size: 7px
+   --fk-node-canvas-port-dot-bg: var(--fk-bg-raised)
+   --fk-node-canvas-port-dot-border: var(--fk-text-tertiary)
+   --fk-node-canvas-port-dot-radius: 999px
+   --fk-node-canvas-port-dot-active: var(--fk-accent)
+   --fk-node-canvas-port-dot-scale-active: 1.16
+   --fk-node-canvas-port-dot-halo: var(--fk-accent-subtle)
+   --fk-node-canvas-port-dot-halo-width: 3px
+   --fk-node-canvas-port-opacity-patching: 0.72
+   --fk-node-canvas-status-text: var(--fk-text-tertiary)
+   --fk-node-canvas-status-size: var(--fk-fs-0)
+   --fk-node-canvas-status-lh: var(--fk-lh-snug)
+   --fk-node-canvas-disconnect-text: var(--fk-text-secondary)
+   --fk-node-canvas-disconnect-text-hover: var(--fk-danger)
+   --fk-node-canvas-disconnect-weight: var(--fk-fw-medium)
+   --fk-node-canvas-focus-color: var(--fk-accent)
+   --fk-node-canvas-opacity-disabled: 0.55
+ */
+
 .fk-node-canvas {
   display: grid;
   min-width: 0;
@@ -11,10 +88,10 @@
 
 .fk-node-canvas__viewport {
   overflow: auto;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
-  scrollbar-color: var(--fk-border-control-hover) transparent;
+  background: var(--fk-node-canvas-bg, var(--fk-bg-control));
+  border: var(--fk-node-canvas-border-width, var(--fk-border-width)) solid var(--fk-node-canvas-border, var(--fk-border-control));
+  border-radius: var(--fk-node-canvas-radius, var(--fk-radius-sm));
+  scrollbar-color: var(--fk-node-canvas-scrollbar, var(--fk-border-control-hover)) transparent;
 }
 
 .fk-node-canvas__workspace {
@@ -22,10 +99,10 @@
   min-width: 100%;
   overflow: hidden;
   background-image:
-    linear-gradient(var(--fk-border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--fk-border-subtle) 1px, transparent 1px);
+    linear-gradient(var(--fk-node-canvas-grid, var(--fk-border-subtle)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fk-node-canvas-grid, var(--fk-border-subtle)) 1px, transparent 1px);
   background-position: -1px -1px;
-  background-size: 24px 24px;
+  background-size: var(--fk-node-canvas-grid-size, 24px) var(--fk-node-canvas-grid-size, 24px);
 }
 
 .fk-node-canvas__connections {
@@ -37,15 +114,15 @@
 
 .fk-node-canvas__connection path {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-node-canvas-wire, var(--fk-accent));
   stroke-linecap: round;
-  stroke-width: 1.5;
+  stroke-width: var(--fk-node-canvas-wire-width, 1.5);
 }
 
 .fk-node-canvas__connection circle {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.25;
+  fill: var(--fk-node-canvas-wire-end-fill, var(--fk-bg-raised));
+  stroke: var(--fk-node-canvas-wire, var(--fk-accent));
+  stroke-width: var(--fk-node-canvas-wire-end-width, 1.25);
 }
 
 .fk-node-canvas__connection--interactive {
@@ -61,51 +138,51 @@
 
 .fk-node-canvas__connection--interactive:hover path:not(.fk-node-canvas__connection-hit),
 .fk-node-canvas__connection--interactive[data-active] path:not(.fk-node-canvas__connection-hit) {
-  stroke-width: 2.25;
+  stroke-width: var(--fk-node-canvas-wire-width-hover, 2.25);
 }
 
 .fk-node-canvas__connection--interactive[data-active] circle {
-  fill: var(--fk-accent);
+  fill: var(--fk-node-canvas-wire, var(--fk-accent));
 }
 
 .fk-node-canvas__connection--interactive:focus-visible path:not(.fk-node-canvas__connection-hit) {
-  stroke: var(--fk-text-primary);
-  stroke-width: 2.5;
+  stroke: var(--fk-node-canvas-wire-focus, var(--fk-text-primary));
+  stroke-width: var(--fk-node-canvas-wire-width-focus, 2.5);
 }
 
 .fk-node-canvas__connection--preview path {
   stroke-dasharray: 4 4;
-  stroke-opacity: 0.78;
+  stroke-opacity: var(--fk-node-canvas-wire-opacity-preview, 0.78);
 }
 
 .fk-node-canvas__connection--preview circle:last-child {
-  fill: var(--fk-accent);
+  fill: var(--fk-node-canvas-wire, var(--fk-accent));
 }
 
 .fk-node-canvas__node {
   position: absolute;
   z-index: 1;
-  width: 148px;
+  width: 148px; /* NODE_WIDTH in NodeCanvas.tsx */
   overflow: hidden;
-  color: var(--fk-text-secondary);
-  background: var(--fk-bg-raised);
-  border: 1px solid var(--fk-border-control-hover);
-  border-radius: var(--fk-radius-sm);
-  box-shadow: 0 1px 0 rgb(0 0 0 / 12%);
+  color: var(--fk-node-canvas-node-text, var(--fk-text-secondary));
+  background: var(--fk-node-canvas-node-bg, var(--fk-bg-raised));
+  border: var(--fk-node-canvas-border-width, var(--fk-border-width)) solid var(--fk-node-canvas-node-border, var(--fk-border-control-hover));
+  border-radius: var(--fk-node-canvas-node-radius, var(--fk-radius-sm));
+  box-shadow: var(--fk-node-canvas-node-shadow, 0 1px 0 rgb(0 0 0 / 12%));
   transition:
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    box-shadow var(--fk-duration-fast) var(--fk-ease);
+    border-color var(--fk-node-canvas-duration, var(--fk-duration-fast)) var(--fk-node-canvas-ease, var(--fk-ease)),
+    box-shadow var(--fk-node-canvas-duration, var(--fk-duration-fast)) var(--fk-node-canvas-ease, var(--fk-ease));
 }
 
 .fk-node-canvas__node:hover,
 .fk-node-canvas__node[data-active] {
-  border-color: var(--fk-accent-muted);
+  border-color: var(--fk-node-canvas-node-border-hover, var(--fk-accent-muted));
 }
 
 .fk-node-canvas__node[data-active] {
   box-shadow:
-    0 0 0 1px var(--fk-accent),
-    0 4px 14px rgb(0 0 0 / 14%);
+    0 0 0 var(--fk-node-canvas-border-width, var(--fk-border-width)) var(--fk-node-canvas-node-ring-active, var(--fk-accent)),
+    var(--fk-node-canvas-node-shadow-active, 0 4px 14px rgb(0 0 0 / 14%));
 }
 
 .fk-node-canvas__node[data-dragging] {
@@ -122,12 +199,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 32px;
+  min-height: 32px; /* NODE_HEADER_HEIGHT in NodeCanvas.tsx */
   gap: var(--fk-space-2);
   padding: 0 var(--fk-space-2);
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-surface);
-  border-bottom: 1px solid var(--fk-border-subtle);
+  color: var(--fk-node-canvas-header-text, var(--fk-text-primary));
+  background: var(--fk-node-canvas-header-bg, var(--fk-bg-surface));
+  border-bottom: var(--fk-node-canvas-border-width, var(--fk-border-width)) solid var(--fk-node-canvas-divider, var(--fk-border-subtle));
   cursor: grab;
   user-select: none;
 }
@@ -138,34 +215,34 @@
 
 .fk-node-canvas__node-title {
   overflow: hidden;
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1.2;
+  font-size: var(--fk-node-canvas-title-size, var(--fk-fs-1));
+  font-weight: var(--fk-node-canvas-title-weight, var(--fk-fw-medium));
+  line-height: var(--fk-node-canvas-title-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-node-canvas__node-kind {
   flex: none;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: 8px;
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: var(--fk-tracking-label);
-  line-height: 1;
-  text-transform: uppercase;
+  color: var(--fk-node-canvas-kind-text, var(--fk-text-tertiary));
+  font-family: var(--fk-node-canvas-kind-font, var(--fk-label-font, var(--fk-font-mono)));
+  font-size: var(--fk-node-canvas-kind-size, 8px);
+  font-weight: var(--fk-node-canvas-kind-weight, var(--fk-label-weight, var(--fk-fw-medium)));
+  letter-spacing: var(--fk-node-canvas-kind-tracking, var(--fk-label-tracking, var(--fk-tracking-label)));
+  line-height: var(--fk-lh-none);
+  text-transform: var(--fk-node-canvas-kind-transform, var(--fk-label-transform, uppercase));
 }
 
 .fk-node-canvas__ports {
   display: grid;
-  padding: 8px;
+  padding: 8px; /* PORTS_TOP / PORTS_BOTTOM in NodeCanvas.tsx */
 }
 
 .fk-node-canvas__node-content {
   box-sizing: border-box;
-  padding: 6px;
-  background: var(--fk-bg-surface);
-  border-top: 1px solid var(--fk-border-subtle);
+  padding: var(--fk-node-canvas-content-pad, 6px);
+  background: var(--fk-node-canvas-content-bg, var(--fk-bg-surface));
+  border-top: var(--fk-node-canvas-border-width, var(--fk-border-width)) solid var(--fk-node-canvas-divider, var(--fk-border-subtle));
 }
 
 .fk-node-canvas__node-content > * {
@@ -175,19 +252,19 @@
 .fk-node-canvas__port-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 22px;
+  min-height: 22px; /* PORT_ROW_HEIGHT in NodeCanvas.tsx */
 }
 
 .fk-node-canvas__port {
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  gap: 5px;
+  gap: var(--fk-node-canvas-port-gap, 5px);
   padding: 0;
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  line-height: 1.2;
+  color: var(--fk-node-canvas-port-text, var(--fk-text-secondary));
+  font-family: var(--fk-node-canvas-port-font, var(--fk-font-sans));
+  font-size: var(--fk-node-canvas-port-size, var(--fk-fs-0));
+  line-height: var(--fk-node-canvas-port-lh, var(--fk-lh-tight));
   text-align: left;
   background: transparent;
   border: 0;
@@ -206,17 +283,17 @@
 .fk-node-canvas__port-dot {
   display: block;
   flex: none;
-  width: 7px;
-  height: 7px;
-  background: var(--fk-bg-raised);
-  border: 1px solid var(--fk-text-tertiary);
-  border-radius: 999px;
+  width: var(--fk-node-canvas-port-dot-size, 7px);
+  height: var(--fk-node-canvas-port-dot-size, 7px);
+  background: var(--fk-node-canvas-port-dot-bg, var(--fk-bg-raised));
+  border: var(--fk-node-canvas-border-width, var(--fk-border-width)) solid var(--fk-node-canvas-port-dot-border, var(--fk-text-tertiary));
+  border-radius: var(--fk-node-canvas-port-dot-radius, 999px);
   box-sizing: border-box;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    box-shadow var(--fk-duration-fast) var(--fk-ease),
-    transform var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-node-canvas-duration, var(--fk-duration-fast)) var(--fk-node-canvas-ease, var(--fk-ease)),
+    border-color var(--fk-node-canvas-duration, var(--fk-duration-fast)) var(--fk-node-canvas-ease, var(--fk-ease)),
+    box-shadow var(--fk-node-canvas-duration, var(--fk-duration-fast)) var(--fk-node-canvas-ease, var(--fk-ease)),
+    transform var(--fk-node-canvas-duration, var(--fk-duration-fast)) var(--fk-node-canvas-ease, var(--fk-ease));
 }
 
 .fk-node-canvas__port--output .fk-node-canvas__port-dot {
@@ -228,17 +305,17 @@
 .fk-node-canvas__port:focus-visible .fk-node-canvas__port-dot,
 .fk-node-canvas__port[aria-pressed='true'] .fk-node-canvas__port-dot,
 .fk-node-canvas__port[data-connection-target] .fk-node-canvas__port-dot {
-  background: var(--fk-accent);
-  border-color: var(--fk-accent);
-  transform: scale(1.16);
+  background: var(--fk-node-canvas-port-dot-active, var(--fk-accent));
+  border-color: var(--fk-node-canvas-port-dot-active, var(--fk-accent));
+  transform: scale(var(--fk-node-canvas-port-dot-scale-active, 1.16));
 }
 
 .fk-node-canvas__port[data-connection-target] .fk-node-canvas__port-dot {
-  box-shadow: 0 0 0 3px var(--fk-accent-subtle);
+  box-shadow: 0 0 0 var(--fk-node-canvas-port-dot-halo-width, 3px) var(--fk-node-canvas-port-dot-halo, var(--fk-accent-subtle));
 }
 
 .fk-node-canvas--patching .fk-node-canvas__port--input:not([data-connection-target]) {
-  opacity: 0.72;
+  opacity: var(--fk-node-canvas-port-opacity-patching, 0.72);
 }
 
 .fk-node-canvas__port:focus-visible {
@@ -247,23 +324,23 @@
 
 .fk-node-canvas__port:focus-visible > span:last-child,
 .fk-node-canvas__port:focus-visible > span:first-child:not(.fk-node-canvas__port-dot) {
-  color: var(--fk-accent);
+  color: var(--fk-node-canvas-port-text-focus, var(--fk-accent));
 }
 
 .fk-node-canvas__node--accent .fk-node-canvas__node-header {
-  box-shadow: inset 2px 0 0 var(--fk-accent);
+  box-shadow: inset var(--fk-node-canvas-stripe-width, 2px) 0 0 var(--fk-node-canvas-stripe-accent, var(--fk-accent));
 }
 
 .fk-node-canvas__node--success .fk-node-canvas__node-header {
-  box-shadow: inset 2px 0 0 var(--fk-success);
+  box-shadow: inset var(--fk-node-canvas-stripe-width, 2px) 0 0 var(--fk-node-canvas-stripe-success, var(--fk-success));
 }
 
 .fk-node-canvas__node--warning .fk-node-canvas__node-header {
-  box-shadow: inset 2px 0 0 var(--fk-warning);
+  box-shadow: inset var(--fk-node-canvas-stripe-width, 2px) 0 0 var(--fk-node-canvas-stripe-warning, var(--fk-warning));
 }
 
 .fk-node-canvas__node--danger .fk-node-canvas__node-header {
-  box-shadow: inset 2px 0 0 var(--fk-danger);
+  box-shadow: inset var(--fk-node-canvas-stripe-width, 2px) 0 0 var(--fk-node-canvas-stripe-danger, var(--fk-danger));
 }
 
 .fk-node-canvas__status {
@@ -272,9 +349,9 @@
   min-width: 0;
   gap: var(--fk-space-2);
   padding: 0 var(--fk-space-1);
-  color: var(--fk-text-tertiary);
-  font-size: var(--fk-fs-0);
-  line-height: 1.25;
+  color: var(--fk-node-canvas-status-text, var(--fk-text-tertiary));
+  font-size: var(--fk-node-canvas-status-size, var(--fk-fs-0));
+  line-height: var(--fk-node-canvas-status-lh, var(--fk-lh-snug));
 }
 
 .fk-node-canvas__status > span:last-child {
@@ -287,11 +364,11 @@
   flex: none;
   margin-left: auto;
   padding: 0;
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1.25;
+  color: var(--fk-node-canvas-disconnect-text, var(--fk-text-secondary));
+  font-family: var(--fk-node-canvas-port-font, var(--fk-font-sans));
+  font-size: var(--fk-node-canvas-status-size, var(--fk-fs-0));
+  font-weight: var(--fk-node-canvas-disconnect-weight, var(--fk-fw-medium));
+  line-height: var(--fk-node-canvas-status-lh, var(--fk-lh-snug));
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -299,16 +376,16 @@
 
 .fk-node-canvas__disconnect:hover,
 .fk-node-canvas__disconnect:focus-visible {
-  color: var(--fk-danger);
+  color: var(--fk-node-canvas-disconnect-text-hover, var(--fk-danger));
 }
 
 .fk-node-canvas__disconnect:focus-visible {
-  outline: 1px solid var(--fk-accent);
-  outline-offset: 2px;
+  outline: var(--fk-node-canvas-border-width, var(--fk-border-width)) solid var(--fk-node-canvas-focus-color, var(--fk-accent));
+  outline-offset: var(--fk-focus-outline-offset);
 }
 
 .fk-node-canvas--disabled {
-  opacity: 0.55;
+  opacity: var(--fk-node-canvas-opacity-disabled, 0.55);
 }
 
 @media (forced-colors: active) {

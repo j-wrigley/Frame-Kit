@@ -5,6 +5,7 @@ import {
   EasingGraph,
   type EasingCurve,
   NumberInput,
+  SegmentedSwitch,
 } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
 
@@ -31,6 +32,40 @@ function clamp(value: number) {
   return Math.min(1, Math.max(0, value));
 }
 
+/** A spring from rest to 1: underdamped, so it overshoots and settles. The
+ *  time axis is stretched so the curve has settled by the right edge. */
+function spring(bounce: number) {
+  const damping = 1 - bounce;
+  const frequency = 2 * Math.PI * 2.2;
+  const decay = 4.5 * damping + 1.2;
+  return (t: number) =>
+    t >= 1 ? 1 : 1 - Math.exp(-decay * t * 2.2) * Math.cos(frequency * t * (1 + bounce));
+}
+
+/** A cubic bézier as a function of progress, without clamping (overshoot). */
+function bezier(x1: number, y1: number, x2: number, y2: number) {
+  const at = (a: number, b: number, t: number) =>
+    3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t;
+  return (x: number) => {
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (at(x1, x2, mid) < x) lo = mid;
+      else hi = mid;
+    }
+    return at(y1, y2, (lo + hi) / 2);
+  };
+}
+
+const FUNCTION_EXAMPLES = {
+  gentle: { label: 'Gentle spring', fn: spring(0.35) },
+  bouncy: { label: 'Bouncy spring', fn: spring(0.6) },
+  overshoot: { label: 'Overshoot', fn: bezier(0.34, 1.56, 0.64, 1) },
+  steps: { label: 'Steps', fn: (t: number) => (t >= 1 ? 1 : Math.floor(t * 5) / 5) },
+} as const;
+type FunctionExample = keyof typeof FUNCTION_EXAMPLES;
+
 function formatCurve(curve: EasingCurve) {
   return `cubic-bezier(${curve.x1.toFixed(2)}, ${curve.y1.toFixed(2)}, ${curve.x2.toFixed(2)}, ${curve.y2.toFixed(2)})`;
 }
@@ -38,6 +73,7 @@ function formatCurve(curve: EasingCurve) {
 export function EasingGraphPage() {
   const [preset, setPreset] = useState<PresetValue>('ease');
   const [customCurve, setCustomCurve] = useState<EasingCurve>(PRESET_CURVES.ease);
+  const [example, setExample] = useState<FunctionExample>('bouncy');
   const isCustom = preset === 'custom';
   const curve = isCustom ? customCurve : PRESET_CURVES[preset];
 
@@ -144,6 +180,33 @@ export function EasingGraphPage() {
         </p>
       </Section>
 
+      <Section title="Springs and overshoot">
+        <p className="section-intro">
+          A bézier cannot draw a spring. Pass <code>curveFunction</code> to draw any easing from
+          progress to value: the graph turns read-only and grows to show the overshoot, with faint
+          rules marking where 0 and 1 sit.
+        </p>
+        <div className="demo">
+          <div className="easing-inspector" aria-label="Function easing example">
+            <SegmentedSwitch
+              size="sm"
+              fullWidth
+              aria-label="Easing"
+              options={(Object.keys(FUNCTION_EXAMPLES) as FunctionExample[]).map((value) => ({
+                value,
+                label: FUNCTION_EXAMPLES[value].label,
+              }))}
+              value={example}
+              onValueChange={(value) => setExample(value as FunctionExample)}
+            />
+            <EasingGraph
+              curveFunction={FUNCTION_EXAMPLES[example].fn}
+              label={`${FUNCTION_EXAMPLES[example].label} easing curve`}
+            />
+          </div>
+        </div>
+      </Section>
+
       <Section title="Keep motion decisions clear">
         <div className="easing-guidance">
           <div>
@@ -186,7 +249,10 @@ const [curve, setCurve] = useState<EasingCurve>({
   label="Animation easing curve"
 />;
 
-// Compose with Dropdown and NumberInput for presets and exact values.`}</code>
+// Compose with Dropdown and NumberInput for presets and exact values.
+
+// Any easing as a function (springs, overshoot, steps): read-only.
+<EasingGraph curveFunction={(t) => springEase(t)} label="Bouncy spring" />;`}</code>
         </pre>
       </Section>
     </>

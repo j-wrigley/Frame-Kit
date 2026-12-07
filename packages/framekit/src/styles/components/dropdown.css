@@ -3,8 +3,76 @@
    Custom lists, composed anchored panels, and inline disclosures.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-dropdown-font: var(--fk-font-sans)
+   --fk-dropdown-duration: var(--fk-duration-fast)
+   --fk-dropdown-ease: var(--fk-ease)
+   --fk-dropdown-chevron-size: var(--fk-icon-md)
+   --fk-dropdown-chevron-color: var(--fk-text-tertiary)
+   --fk-dropdown-chevron-color-open: var(--fk-accent-text)
+   --fk-dropdown-h-sm: var(--fk-control-h-sm)
+   --fk-dropdown-h-md: var(--fk-control-h-md)
+   --fk-dropdown-trigger-gap: var(--fk-space-2)
+   --fk-dropdown-trigger-pad-start: var(--fk-space-3)
+   --fk-dropdown-trigger-pad-end: var(--fk-space-2)
+   --fk-dropdown-trigger-text: var(--fk-text-primary)
+   --fk-dropdown-trigger-bg: var(--fk-field-bg)
+   --fk-dropdown-trigger-bg-hover: var(--fk-bg-raised)
+   --fk-dropdown-trigger-border: var(--fk-field-border)
+   --fk-dropdown-trigger-border-hover: var(--fk-field-border-hover)
+   --fk-dropdown-trigger-radius: var(--fk-field-radius)
+   --fk-dropdown-label-size: var(--fk-fs-1)
+   --fk-dropdown-label-weight: var(--fk-fw-medium)
+   --fk-dropdown-label-tracking: 0
+   --fk-dropdown-label-lh: var(--fk-lh-tight)
+   --fk-dropdown-menu-max-h: 360px
+   --fk-dropdown-option-pad-y: 5px
+   --fk-dropdown-option-gap: 1px
+   --fk-dropdown-option-text-disabled: var(--fk-text-disabled)
+   --fk-dropdown-option-desc-size: var(--fk-fs-0)
+   --fk-dropdown-option-desc-lh: var(--fk-lh-tight)
+   --fk-nested-dropdown-trigger-h: var(--fk-control-h-md)
+   --fk-dropdown-summary-color: var(--fk-text-tertiary)
+   --fk-dropdown-summary-size: var(--fk-fs-0)
+   --fk-dropdown-summary-weight: var(--fk-fw-regular)
+   --fk-nested-dropdown-panel-gap: var(--fk-space-2)
+   --fk-nested-dropdown-panel-pad: var(--fk-space-2)
+   --fk-disclosure-label-weight: var(--fk-dropdown-label-weight)
+   --fk-disclosure-bg: var(--fk-bg-control)
+   --fk-disclosure-border: var(--fk-border-control)
+   --fk-disclosure-radius: var(--fk-radius-sm)
+   --fk-disclosure-trigger-h: 36px
+   --fk-disclosure-trigger-gap: var(--fk-space-2)
+   --fk-disclosure-trigger-pad-x: var(--fk-space-2)
+   --fk-disclosure-trigger-text: var(--fk-text-primary)
+   --fk-disclosure-trigger-bg-hover: var(--fk-bg-control-hover)
+   --fk-disclosure-content-gap: var(--fk-space-1)
+   --fk-disclosure-content-pad: var(--fk-space-2)
+   --fk-disclosure-content-bg: var(--fk-bg-raised)
+   --fk-disclosure-trigger-radius: var(--fk-radius-sm)
+   --fk-disclosure-chevron-color-open: var(--fk-text-secondary)
+   --fk-disclosure-chevron-color-hover: var(--fk-text-primary)
+   --fk-disclosure-plain-trigger-h: 32px
+   --fk-disclosure-plain-label-size: var(--fk-fs-2)
+   --fk-disclosure-plain-label-weight: var(--fk-fw-strong)
+   --fk-disclosure-plain-trigger-bg-hover: var(--fk-bg-control)
+   --fk-disclosure-plain-content-pad-y: var(--fk-space-2)
+   --fk-disclosure-soft-bg: var(--fk-bg-control)
+   --fk-disclosure-soft-radius: var(--fk-radius-md)
+   --fk-disclosure-soft-trigger-h: 32px
+   --fk-disclosure-soft-trigger-pad-start: var(--fk-space-3)
+   --fk-disclosure-soft-trigger-bg-hover: var(--fk-bg-control-hover)
+   --fk-disclosure-soft-content-pad-top: var(--fk-space-2)
+   --fk-disclosure-soft-content-pad-x: var(--fk-space-3)
+   --fk-disclosure-soft-content-pad-bottom: var(--fk-space-3)
+   --fk-disclosure-reveal-duration: var(--fk-duration-fast)
+   --fk-disclosure-reveal-ease: var(--fk-ease)
+ */
+
 .fk-dropdown {
-  --fk-dropdown-height: 30px;
+  --fk-dropdown-height: var(--fk-dropdown-h-md, var(--fk-control-h-md));
 
   position: relative;
   display: inline-block;
@@ -18,7 +86,7 @@
 }
 
 .fk-dropdown--sm {
-  --fk-dropdown-height: 24px;
+  --fk-dropdown-height: var(--fk-dropdown-h-sm, var(--fk-control-h-sm));
 }
 
 .fk-dropdown__trigger,
@@ -33,40 +101,40 @@
   align-items: center;
   width: 100%;
   height: var(--fk-dropdown-height);
-  gap: var(--fk-space-2);
-  padding: 0 var(--fk-space-2) 0 var(--fk-space-3);
-  color: var(--fk-text-primary);
+  gap: var(--fk-dropdown-trigger-gap, var(--fk-space-2));
+  padding: 0 var(--fk-dropdown-trigger-pad-end, var(--fk-space-2)) 0 var(--fk-dropdown-trigger-pad-start, var(--fk-space-3));
+  color: var(--fk-dropdown-trigger-text, var(--fk-text-primary));
   cursor: pointer;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  background: var(--fk-dropdown-trigger-bg, var(--fk-field-bg, var(--fk-bg-control)));
+  border: var(--fk-border-width) solid var(--fk-dropdown-trigger-border, var(--fk-field-border, var(--fk-border-control)));
+  border-radius: var(--fk-dropdown-trigger-radius, var(--fk-field-radius, var(--fk-radius-sm)));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease)),
+    border-color var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease)),
+    color var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease));
 }
 
 .fk-dropdown__trigger:hover,
 .fk-dropdown__trigger[aria-expanded='true'] {
-  background: var(--fk-bg-raised);
-  border-color: var(--fk-border-control-hover);
+  background: var(--fk-dropdown-trigger-bg-hover, var(--fk-bg-raised));
+  border-color: var(--fk-dropdown-trigger-border-hover, var(--fk-field-border-hover, var(--fk-border-control-hover)));
 }
 
 .fk-dropdown__trigger:focus-visible,
 .fk-nested-dropdown__trigger:focus-visible,
 .fk-disclosure__trigger:focus-visible {
   outline: var(--fk-focus-outline);
-  outline-offset: 2px;
+  outline-offset: var(--fk-focus-outline-offset);
 }
 
 .fk-dropdown__value {
   min-width: 0;
   overflow: hidden;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0;
-  line-height: 1.2;
+  font-family: var(--fk-dropdown-font, var(--fk-font-sans));
+  font-size: var(--fk-dropdown-label-size, var(--fk-fs-1));
+  font-weight: var(--fk-dropdown-label-weight, var(--fk-fw-medium));
+  letter-spacing: var(--fk-dropdown-label-tracking, 0);
+  line-height: var(--fk-dropdown-label-lh, var(--fk-lh-tight));
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -75,17 +143,17 @@
 .fk-dropdown__chevron,
 .fk-nested-dropdown__chevron,
 .fk-disclosure__chevron {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-dropdown-chevron-size, var(--fk-icon-md));
+  height: var(--fk-dropdown-chevron-size, var(--fk-icon-md));
   flex: none;
-  color: var(--fk-text-tertiary);
-  transition: transform var(--fk-duration-fast) var(--fk-ease);
+  color: var(--fk-dropdown-chevron-color, var(--fk-text-tertiary));
+  transition: transform var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease));
 }
 
 .fk-dropdown__trigger[aria-expanded='true'] .fk-dropdown__chevron,
 .fk-nested-dropdown__trigger[aria-expanded='true'] .fk-nested-dropdown__chevron,
 .fk-disclosure--open .fk-disclosure__chevron {
-  color: var(--fk-accent-text);
+  color: var(--fk-dropdown-chevron-color-open, var(--fk-accent-text));
   transform: rotate(180deg);
 }
 
@@ -94,72 +162,89 @@
   position: fixed;
   z-index: var(--fk-z-menu, 1000);
   display: grid;
-  gap: 2px;
-  padding: 4px;
-  background: var(--fk-bg-raised);
+  gap: var(--fk-menu-gap, 2px);
+  padding: var(--fk-menu-pad, 4px);
+  background: var(--fk-menu-bg, var(--fk-bg-raised));
   -webkit-backdrop-filter: var(--fk-surface-backdrop-filter);
   backdrop-filter: var(--fk-surface-backdrop-filter);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-md);
-  box-shadow: var(--fk-shadow-md);
+  border: var(--fk-border-width) solid var(--fk-menu-border, var(--fk-border-control));
+  border-radius: var(--fk-menu-radius, var(--fk-radius-md));
+  box-shadow: var(--fk-menu-shadow, var(--fk-shadow-md));
 }
 
 .fk-dropdown__menu {
   min-width: 0;
+  /* A long list scrolls: at most its cap, and never past the room the
+     overlay found on its side (--fk-floating-available-h). */
+  max-height: min(var(--fk-dropdown-menu-max-h, 360px), var(--fk-floating-available-h, calc(100vh - 24px)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 .fk-dropdown__option {
   display: grid;
-  min-height: 28px;
-  gap: 1px;
-  padding: 5px 7px;
-  color: var(--fk-text-secondary);
+  min-height: var(--fk-menu-item-h, 28px);
+  gap: var(--fk-dropdown-option-gap, 1px);
+  padding: var(--fk-dropdown-option-pad-y, 5px) var(--fk-menu-item-pad-x, 7px);
+  color: var(--fk-menu-item-text, var(--fk-text-secondary));
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: var(--fk-radius-xs);
+  border-radius: var(--fk-menu-item-radius, var(--fk-radius-xs));
   text-align: left;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease)),
+    color var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease));
 }
 
-.fk-dropdown__option:hover:not(:disabled),
-.fk-dropdown__option:focus-visible,
 .fk-dropdown__option[aria-selected='true'] {
-  color: var(--fk-accent-text);
-  background: var(--fk-bg-control);
+  color: var(--fk-menu-item-text-selected, var(--fk-accent-text));
+  background: var(--fk-menu-item-bg-selected, var(--fk-menu-item-bg-hover, var(--fk-bg-control)));
   outline: none;
+}
+
+/* The pointer or keyboard position; a design can give it its own fill. */
+.fk-dropdown__option:hover:not(:disabled),
+.fk-dropdown__option:focus-visible {
+  color: var(--fk-menu-item-text-active, var(--fk-menu-item-text-selected, var(--fk-accent-text)));
+  background: var(--fk-menu-item-bg-active, var(--fk-menu-item-bg-hover, var(--fk-bg-control)));
+  outline: none;
+}
+
+.fk-dropdown__option:hover:not(:disabled) .fk-dropdown__option-description,
+.fk-dropdown__option:focus-visible .fk-dropdown__option-description {
+  color: var(--fk-menu-item-text-muted-active, var(--fk-menu-item-text-muted, var(--fk-text-tertiary)));
 }
 
 .fk-dropdown__option-label {
   overflow: hidden;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0;
-  line-height: 1.2;
+  font-family: var(--fk-dropdown-font, var(--fk-font-sans));
+  font-size: var(--fk-dropdown-label-size, var(--fk-fs-1));
+  font-weight: var(--fk-dropdown-label-weight, var(--fk-fw-medium));
+  letter-spacing: var(--fk-dropdown-label-tracking, 0);
+  line-height: var(--fk-dropdown-label-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-dropdown__option-description {
   overflow: hidden;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  line-height: 1.2;
+  color: var(--fk-menu-item-text-muted, var(--fk-text-tertiary));
+  font-family: var(--fk-dropdown-font, var(--fk-font-sans));
+  font-size: var(--fk-dropdown-option-desc-size, var(--fk-fs-0));
+  line-height: var(--fk-dropdown-option-desc-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-dropdown__option:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-dropdown-option-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
 .fk-dropdown__option:disabled .fk-dropdown__option-description {
-  color: var(--fk-text-disabled);
+  color: var(--fk-dropdown-option-text-disabled, var(--fk-text-disabled));
 }
 
 .fk-nested-dropdown {
@@ -173,35 +258,35 @@
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   width: 100%;
-  min-height: 30px;
-  gap: var(--fk-space-2);
-  padding: 0 var(--fk-space-2) 0 var(--fk-space-3);
-  color: var(--fk-text-primary);
+  min-height: var(--fk-nested-dropdown-trigger-h, var(--fk-control-h-md));
+  gap: var(--fk-dropdown-trigger-gap, var(--fk-space-2));
+  padding: 0 var(--fk-dropdown-trigger-pad-end, var(--fk-space-2)) 0 var(--fk-dropdown-trigger-pad-start, var(--fk-space-3));
+  color: var(--fk-dropdown-trigger-text, var(--fk-text-primary));
   cursor: pointer;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  background: var(--fk-dropdown-trigger-bg, var(--fk-field-bg, var(--fk-bg-control)));
+  border: var(--fk-border-width) solid var(--fk-dropdown-trigger-border, var(--fk-field-border, var(--fk-border-control)));
+  border-radius: var(--fk-dropdown-trigger-radius, var(--fk-field-radius, var(--fk-radius-sm)));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease)),
+    border-color var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease)),
+    color var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease));
 }
 
 .fk-nested-dropdown__trigger:hover,
 .fk-nested-dropdown__trigger[aria-expanded='true'] {
-  background: var(--fk-bg-raised);
-  border-color: var(--fk-border-control-hover);
+  background: var(--fk-dropdown-trigger-bg-hover, var(--fk-bg-raised));
+  border-color: var(--fk-dropdown-trigger-border-hover, var(--fk-field-border-hover, var(--fk-border-control-hover)));
 }
 
 .fk-nested-dropdown__label,
 .fk-disclosure__label {
   min-width: 0;
   overflow: hidden;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0;
-  line-height: 1.2;
+  font-family: var(--fk-dropdown-font, var(--fk-font-sans));
+  font-size: var(--fk-dropdown-label-size, var(--fk-fs-1));
+  font-weight: var(--fk-disclosure-label-weight, var(--fk-dropdown-label-weight, var(--fk-fw-medium)));
+  letter-spacing: var(--fk-dropdown-label-tracking, 0);
+  line-height: var(--fk-dropdown-label-lh, var(--fk-lh-tight));
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -211,58 +296,58 @@
 .fk-disclosure__summary {
   min-width: 0;
   overflow: hidden;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: 0;
-  line-height: 1.2;
+  color: var(--fk-dropdown-summary-color, var(--fk-text-tertiary));
+  font-family: var(--fk-dropdown-font, var(--fk-font-sans));
+  font-size: var(--fk-dropdown-summary-size, var(--fk-fs-0));
+  font-weight: var(--fk-dropdown-summary-weight, var(--fk-fw-regular));
+  letter-spacing: var(--fk-dropdown-label-tracking, 0);
+  line-height: var(--fk-dropdown-label-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-nested-dropdown__panel {
   width: min(280px, calc(100vw - 48px));
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-2);
+  gap: var(--fk-nested-dropdown-panel-gap, var(--fk-space-2));
+  padding: var(--fk-nested-dropdown-panel-pad, var(--fk-space-2));
 }
 
 .fk-disclosure {
   width: min(100%, 360px);
   overflow: hidden;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  background: var(--fk-disclosure-bg, var(--fk-bg-control));
+  border: var(--fk-border-width) solid var(--fk-disclosure-border, var(--fk-border-control));
+  border-radius: var(--fk-disclosure-radius, var(--fk-radius-sm));
 }
 
 .fk-disclosure__trigger {
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-columns: var(--fk-dropdown-chevron-size, var(--fk-icon-md)) minmax(0, 1fr) auto;
   align-items: center;
   width: 100%;
-  min-height: 36px;
-  gap: var(--fk-space-2);
-  padding: 0 var(--fk-space-2);
-  color: var(--fk-text-primary);
+  min-height: var(--fk-disclosure-trigger-h, 36px);
+  gap: var(--fk-disclosure-trigger-gap, var(--fk-space-2));
+  padding: 0 var(--fk-disclosure-trigger-pad-x, var(--fk-space-2));
+  color: var(--fk-disclosure-trigger-text, var(--fk-text-primary));
   cursor: pointer;
   background: transparent;
   border: 0;
   text-align: left;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease)),
+    color var(--fk-dropdown-duration, var(--fk-duration-fast)) var(--fk-dropdown-ease, var(--fk-ease));
 }
 
 .fk-disclosure__trigger:hover {
-  background: var(--fk-bg-control-hover);
+  background: var(--fk-disclosure-trigger-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-disclosure__content {
   display: grid;
-  gap: var(--fk-space-1);
-  padding: var(--fk-space-2);
-  background: var(--fk-bg-raised);
-  border-top: 1px solid var(--fk-border-control);
+  gap: var(--fk-disclosure-content-gap, var(--fk-space-1));
+  padding: var(--fk-disclosure-content-pad, var(--fk-space-2));
+  background: var(--fk-disclosure-content-bg, var(--fk-bg-raised));
+  border-top: var(--fk-border-width) solid var(--fk-disclosure-border, var(--fk-border-control));
 }
 
 /* ── Disclosure variants ──────────────────────────────────────
@@ -285,14 +370,14 @@
 }
 
 .fk-disclosure--soft {
-  background: var(--fk-bg-control);
-  border-radius: var(--fk-radius-md);
+  background: var(--fk-disclosure-soft-bg, var(--fk-bg-control));
+  border-radius: var(--fk-disclosure-soft-radius, var(--fk-radius-md));
 }
 
 .fk-disclosure--plain > .fk-disclosure__trigger,
 .fk-disclosure--soft > .fk-disclosure__trigger {
-  grid-template-columns: minmax(0, 1fr) auto 14px;
-  border-radius: var(--fk-radius-sm);
+  grid-template-columns: minmax(0, 1fr) auto var(--fk-dropdown-chevron-size, var(--fk-icon-md));
+  border-radius: var(--fk-disclosure-trigger-radius, var(--fk-radius-sm));
 }
 
 .fk-disclosure--plain > .fk-disclosure__trigger > .fk-disclosure__label,
@@ -316,55 +401,56 @@
 
 .fk-disclosure--plain.fk-disclosure--open > .fk-disclosure__trigger > .fk-disclosure__chevron,
 .fk-disclosure--soft.fk-disclosure--open > .fk-disclosure__trigger > .fk-disclosure__chevron {
-  color: var(--fk-text-secondary);
+  color: var(--fk-disclosure-chevron-color-open, var(--fk-text-secondary));
   transform: rotate(0deg);
 }
 
 .fk-disclosure--plain > .fk-disclosure__trigger {
   width: calc(100% + 2 * var(--fk-space-2));
-  min-height: 32px;
+  min-height: var(--fk-disclosure-plain-trigger-h, 32px);
   margin-inline: calc(-1 * var(--fk-space-2));
 }
 
 .fk-disclosure--plain > .fk-disclosure__trigger > .fk-disclosure__label {
-  font-size: var(--fk-fs-2);
-  font-weight: var(--fk-fw-semibold);
+  font-size: var(--fk-disclosure-plain-label-size, var(--fk-fs-2));
+  font-weight: var(--fk-disclosure-plain-label-weight, var(--fk-fw-strong, var(--fk-fw-semibold)));
 }
 
 .fk-disclosure--plain > .fk-disclosure__trigger:hover,
 .fk-disclosure--soft > .fk-disclosure__trigger:hover {
-  background: var(--fk-bg-control);
+  background: var(--fk-disclosure-plain-trigger-bg-hover, var(--fk-bg-control));
 }
 
 .fk-disclosure--plain > .fk-disclosure__trigger:hover > .fk-disclosure__chevron,
 .fk-disclosure--soft > .fk-disclosure__trigger:hover > .fk-disclosure__chevron {
-  color: var(--fk-text-primary);
+  color: var(--fk-disclosure-chevron-color-hover, var(--fk-text-primary));
 }
 
 .fk-disclosure--soft > .fk-disclosure__trigger {
-  min-height: 32px;
-  padding: 0 var(--fk-space-2) 0 var(--fk-space-3);
+  min-height: var(--fk-disclosure-soft-trigger-h, 32px);
+  padding: 0 var(--fk-disclosure-trigger-pad-x, var(--fk-space-2)) 0 var(--fk-disclosure-soft-trigger-pad-start, var(--fk-space-3));
 }
 
 .fk-disclosure--soft > .fk-disclosure__trigger:hover {
-  background: var(--fk-bg-control-hover);
+  background: var(--fk-disclosure-soft-trigger-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-disclosure--plain > .fk-disclosure__content,
 .fk-disclosure--soft > .fk-disclosure__content {
   background: transparent;
   border-top: 0;
-  animation: fk-disclosure-reveal var(--fk-duration-fast) var(--fk-ease);
+  animation: fk-disclosure-reveal var(--fk-disclosure-reveal-duration, var(--fk-duration-fast)) var(--fk-disclosure-reveal-ease, var(--fk-ease));
 }
 
 /* Both variants own the gap under their title, so nested content (another
    disclosure, a list) never butts against the heading. */
 .fk-disclosure--plain > .fk-disclosure__content {
-  padding: var(--fk-space-2) 0;
+  padding: var(--fk-disclosure-plain-content-pad-y, var(--fk-space-2)) 0;
 }
 
 .fk-disclosure--soft > .fk-disclosure__content {
-  padding: var(--fk-space-2) var(--fk-space-3) var(--fk-space-3);
+  padding: var(--fk-disclosure-soft-content-pad-top, var(--fk-space-2)) var(--fk-disclosure-soft-content-pad-x, var(--fk-space-3))
+    var(--fk-disclosure-soft-content-pad-bottom, var(--fk-space-3));
 }
 
 @keyframes fk-disclosure-reveal {

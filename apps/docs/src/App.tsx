@@ -15,6 +15,7 @@ import {
 import { Colors } from './pages/Colors';
 import { Typography } from './pages/Typography';
 import { Spacing } from './pages/Spacing';
+import { Designs } from './pages/Designs';
 import { Elevation } from './pages/Elevation';
 import { Motion } from './pages/Motion';
 import { Icons } from './pages/Icons';
@@ -25,6 +26,7 @@ import { LoaderPage } from './pages/Loader';
 import { DropZonePage } from './pages/DropZonePage';
 import { Inputs } from './pages/Inputs';
 import { ComboboxPage } from './pages/ComboboxPage';
+import { TreeSelectPage } from './pages/TreeSelectPage';
 import { FieldNotePage } from './pages/FieldNotePage';
 import { StepperPage } from './pages/Stepper';
 import { SliderPage } from './pages/Slider';
@@ -63,6 +65,8 @@ import { NodeRowPage } from './pages/NodeRowPage';
 import { AxisFieldPage } from './pages/AxisFieldPage';
 import { DirectionPadPage } from './pages/DirectionPadPage';
 import { KeyframeLanePage } from './pages/KeyframeLanePage';
+import { BlockLanePage } from './pages/BlockLanePage';
+import { EasingPickerPage } from './pages/EasingPickerPage';
 import { VideoTimelinePage } from './pages/VideoTimelinePage';
 import { GradientEditorPage } from './pages/GradientEditorPage';
 import { HistogramScopePage } from './pages/HistogramScopePage';
@@ -86,6 +90,7 @@ const PAGES: Record<PageId, () => JSX.Element> = {
   colors: Colors,
   typography: Typography,
   spacing: Spacing,
+  designs: Designs,
   elevation: Elevation,
   motion: Motion,
   icons: Icons,
@@ -112,6 +117,7 @@ const PAGES: Record<PageId, () => JSX.Element> = {
   frames: Frames,
   sidebar: SidebarPage,
   dropdowns: Dropdowns,
+  'tree-select': TreeSelectPage,
   popover: PopoverPage,
   'context-menu': ContextMenuPage,
   'hover-cards-tooltips': HoverCardsAndTooltips,
@@ -134,6 +140,8 @@ const PAGES: Record<PageId, () => JSX.Element> = {
   'axis-field': AxisFieldPage,
   'direction-pad': DirectionPadPage,
   'keyframe-lane': KeyframeLanePage,
+  'block-lane': BlockLanePage,
+  'easing-picker': EasingPickerPage,
   'video-timeline': VideoTimelinePage,
   'gradient-editor': GradientEditorPage,
   'histogram-scope': HistogramScopePage,

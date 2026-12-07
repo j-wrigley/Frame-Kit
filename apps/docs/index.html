@@ -84,6 +84,14 @@
         if (localStorage.getItem('fk-theme') === 'dark') {
           document.documentElement.dataset.theme = 'dark';
         }
+        // The design (Frame is no attribute) and its density.
+        var fkDesign = localStorage.getItem('fk-design');
+        if (fkDesign && fkDesign !== 'frame') {
+          document.documentElement.dataset.design = fkDesign;
+          if (localStorage.getItem('fk-density') === 'comfortable') {
+            document.documentElement.dataset.density = 'comfortable';
+          }
+        }
         var fkAccent = localStorage.getItem('fk-accent');
         if (fkAccent && fkAccent !== 'graphite') {
           document.documentElement.dataset.accent = fkAccent;

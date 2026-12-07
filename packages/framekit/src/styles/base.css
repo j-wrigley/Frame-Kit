@@ -37,6 +37,13 @@ canvas {
   max-width: 100%;
 }
 
+/* An icon's drawing for another design stays hidden until that design is
+   on (designs/*.css shows it). Stated here because the svg rule above would
+   otherwise override its display="none" attribute. */
+.fk-icon-studio {
+  display: none !important;
+}
+
 button,
 input,
 select,

@@ -1,5 +1,7 @@
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useState,
   type CSSProperties,
@@ -24,16 +26,118 @@ export type FloatingPlacement =
   | 'left'
   | 'left-end';
 
+/**
+ * One open-able overlay (Popover, Dropdown menu, context menu …) and the
+ * overlays opened from inside it. Every overlay portals to `document.body`,
+ * so the DOM alone cannot say that a Dropdown menu belongs to the Popover it
+ * was opened from. The layer tree can: an overlay rendered inside another
+ * overlay's portal registers with it, and `contains` walks the whole tree.
+ * Outside-dismissal checks `layer.contains(target)` instead of its own
+ * elements, so picking from a nested menu is a click inside its parent.
+ */
+export interface FloatingLayer {
+  /** True when the node is in this overlay's own elements or in any overlay
+   * opened from inside it, however deep. */
+  contains(target: EventTarget | null): boolean;
+  /** True when the node is in an overlay opened from inside this one, not in
+   * this one's own elements. A document-level Escape handler skips these: the
+   * nested overlay closes first, on its own. */
+  nestedContains(target: EventTarget | null): boolean;
+  /** How many overlays this one is nested in. 0 at the top. */
+  readonly depth: number;
+  /**
+   * The stacking order for a nested overlay's surface: one step above the
+   * popover layer per level, so a menu opened from inside a Popover (or a
+   * Popover inside a Popover) draws above its parent. `undefined` at the top
+   * level, where the component's own CSS z-index applies.
+   */
+  readonly zIndex: string | undefined;
+}
+
+interface FloatingLayerNode extends FloatingLayer {
+  depth: number;
+  zIndex: string | undefined;
+  elements: ReadonlyArray<RefObject<HTMLElement | null>>;
+  children: Set<FloatingLayerNode>;
+}
+
+const FloatingLayerContext = createContext<FloatingLayerNode | null>(null);
+
+function createLayerNode(): FloatingLayerNode {
+  const node: FloatingLayerNode = {
+    depth: 0,
+    zIndex: undefined,
+    elements: [],
+    children: new Set(),
+    contains(target) {
+      if (!(target instanceof Node)) return false;
+      for (const element of node.elements) {
+        if (element.current?.contains(target)) return true;
+      }
+      return node.nestedContains(target);
+    },
+    nestedContains(target) {
+      if (!(target instanceof Node)) return false;
+      for (const child of node.children) {
+        // Only an open child counts. A closed one still has its trigger
+        // inside this surface, and Escape there must close this overlay.
+        // Surfaces (every element after the trigger) unmount when closed.
+        if (!child.elements.slice(1).some((element) => element.current?.isConnected)) continue;
+        if (child.contains(target)) return true;
+      }
+      return false;
+    },
+  };
+  return node;
+}
+
+/**
+ * Makes this overlay a layer in the shared overlay tree. Pass the elements
+ * that count as "inside": usually the trigger root and the portaled surface.
+ * Hand the returned layer to `FloatingPortal` so overlays opened from inside
+ * the surface register with it.
+ */
+export function useFloatingLayer(...elements: Array<RefObject<HTMLElement | null>>): FloatingLayer {
+  const parent = useContext(FloatingLayerContext);
+  const [layer] = useState(createLayerNode);
+  layer.elements = elements;
+  layer.depth = parent ? parent.depth + 1 : 0;
+  layer.zIndex = parent ? `calc(var(--fk-z-popover, 1100) + ${layer.depth})` : undefined;
+
+  useEffect(() => {
+    if (!parent) return undefined;
+    parent.children.add(layer);
+    return () => {
+      parent.children.delete(layer);
+    };
+  }, [layer, parent]);
+
+  return layer;
+}
+
 interface FloatingPortalProps {
   children: ReactNode;
+  /**
+   * The overlay this portal's content belongs to, from `useFloatingLayer`.
+   * Overlays rendered inside the content register with it, so they count as
+   * inside it for outside-dismissal.
+   */
+  layer?: FloatingLayer;
 }
 
 /** Keeps transient UI out of clipped component trees and in the document's
  * shared overlay layer. The child remains in its original React tree, so
  * context and synthetic event propagation are preserved. */
-export function FloatingPortal({ children }: FloatingPortalProps) {
+export function FloatingPortal({ children, layer }: FloatingPortalProps) {
   if (typeof document === 'undefined') return null;
-  return createPortal(children, document.body);
+  const content = layer ? (
+    <FloatingLayerContext.Provider value={layer as FloatingLayerNode}>
+      {children}
+    </FloatingLayerContext.Provider>
+  ) : (
+    children
+  );
+  return createPortal(content, document.body);
 }
 
 interface AnchoredOverlayOptions<TAnchor extends HTMLElement, TPanel extends HTMLElement> {
@@ -43,6 +147,14 @@ interface AnchoredOverlayOptions<TAnchor extends HTMLElement, TPanel extends HTM
   placement?: FloatingPlacement;
   offset?: number;
   viewportInset?: number;
+  /**
+   * For a list that can grow past the screen (top or bottom placements):
+   * open on whichever side has room for its whole content, else the side
+   * with more room, and report that room as `availableHeight` so the panel
+   * can cap its height and scroll. The content height is the panel's
+   * `scrollHeight`, so a capped panel never flips back and forth.
+   */
+  fitHeight?: boolean;
 }
 
 interface FloatingPosition {
@@ -50,6 +162,7 @@ interface FloatingPosition {
   y: number;
   side: FloatingSide;
   anchorWidth: number;
+  availableHeight?: number;
 }
 
 function clamp(value: number, minimum: number, maximum: number) {
@@ -104,6 +217,7 @@ export function useAnchoredOverlay<TAnchor extends HTMLElement, TPanel extends H
   placement = 'bottom-start',
   offset = 4,
   viewportInset = 12,
+  fitHeight = false,
 }: AnchoredOverlayOptions<TAnchor, TPanel>) {
   const [position, setPosition] = useState<FloatingPosition | null>(null);
 
@@ -113,12 +227,30 @@ export function useAnchoredOverlay<TAnchor extends HTMLElement, TPanel extends H
     if (!anchor || !panel) return;
 
     const anchorBounds = anchor.getBoundingClientRect();
-    const panelBounds = panel.getBoundingClientRect();
+    const measured = panel.getBoundingClientRect();
     const { side: requestedSide, align } = parsePlacement(placement);
     let side = requestedSide;
+    let panelBounds = measured;
+    let availableHeight: number | undefined;
+
+    if (fitHeight && (side === 'top' || side === 'bottom')) {
+      // Room above and below the anchor, and what the content wants.
+      const below = Math.max(0, window.innerHeight - viewportInset - anchorBounds.bottom - offset);
+      const above = Math.max(0, anchorBounds.top - offset - viewportInset);
+      const wanted = Math.max(measured.height, panel.scrollHeight);
+      const room = (candidate: FloatingSide) => (candidate === 'bottom' ? below : above);
+      if (wanted > room(side) && room(oppositeSide(side)) > room(side)) side = oppositeSide(side);
+      availableHeight = Math.floor(room(side));
+      // Drawn height: the panel as laid out (its own CSS cap applied), within the room.
+      const height = Math.min(measured.height, availableHeight);
+      panelBounds = new DOMRect(measured.x, measured.y, measured.width, height);
+    }
+
     let next = coordinatesFor(anchorBounds, panelBounds, side, align, offset);
 
-    if (
+    if (availableHeight !== undefined) {
+      // The side is already chosen by room.
+    } else if (
       (side === 'top' && next.y < viewportInset) ||
       (side === 'bottom' && next.y + panelBounds.height > window.innerHeight - viewportInset) ||
       (side === 'left' && next.x < viewportInset) ||
@@ -135,6 +267,7 @@ export function useAnchoredOverlay<TAnchor extends HTMLElement, TPanel extends H
       y: Math.round(clamp(next.y, viewportInset, maxY)),
       side,
       anchorWidth: Math.round(anchorBounds.width),
+      availableHeight,
     };
 
     setPosition((current) =>
@@ -142,11 +275,12 @@ export function useAnchoredOverlay<TAnchor extends HTMLElement, TPanel extends H
       current.x === nextPosition.x &&
       current.y === nextPosition.y &&
       current.side === nextPosition.side &&
-      current.anchorWidth === nextPosition.anchorWidth
+      current.anchorWidth === nextPosition.anchorWidth &&
+      current.availableHeight === nextPosition.availableHeight
         ? current
         : nextPosition
     );
-  }, [anchorRef, offset, panelRef, placement, viewportInset]);
+  }, [anchorRef, fitHeight, offset, panelRef, placement, viewportInset]);
 
   useEffect(() => {
     if (!open) {
@@ -177,12 +311,18 @@ export function useAnchoredOverlay<TAnchor extends HTMLElement, TPanel extends H
     left: position?.x ?? 0,
     top: position?.y ?? 0,
     visibility: position ? 'visible' : 'hidden',
+    // The room on the chosen side, for the panel's own CSS to cap its height:
+    // max-height: min(<its cap>, var(--fk-floating-available-h, 100vh)).
+    ...(position?.availableHeight !== undefined
+      ? ({ '--fk-floating-available-h': `${position.availableHeight}px` } as CSSProperties)
+      : null),
   };
 
   return {
     style,
     side: position?.side ?? parsePlacement(placement).side,
     anchorWidth: position?.anchorWidth,
+    availableHeight: position?.availableHeight,
     positioned: position != null,
   };
 }

@@ -11,12 +11,14 @@ import {
   Textarea,
 } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { useControlSizes } from '../lib/use-tokens';
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
 export function Inputs() {
+  const controlSizes = useControlSizes();
   const [id, setId] = useState('A-01');
   const [offset, setOffset] = useState('1080');
   const [positionX, setPositionX] = useState('124');
@@ -83,7 +85,7 @@ export function Inputs() {
                   variant="bare"
                   font="mono"
                   label="X"
-                  suffix="PX"
+                  suffix="px"
                   align="end"
                   value={positionX}
                   inputMode="decimal"
@@ -93,7 +95,7 @@ export function Inputs() {
                   variant="bare"
                   font="mono"
                   label="Y"
-                  suffix="PX"
+                  suffix="px"
                   align="end"
                   value={positionY}
                   inputMode="decimal"
@@ -114,7 +116,7 @@ export function Inputs() {
           </div>
         </div>
         <p className="section-note">
-          <code>sm</code> / <code>md</code> / <code>lg</code> are 24 / 30 / 34px. Choose{' '}
+          <code>sm</code> / <code>md</code> / <code>lg</code> are {controlSizes}. Choose{' '}
           <code>variant="bare"</code> for low-chrome properties inside an already structured panel.
         </p>
       </Section>
@@ -197,7 +199,7 @@ export function Inputs() {
             />
             <NumberInput
               label="Duration"
-              suffix="S"
+              suffix="s"
               font="mono"
               value={duration}
               onChange={(event) => setDuration(event.target.value)}
@@ -268,14 +270,14 @@ export function Inputs() {
   variant="bare"
   font="mono"
   label="X"
-  suffix="PX"
+  suffix="px"
   align="end"
   value={positionX}
 />
 
 <NumberInput
   label="Duration"
-  suffix="S"
+  suffix="s"
   value={duration}
   onDecrement={() => nudgeDuration(-0.25)}
   onIncrement={() => nudgeDuration(0.25)}

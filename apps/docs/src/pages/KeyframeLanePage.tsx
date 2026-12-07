@@ -354,7 +354,7 @@ export function KeyframeLanePage() {
           </div>
         </div>
         <p className="section-note">
-          Drag the red playhead to scrub across the composition. Click a layer label to make it
+          Drag the playhead to scrub across the composition. Click a layer label to make it
           active, drag frames to retime them, or use <code>Shift</code>-drag in an empty section to
           set the working range. The styling control applies one visual treatment to every layer so
           the composition stays easy to scan.

@@ -3,28 +3,57 @@
    Quiet mutually-exclusive choices for dense tool settings.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-segmented-h: var(--fk-control-h-md)
+   --fk-segmented-h-sm: var(--fk-control-h-sm)
+   --fk-segmented-option-h: 24px
+   --fk-segmented-option-h-sm: 18px
+   --fk-segmented-pad: 2px
+   --fk-segmented-gap: 2px
+   --fk-segmented-bg: var(--fk-bg-control)
+   --fk-segmented-border-width: var(--fk-border-width)
+   --fk-segmented-border: var(--fk-border-control)
+   --fk-segmented-radius: var(--fk-radius-sm)
+   --fk-segmented-thumb-bg: var(--fk-bg-raised)
+   --fk-segmented-thumb-radius: var(--fk-radius-xs)
+   --fk-segmented-thumb-shadow: none
+   --fk-segmented-thumb-duration: var(--fk-duration)
+   --fk-segmented-option-pad-x: var(--fk-space-2)
+   --fk-segmented-option-radius: var(--fk-radius-xs)
+   --fk-segmented-option-text: var(--fk-text-tertiary)
+   --fk-segmented-option-text-hover: var(--fk-text-secondary)
+   --fk-segmented-option-bg-hover: var(--fk-bg-control-hover)
+   --fk-segmented-option-text-selected: var(--fk-accent-text)
+   --fk-segmented-option-bg-selected: transparent
+   --fk-segmented-option-text-disabled: var(--fk-text-disabled)
+   --fk-segmented-duration: var(--fk-duration-fast)
+   --fk-segmented-ease: var(--fk-ease)
+ */
+
 .fk-segmented-switch {
-  --fk-segmented-height: 30px;
-  --fk-segmented-option-height: 24px;
+  --fk-segmented-height: var(--fk-segmented-h, var(--fk-control-h-md));
+  --fk-segmented-option-height: var(--fk-segmented-option-h, 24px);
 
   position: relative;
   display: inline-grid;
   min-width: 0;
   height: var(--fk-segmented-height);
-  padding: 2px;
-  gap: 2px;
+  padding: var(--fk-segmented-pad, 2px);
+  gap: var(--fk-segmented-gap, 2px);
   overflow: hidden;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  background: var(--fk-segmented-bg, var(--fk-bg-control));
+  border: var(--fk-segmented-border-width, var(--fk-border-width)) solid var(--fk-segmented-border, var(--fk-border-control));
+  border-radius: var(--fk-segmented-radius, var(--fk-radius-sm));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-segmented-duration, var(--fk-duration-fast)) var(--fk-segmented-ease, var(--fk-ease)),
+    border-color var(--fk-segmented-duration, var(--fk-duration-fast)) var(--fk-segmented-ease, var(--fk-ease));
 }
 
 .fk-segmented-switch--sm {
-  --fk-segmented-height: 24px;
-  --fk-segmented-option-height: 18px;
+  --fk-segmented-height: var(--fk-segmented-h-sm, var(--fk-control-h-sm));
+  --fk-segmented-option-height: var(--fk-segmented-option-h-sm, 18px);
 }
 
 .fk-segmented-switch--full {
@@ -35,14 +64,15 @@
 .fk-segmented-switch::before {
   position: absolute;
   z-index: 0;
-  top: 2px;
-  bottom: 2px;
+  top: var(--fk-segmented-pad, 2px);
+  bottom: var(--fk-segmented-pad, 2px);
   left: var(--fk-segmented-selected-left);
   width: var(--fk-segmented-selected-width);
   content: '';
-  background: var(--fk-bg-raised);
-  border-radius: var(--fk-radius-xs);
-  transition: left var(--fk-duration) var(--fk-ease);
+  background: var(--fk-segmented-thumb-bg, var(--fk-bg-raised));
+  border-radius: var(--fk-segmented-thumb-radius, var(--fk-radius-xs));
+  box-shadow: var(--fk-segmented-thumb-shadow, none);
+  transition: left var(--fk-segmented-thumb-duration, var(--fk-duration)) var(--fk-segmented-ease, var(--fk-ease));
 }
 
 .fk-segmented-switch__option {
@@ -52,29 +82,29 @@
   place-items: center;
   min-width: 0;
   height: var(--fk-segmented-option-height);
-  padding: 0 var(--fk-space-2);
+  padding: 0 var(--fk-segmented-option-pad-x, var(--fk-space-2));
   overflow: hidden;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-segmented-option-text, var(--fk-text-tertiary));
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: var(--fk-radius-xs);
+  border-radius: var(--fk-segmented-option-radius, var(--fk-radius-xs));
   /* Typographic treatment (mono/uppercase/tracked) comes from .fk-tag. */
   text-overflow: ellipsis;
   white-space: nowrap;
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-segmented-duration, var(--fk-duration-fast)) var(--fk-segmented-ease, var(--fk-ease)),
+    background var(--fk-segmented-duration, var(--fk-duration-fast)) var(--fk-segmented-ease, var(--fk-ease));
 }
 
 .fk-segmented-switch__option:hover:not(:disabled):not([aria-checked='true']) {
-  color: var(--fk-text-secondary);
-  background: var(--fk-bg-control-hover);
+  color: var(--fk-segmented-option-text-hover, var(--fk-text-secondary));
+  background: var(--fk-segmented-option-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-segmented-switch__option[aria-checked='true'] {
-  color: var(--fk-accent-text);
-  background: transparent;
+  color: var(--fk-segmented-option-text-selected, var(--fk-accent-text));
+  background: var(--fk-segmented-option-bg-selected, transparent);
 }
 
 .fk-segmented-switch__option:focus-visible {
@@ -83,11 +113,12 @@
 }
 
 .fk-segmented-switch__option:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-segmented-option-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
-.fk-segmented-switch--empty::before {
+.fk-segmented-switch--empty::before,
+.fk-segmented-switch--mixed::before {
   display: none;
 }
 

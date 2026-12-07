@@ -23,6 +23,7 @@
 @import './components/frame.css';
 @import './components/sidebar.css';
 @import './components/easing-graph.css';
+@import './components/easing-picker.css';
 @import './components/camera-path.css';
 @import './components/focus-crop.css';
 @import './components/modulation-strip.css';
@@ -39,6 +40,7 @@
 @import './components/axis-field.css';
 @import './components/direction-pad.css';
 @import './components/keyframe-lane.css';
+@import './components/block-lane.css';
 @import './components/video-timeline.css';
 @import './components/gradient-editor.css';
 @import './components/histogram-scope.css';
@@ -48,12 +50,17 @@
 @import './components/popover.css';
 @import './components/input.css';
 @import './components/combobox.css';
+@import './components/tree-select.css';
 @import './components/field-note.css';
 @import './components/stepper.css';
 @import './components/value-controls.css';
 @import './components/spring-response.css';
 @import './components/color-picker.css';
 @import './components/toolbar.css';
+
+/* Designs — whole alternative looks, switched by data-design on the root.
+   After the components: a design overrides their :root tokens. */
+@import './designs/studio.css';
 
 /* Optional export/capture compatibility helpers. */
 @import './capture.css';

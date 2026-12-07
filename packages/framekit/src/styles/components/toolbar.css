@@ -3,14 +3,52 @@
    Compact grouped controls for canvas and inspector tool UIs.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-toolbar-gap-md: 2px
+   --fk-toolbar-gap-lg: 4px
+   --fk-toolbar-pad-md: 2px
+   --fk-toolbar-pad-lg: 4px
+   --fk-toolbar-bg: var(--fk-bg-control)
+   --fk-toolbar-border-width: var(--fk-border-width)
+   --fk-toolbar-border: var(--fk-border-control)
+   --fk-toolbar-radius: var(--fk-radius-sm)
+   --fk-toolbar-button-h-lg: var(--fk-control-h-lg)
+   --fk-toolbar-button-pad-lg: var(--fk-space-3)
+   --fk-toolbar-button-gap-lg: var(--fk-space-2)
+   --fk-toolbar-button-icon-lg: var(--fk-icon-lg)
+   --fk-toolbar-button-bg-pressed: var(--fk-bg-raised)
+   --fk-toolbar-button-text-pressed: var(--fk-text-primary)
+   --fk-toolbar-button-shadow-pressed: inset 0 0 0 1px var(--fk-border-subtle)
+   --fk-toolbar-ghost-button-bg-pressed: var(--fk-bg-control)
+   --fk-toolbar-separator: var(--fk-border-subtle)
+   --fk-toolbar-separator-width: var(--fk-border-width)
+   --fk-toolbar-separator-length-md: 16px
+   --fk-toolbar-separator-length-lg: 20px
+   --fk-toolbar-separator-margin-md: 1px
+   --fk-toolbar-separator-margin-lg: 2px
+   --fk-toolbar-trigger-mark-size: 4px
+   --fk-toolbar-trigger-mark-width: var(--fk-border-width)
+   --fk-toolbar-trigger-mark-opacity: 0.52
+   --fk-toolbar-trigger-mark-offset-md: 3px
+   --fk-toolbar-trigger-mark-offset-lg: 4px
+   --fk-toolbar-flyout-bg: var(--fk-bg-raised)
+   --fk-toolbar-flyout-border: var(--fk-border-control)
+   --fk-toolbar-flyout-radius: var(--fk-radius-sm)
+   --fk-toolbar-flyout-shadow: var(--fk-shadow-md)
+   --fk-toolbar-flyout-duration: var(--fk-duration)
+   --fk-toolbar-flyout-ease: var(--fk-ease)
+ */
+
 .fk-toolbar {
-  --fk-toolbar-gap: 2px;
-  --fk-toolbar-pad: 2px;
-  --fk-toolbar-separator-length: 16px;
-  --fk-toolbar-separator-margin: 1px;
+  --fk-toolbar-gap: var(--fk-toolbar-gap-md, 2px);
+  --fk-toolbar-pad: var(--fk-toolbar-pad-md, 2px);
+  --fk-toolbar-separator-length: var(--fk-toolbar-separator-length-md, 16px);
+  --fk-toolbar-separator-margin: var(--fk-toolbar-separator-margin-md, 1px);
   --fk-toolbar-flyout-offset: 2px;
   --fk-toolbar-flyout-cross-offset: -3px;
-  --fk-toolbar-trigger-corner-offset: 3px;
+  --fk-toolbar-trigger-corner-offset: var(--fk-toolbar-trigger-mark-offset-md, 3px);
 
   display: inline-flex;
   align-items: center;
@@ -18,21 +56,21 @@
   width: max-content;
   max-width: 100%;
   padding: var(--fk-toolbar-pad);
-  background: var(--fk-bg-control);
+  background: var(--fk-toolbar-bg, var(--fk-bg-control));
   -webkit-backdrop-filter: var(--fk-surface-backdrop-filter);
   backdrop-filter: var(--fk-surface-backdrop-filter);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  border: var(--fk-toolbar-border-width, var(--fk-border-width)) solid var(--fk-toolbar-border, var(--fk-border-control));
+  border-radius: var(--fk-toolbar-radius, var(--fk-radius-sm));
 }
 
 .fk-toolbar--large {
-  --fk-toolbar-gap: 4px;
-  --fk-toolbar-pad: 4px;
-  --fk-toolbar-separator-length: 20px;
-  --fk-toolbar-separator-margin: 2px;
+  --fk-toolbar-gap: var(--fk-toolbar-gap-lg, 4px);
+  --fk-toolbar-pad: var(--fk-toolbar-pad-lg, 4px);
+  --fk-toolbar-separator-length: var(--fk-toolbar-separator-length-lg, 20px);
+  --fk-toolbar-separator-margin: var(--fk-toolbar-separator-margin-lg, 2px);
   --fk-toolbar-flyout-offset: 4px;
   --fk-toolbar-flyout-cross-offset: -5px;
-  --fk-toolbar-trigger-corner-offset: 4px;
+  --fk-toolbar-trigger-corner-offset: var(--fk-toolbar-trigger-mark-offset-lg, 4px);
 }
 
 .fk-toolbar--vertical {
@@ -52,37 +90,37 @@
 /* Large toolbars deliberately promote nested controls together. A consumer can
    keep using Button size="sm" in markup and change the toolbar density once. */
 .fk-toolbar--large .fk-button {
-  --fk-button-height: 34px;
-  --fk-button-pad: var(--fk-space-3);
-  --fk-button-gap: var(--fk-space-2);
-  --fk-button-icon: 15px;
+  --fk-button-height: var(--fk-toolbar-button-h-lg, var(--fk-control-h-lg));
+  --fk-button-pad: var(--fk-toolbar-button-pad-lg, var(--fk-space-3));
+  --fk-button-gap: var(--fk-toolbar-button-gap-lg, var(--fk-space-2));
+  --fk-button-icon: var(--fk-toolbar-button-icon-lg, var(--fk-icon-lg));
 }
 
 .fk-toolbar .fk-button[aria-pressed='true'] {
-  background: var(--fk-bg-raised);
-  color: var(--fk-text-primary);
-  box-shadow: inset 0 0 0 1px var(--fk-border-subtle);
+  background: var(--fk-toolbar-button-bg-pressed, var(--fk-bg-raised));
+  color: var(--fk-toolbar-button-text-pressed, var(--fk-text-primary));
+  box-shadow: var(--fk-toolbar-button-shadow-pressed, inset 0 0 0 1px var(--fk-border-subtle));
 }
 
 .fk-toolbar--ghost .fk-button[aria-pressed='true'] {
-  background: var(--fk-bg-control);
+  background: var(--fk-toolbar-ghost-button-bg-pressed, var(--fk-bg-control));
 }
 
 .fk-toolbar__separator {
   display: block;
   flex: none;
-  background: var(--fk-border-subtle);
+  background: var(--fk-toolbar-separator, var(--fk-border-subtle));
 }
 
 .fk-toolbar__separator--vertical {
-  width: 1px;
+  width: var(--fk-toolbar-separator-width, var(--fk-border-width));
   height: var(--fk-toolbar-separator-length);
   margin: 0 var(--fk-toolbar-separator-margin);
 }
 
 .fk-toolbar__separator--horizontal {
   width: var(--fk-toolbar-separator-length);
-  height: 1px;
+  height: var(--fk-toolbar-separator-width, var(--fk-border-width));
   margin: var(--fk-toolbar-separator-margin) 0;
 }
 
@@ -105,44 +143,45 @@
   position: absolute;
   right: var(--fk-toolbar-trigger-corner-offset);
   bottom: var(--fk-toolbar-trigger-corner-offset);
-  width: 4px;
-  height: 4px;
+  width: var(--fk-toolbar-trigger-mark-size, 4px);
+  height: var(--fk-toolbar-trigger-mark-size, 4px);
   content: '';
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  opacity: 0.52;
+  border-right: var(--fk-toolbar-trigger-mark-width, var(--fk-border-width)) solid currentColor;
+  border-bottom: var(--fk-toolbar-trigger-mark-width, var(--fk-border-width)) solid currentColor;
+  opacity: var(--fk-toolbar-trigger-mark-opacity, 0.52);
 }
 
 .fk-toolbar__group[data-state='open'] > [data-toolbar-trigger] {
-  background: var(--fk-bg-raised);
-  color: var(--fk-text-primary);
-  box-shadow: inset 0 0 0 1px var(--fk-border-subtle);
+  background: var(--fk-toolbar-button-bg-pressed, var(--fk-bg-raised));
+  color: var(--fk-toolbar-button-text-pressed, var(--fk-text-primary));
+  box-shadow: var(--fk-toolbar-button-shadow-pressed, inset 0 0 0 1px var(--fk-border-subtle));
 }
 
 .fk-toolbar__flyout {
-  --fk-toolbar-gap: 2px;
-  --fk-toolbar-pad: 2px;
+  --fk-toolbar-gap: var(--fk-toolbar-gap-md, 2px);
+  --fk-toolbar-pad: var(--fk-toolbar-pad-md, 2px);
 
   position: fixed;
   z-index: var(--fk-z-menu, 1000);
   display: inline-flex;
   gap: var(--fk-toolbar-gap);
   padding: var(--fk-toolbar-pad);
-  background: var(--fk-bg-raised);
+  background: var(--fk-toolbar-flyout-bg, var(--fk-bg-raised));
   -webkit-backdrop-filter: var(--fk-surface-backdrop-filter);
   backdrop-filter: var(--fk-surface-backdrop-filter);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
-  box-shadow: var(--fk-shadow-md);
+  border: var(--fk-toolbar-border-width, var(--fk-border-width)) solid var(--fk-toolbar-flyout-border, var(--fk-border-control));
+  border-radius: var(--fk-toolbar-flyout-radius, var(--fk-radius-sm));
+  box-shadow: var(--fk-toolbar-flyout-shadow, var(--fk-shadow-md));
 }
 
 .fk-toolbar__flyout--large {
-  --fk-toolbar-gap: 4px;
-  --fk-toolbar-pad: 4px;
+  --fk-toolbar-gap: var(--fk-toolbar-gap-lg, 4px);
+  --fk-toolbar-pad: var(--fk-toolbar-pad-lg, 4px);
 }
 
 .fk-toolbar__flyout[data-positioned] {
-  animation: fk-toolbar-flyout-in var(--fk-duration) var(--fk-ease) both;
+  animation: fk-toolbar-flyout-in var(--fk-toolbar-flyout-duration, var(--fk-duration)) var(--fk-toolbar-flyout-ease, var(--fk-ease))
+    both;
 }
 
 @keyframes fk-toolbar-flyout-in {

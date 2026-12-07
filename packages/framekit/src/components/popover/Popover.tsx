@@ -13,7 +13,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import { FloatingPortal } from '../floating-overlay';
+import { FloatingPortal, useFloatingLayer } from '../floating-overlay';
 
 export type PopoverSize = 'sm' | 'md' | 'lg' | 'auto';
 export type PopoverSide = 'top' | 'right' | 'bottom' | 'left';
@@ -146,6 +146,8 @@ export const Popover = forwardRef<HTMLSpanElement, PopoverProps>(function Popove
   const anchorRef = useRef<HTMLSpanElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLSpanElement);
+  // Menus and popovers opened from inside the panel count as inside it.
+  const layer = useFloatingLayer(rootRef, panelRef);
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [position, setPosition] = useState<PopoverPosition | null>(null);
@@ -223,12 +225,13 @@ export const Popover = forwardRef<HTMLSpanElement, PopoverProps>(function Popove
     if (!isOpen) return undefined;
 
     const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      if (layer.contains(event.target)) return;
       setPopoverOpen(false);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.key !== 'Escape') return;
+      // Escape in a menu or popover opened from this panel closes that one only.
+      if (layer.nestedContains(event.target)) return;
       event.preventDefault();
       setPopoverOpen(false);
       window.requestAnimationFrame(focusTrigger);
@@ -240,7 +243,7 @@ export const Popover = forwardRef<HTMLSpanElement, PopoverProps>(function Popove
       document.removeEventListener('pointerdown', handlePointerDown, true);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [focusTrigger, isOpen, setPopoverOpen]);
+  }, [focusTrigger, isOpen, layer, setPopoverOpen]);
 
   // Focus only once the panel is positioned. Until then it is
   // `visibility: hidden`, and a hidden control cannot take focus — a focus
@@ -271,6 +274,7 @@ export const Popover = forwardRef<HTMLSpanElement, PopoverProps>(function Popove
     left: position?.x ?? 0,
     top: position?.y ?? 0,
     visibility: position ? 'visible' : 'hidden',
+    zIndex: layer.zIndex,
   } as CSSProperties;
 
   return (
@@ -279,7 +283,7 @@ export const Popover = forwardRef<HTMLSpanElement, PopoverProps>(function Popove
         {triggerElement}
       </span>
       {isOpen && (
-        <FloatingPortal>
+        <FloatingPortal layer={layer}>
           <div
             ref={panelRef}
             className={['fk-popover__surface', `fk-popover__surface--${size}`, panelClassName]

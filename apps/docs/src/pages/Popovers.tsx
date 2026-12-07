@@ -1,24 +1,57 @@
 import { useState } from 'react';
 import {
   Button,
+  ColorField,
+  ContextMenu,
   CopyIcon,
   CropIcon,
+  Dropdown,
   GearIcon,
   MagicWandIcon,
+  NestedDropdown,
   Popover,
   ResetIcon,
+  SegmentedSwitch,
   Slider,
   ToggleRow,
 } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
 
-type OpenPopover = 'actions' | 'effects' | 'canvas' | null;
+type OpenPopover = 'actions' | 'effects' | 'canvas' | 'export' | null;
+
+const FORMAT_OPTIONS = [
+  { value: 'mp4', label: 'MP4', description: 'H.264 video' },
+  { value: 'webm', label: 'WebM', description: 'VP9 with alpha' },
+  { value: 'gif', label: 'GIF' },
+  { value: 'png', label: 'PNG sequence' },
+];
+
+const SCALE_OPTIONS = [
+  { value: '1x', label: '1x' },
+  { value: '2x', label: '2x' },
+  { value: '4x', label: '4x' },
+];
+
+const FPS_OPTIONS = [
+  { value: '24', label: '24' },
+  { value: '30', label: '30' },
+  { value: '60', label: '60' },
+];
 
 export function PopoverPage() {
   const [openPopover, setOpenPopover] = useState<OpenPopover>(null);
   const [lastAction, setLastAction] = useState('No action selected');
   const [opacity, setOpacity] = useState(84);
   const [showShadow, setShowShadow] = useState(true);
+  // Three artboards selected; two at 2x, one at 4x until a scale is chosen.
+  const [boardScales, setBoardScales] = useState(['2x', '2x', '4x']);
+  const [format, setFormat] = useState('mp4');
+  const [fps, setFps] = useState('30');
+  const [background, setBackground] = useState('#101012');
+  const [exportLog, setExportLog] = useState('Nothing picked yet');
+  const sharedScale = boardScales.every((scale) => scale === boardScales[0])
+    ? boardScales[0]
+    : null;
 
   const open = (name: Exclude<OpenPopover, null>) => openPopover === name;
   const setOpen = (name: Exclude<OpenPopover, null>, nextOpen: boolean) => {
@@ -171,6 +204,108 @@ export function PopoverPage() {
           Set <code>placement</code> to any side and alignment. The surface first flips to the
           opposite side, then clamps inside the viewport when space is limited.
         </p>
+      </Section>
+
+      <Section title="Menus inside a popover">
+        <p className="section-intro">
+          A Dropdown, NestedDropdown, Combobox, TreeSelect, ColorField or ContextMenu opened from
+          inside the panel counts as inside it. Picking from its menu keeps the popover open, the
+          menu draws above the panel, and <code>Escape</code> closes the innermost surface first.
+          The scale switch shows <em>Mixed</em> (no selection) while the selected artboards
+          disagree.
+        </p>
+        <div className="demo">
+          <div className="popover-showcase">
+            <div className="popover-showcase__sample">
+              <span className="fk-tag spec-label">Export / three artboards</span>
+              <Popover
+                trigger={<Button iconStart={<GearIcon />}>Export</Button>}
+                open={open('export')}
+                onOpenChange={(nextOpen) => setOpen('export', nextOpen)}
+                placement="bottom-start"
+                panelLabel="Export"
+              >
+                <div className="popover-demo__heading">
+                  <strong>Export</strong>
+                  <span>3 artboards</span>
+                </div>
+                <div className="popover-demo__settings">
+                  <Dropdown
+                    label="Format"
+                    fullWidth
+                    size="sm"
+                    options={FORMAT_OPTIONS}
+                    value={format}
+                    onValueChange={(next) => {
+                      setFormat(next);
+                      setExportLog(`Format: ${next}`);
+                    }}
+                  />
+                  <SegmentedSwitch
+                    aria-label="Scale"
+                    size="sm"
+                    fullWidth
+                    options={SCALE_OPTIONS}
+                    value={sharedScale}
+                    onValueChange={(next) => {
+                      setBoardScales((scales) => scales.map(() => next));
+                      setExportLog(`Scale: ${next} for all`);
+                    }}
+                  />
+                  <NestedDropdown label="Frame rate" summary={`${fps} fps`} fullWidth>
+                    <SegmentedSwitch
+                      aria-label="Frame rate"
+                      size="sm"
+                      fullWidth
+                      options={FPS_OPTIONS}
+                      value={fps}
+                      onValueChange={(next) => {
+                        setFps(next);
+                        setExportLog(`Frame rate: ${next}`);
+                      }}
+                    />
+                  </NestedDropdown>
+                  <ColorField
+                    value={background}
+                    onChange={(hex) => {
+                      setBackground(hex);
+                      setExportLog(`Background: ${hex}`);
+                    }}
+                    pickerLabel="Background"
+                    fullWidth
+                  />
+                  <ContextMenu
+                    label="Export presets"
+                    items={[
+                      {
+                        id: 'social',
+                        label: 'Social preset',
+                        onSelect: () => setExportLog('Preset: Social'),
+                      },
+                      {
+                        id: 'web',
+                        label: 'Web preset',
+                        onSelect: () => setExportLog('Preset: Web'),
+                      },
+                    ]}
+                  >
+                    <p className="popover-demo__detail">Right-click here for presets.</p>
+                  </ContextMenu>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setBoardScales(['2x', '2x', '4x'])}
+                  >
+                    Make scales mixed again
+                  </Button>
+                </div>
+              </Popover>
+            </div>
+          </div>
+          <p className="popover-demo__status" role="status" aria-live="polite">
+            {exportLog} · scales {boardScales.join(' / ')}
+          </p>
+        </div>
       </Section>
 
       <Section title="Usage">

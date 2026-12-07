@@ -15,7 +15,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import { FloatingPortal } from '../floating-overlay';
+import { FloatingPortal, useFloatingLayer } from '../floating-overlay';
 
 export type OverlaySide = 'top' | 'right' | 'bottom' | 'left';
 export type OverlayAlign = 'start' | 'center' | 'end';
@@ -191,6 +191,7 @@ function FloatingOverlay({
   const rootRef = useRef<HTMLSpanElement>(null);
   const anchorRef = useRef<HTMLSpanElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const layer = useFloatingLayer(rootRef, panelRef);
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
@@ -300,6 +301,7 @@ function FloatingOverlay({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.key !== 'Escape') return;
+      if (layer.nestedContains(event.target)) return;
       event.preventDefault();
       clearTimers();
       setOverlayOpen(false);
@@ -307,8 +309,7 @@ function FloatingOverlay({
     };
     const handlePointerDown = (event: PointerEvent) => {
       if (!interactive) return;
-      const target = event.target as Node;
-      if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      if (layer.contains(event.target)) return;
       clearTimers();
       setOverlayOpen(false);
     };
@@ -321,10 +322,7 @@ function FloatingOverlay({
     };
   }, [clearTimers, focusTrigger, interactive, isOpen, setOverlayOpen]);
 
-  const containsRelatedTarget = (target: EventTarget | null) => {
-    if (!(target instanceof Node)) return false;
-    return Boolean(rootRef.current?.contains(target) || panelRef.current?.contains(target));
-  };
+  const containsRelatedTarget = (target: EventTarget | null) => layer.contains(target);
 
   const triggerProps = trigger.props as {
     onPointerEnter?: (event: ReactPointerEvent<HTMLElement>) => void;
@@ -366,6 +364,8 @@ function FloatingOverlay({
     left: position?.x ?? 0,
     top: position?.y ?? 0,
     visibility: position ? 'visible' : 'hidden',
+    // A tooltip already sits above every popover; only a nested card climbs.
+    zIndex: role === 'tooltip' ? undefined : layer.zIndex,
   } as CSSProperties;
 
   return (
@@ -374,7 +374,7 @@ function FloatingOverlay({
         {triggerElement}
       </span>
       {isOpen && (
-        <FloatingPortal>
+        <FloatingPortal layer={layer}>
           <div
             ref={panelRef}
             className={surfaceClassName}

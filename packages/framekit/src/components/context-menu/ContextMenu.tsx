@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ChevronRightIcon } from '../../icons/icons';
-import { FloatingPortal } from '../floating-overlay';
+import { FloatingPortal, useFloatingLayer } from '../floating-overlay';
 
 export type ContextMenuTone = 'default' | 'danger';
 
@@ -102,7 +102,11 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(function
   const rootRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
+  // Where focus was when the pointer went down: a right-click on a plain
+  // area moves focus to the page before the menu opens.
+  const focusBeforeRef = useRef<HTMLElement | null>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+  const layer = useFloatingLayer(rootRef, menuRef);
 
   const [position, setPosition] = useState<MenuPosition | null>(null);
   const [openSubmenuId, setOpenSubmenuId] = useState<string | null>(null);
@@ -118,7 +122,15 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(function
 
   const openMenu = (nextPosition: MenuPosition, target: HTMLElement) => {
     if (items.length === 0) return;
-    returnFocusRef.current = target;
+    // Focus comes back to the opener: the clicked control if it can take
+    // focus, else whatever had focus before (a plain area can't), so focus
+    // never falls to the page.
+    const focusable = target.closest<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previous = active && active !== document.body ? active : focusBeforeRef.current;
+    returnFocusRef.current = focusable ?? previous ?? target;
     setOpenSubmenuId(null);
     setPosition(nextPosition);
     onOpenChange?.(true);
@@ -128,8 +140,7 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(function
     if (!position) return undefined;
 
     const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (rootRef.current?.contains(target) || menuRef.current?.contains(target)) return;
+      if (layer.contains(event.target)) return;
       closeMenu();
     };
 
@@ -369,17 +380,26 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(function
     : children;
 
   return (
-    <div ref={rootRef} {...props} className={classes}>
+    <div
+      ref={rootRef}
+      {...props}
+      className={classes}
+      onPointerDownCapture={(event) => {
+        const active = document.activeElement;
+        focusBeforeRef.current = active instanceof HTMLElement && active !== document.body ? active : null;
+        props.onPointerDownCapture?.(event);
+      }}
+    >
       {triggerElement}
       {position && (
-        <FloatingPortal>
+        <FloatingPortal layer={layer}>
           <div
             ref={menuRef}
             className="fk-context-menu__surface"
             data-context-menu-list
             role="menu"
             aria-label={label}
-            style={{ left: position.x, top: position.y }}
+            style={{ left: position.x, top: position.y, zIndex: layer.zIndex }}
             onKeyDown={handleMenuKeyDown}
           >
             {renderItems()}

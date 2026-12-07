@@ -230,6 +230,20 @@ const SHIPPED = [
       'A compact single-property timeline with draggable events, current time, working range, and snap.',
   },
   {
+    id: 'block-lane',
+    name: 'Block lane',
+    status: 'review',
+    description:
+      'Row-scale blocks for multi-track timelines: move, trim and entrance/exit ramps on the host ruler.',
+  },
+  {
+    id: 'easing-picker',
+    name: 'Easing picker',
+    status: 'review',
+    description:
+      'A curve-drawn button for the line between two keyframes, opening easing presets and an editable curve.',
+  },
+  {
     id: 'video-timeline',
     name: 'Video timeline',
     status: 'stable',
@@ -248,6 +262,12 @@ const SHIPPED = [
     name: 'Dropdowns',
     status: 'stable',
     description: 'Custom single-select lists, nested control panels, and inline disclosure rows.',
+  },
+  {
+    id: 'tree-select',
+    name: 'Tree select',
+    status: 'stable',
+    description: 'One choice from layers, folders or nested categories, with search and depth.',
   },
   {
     id: 'popover',

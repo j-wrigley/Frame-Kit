@@ -3,6 +3,28 @@
    Compact crop framing with safe-area guides and focal placement.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-focus-crop-surface-bg: var(--fk-bg-control)
+   --fk-focus-crop-surface-border: var(--fk-border-control)
+   --fk-focus-crop-surface-border-width: var(--fk-border-width)
+   --fk-focus-crop-mask-bg: var(--fk-bg-overlay)
+   --fk-focus-crop-safe-area-color: var(--fk-text-tertiary)
+   --fk-focus-crop-frame-color: var(--fk-accent)
+   --fk-focus-crop-frame-width: 1.5
+   --fk-focus-crop-handle-bg: var(--fk-bg-raised)
+   --fk-focus-crop-handle-bg-active: var(--fk-accent)
+   --fk-focus-crop-handle-border: var(--fk-accent)
+   --fk-focus-crop-handle-border-width: 1.5
+   --fk-focus-crop-focal-center: var(--fk-accent)
+   --fk-focus-crop-focal-center-active: var(--fk-bg-raised)
+   --fk-focus-crop-focus-color: var(--fk-accent)
+   --fk-focus-crop-focus-width: 1.5
+   --fk-focus-crop-frame-focus-width: 2
+   --fk-focus-crop-disabled-opacity: 0.55
+ */
+
 .fk-focus-crop {
   min-width: 0;
 }
@@ -18,20 +40,20 @@
 }
 
 .fk-focus-crop__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-focus-crop-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-focus-crop-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-focus-crop-surface-border-width, var(--fk-border-width));
 }
 
 .fk-focus-crop__mask rect {
-  fill: var(--fk-bg-overlay);
+  fill: var(--fk-focus-crop-mask-bg, var(--fk-bg-overlay));
   fill-opacity: 0.68;
   pointer-events: none;
 }
 
 .fk-focus-crop__safe-area {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-focus-crop-safe-area-color, var(--fk-text-tertiary));
   stroke-dasharray: 2 4;
   stroke-opacity: 0.55;
   stroke-width: 0.75;
@@ -54,15 +76,15 @@
 
 .fk-focus-crop__frame-outline {
   fill: none;
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  stroke: var(--fk-focus-crop-frame-color, var(--fk-accent));
+  stroke-width: var(--fk-focus-crop-frame-width, 1.5);
   pointer-events: none;
 }
 
 .fk-focus-crop__frame-hit:focus-visible {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-focus-crop-focus-color, var(--fk-accent));
   stroke-dasharray: 2 2;
-  stroke-width: 2;
+  stroke-width: var(--fk-focus-crop-frame-focus-width, 2);
 }
 
 .fk-focus-crop__resize-handle,
@@ -91,50 +113,50 @@
 .fk-focus-crop__resize-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 1.5;
+  stroke-width: var(--fk-focus-crop-focus-width, 1.5);
 }
 
 .fk-focus-crop__resize-square {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  fill: var(--fk-focus-crop-handle-bg, var(--fk-bg-raised));
+  stroke: var(--fk-focus-crop-handle-border, var(--fk-accent));
+  stroke-width: var(--fk-focus-crop-handle-border-width, 1.5);
 }
 
 .fk-focus-crop__resize-handle:focus-visible .fk-focus-crop__resize-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-focus-crop-focus-color, var(--fk-accent));
 }
 
 .fk-focus-crop__focal-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 1.5;
+  stroke-width: var(--fk-focus-crop-focus-width, 1.5);
 }
 
 .fk-focus-crop__focal-ring {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  fill: var(--fk-focus-crop-handle-bg, var(--fk-bg-raised));
+  stroke: var(--fk-focus-crop-handle-border, var(--fk-accent));
+  stroke-width: var(--fk-focus-crop-handle-border-width, 1.5);
 }
 
 .fk-focus-crop__focal-center {
-  fill: var(--fk-accent);
+  fill: var(--fk-focus-crop-focal-center, var(--fk-accent));
 }
 
 .fk-focus-crop__focal-point:focus-visible .fk-focus-crop__focal-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-focus-crop-focus-color, var(--fk-accent));
 }
 
 .fk-focus-crop__frame[data-dragging='focal'] .fk-focus-crop__focal-ring,
 .fk-focus-crop__frame[data-dragging='focal'] .fk-focus-crop__focal-center {
-  fill: var(--fk-accent);
+  fill: var(--fk-focus-crop-handle-bg-active, var(--fk-accent));
 }
 
 .fk-focus-crop__frame[data-dragging='focal'] .fk-focus-crop__focal-center {
-  fill: var(--fk-bg-raised);
+  fill: var(--fk-focus-crop-focal-center-active, var(--fk-bg-raised));
 }
 
 .fk-focus-crop__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-focus-crop-disabled-opacity, 0.55);
 }
 
 @media (forced-colors: active) {

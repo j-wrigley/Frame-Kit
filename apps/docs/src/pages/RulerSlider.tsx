@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { RulerSlider } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { unit, useDesign } from '../lib/design-store';
 
 const degrees = (value: number) => `${Math.round(value)}°`;
-const signedPixels = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)} PX`;
+const signedPixels = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)} ${unit('px')}`;
 
 export function RulerSliderPage() {
+  useDesign(); // units follow the design
   const [rotation, setRotation] = useState(28);
   const [offset, setOffset] = useState(-12);
   const [duration, setDuration] = useState(460);

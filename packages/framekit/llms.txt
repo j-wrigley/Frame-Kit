@@ -25,6 +25,7 @@ Start here when building UIs with this kit:
 - docs/principles.md: Design charter — density, color rules, motion, API conventions
 - docs/tokens.md: Full design-token reference (colors, type, spacing, radii, elevation)
 - docs/customization.md: Public customization order, scoped token overrides, and extension rules
+- docs/designs.md: Whole alternative looks (Frame default, Studio), switching, density, icons per design, adding a design
 - docs/icons.md: Icon usage + the full list of 375 icon names/components
 - docs/components/: One spec per component (frontmatter + props + tokens + examples)
 
@@ -32,6 +33,10 @@ Start here when building UIs with this kit:
 
 - Import styles once: `import '@presentstandards/framekit-ui/styles.css'` (includes fonts + tokens + base).
 - Dark theme: set `data-theme="dark"` on the root element. Light is the default.
+- Design: Frame is the default look. `data-design="studio"` (or
+  `applyFrameKitDesign('studio')`) switches every component to the Studio design;
+  `data-density="comfortable"` gives it 28px controls instead of 24px. Icons swap
+  with the design. Put design, theme and accent attributes on the root element.
 - Style: base is the unchanged default. Use `data-style="transparent"` or
   `applyFrameKitStyle('transparent')` for translucent panels and raised tool
   chrome; `resetFrameKitStyle()` restores base. Keep the app canvas solid.
@@ -89,7 +94,9 @@ Start here when building UIs with this kit:
 - Segmented switch: `SegmentedSwitch` is a compact radio group for two to four
   short, fixed tool choices such as frame rate or aspect ratio. Pass unique
   `{ value, label, disabled? }` options and name the group with `aria-label` or
-  `aria-labelledby`. Read `docs/components/segmented-switch.md` before use.
+  `aria-labelledby`. A controlled `value={null}` shows no selection, for a
+  "Mixed" value across several selected items. Read
+  `docs/components/segmented-switch.md` before use.
 - Tabs: `Tabs` switches between related workspace or panel views with
   `underline`, `contained`, or `soft` treatments. Pass stable `{ value, label,
 content?, icon?, meta?, disabled? }` items; when every item has `content`, it
@@ -189,6 +196,23 @@ content?, icon?, meta?, disabled? }` items; when every item has `content`, it
   parent provides one shared draggable playhead. Pair a selected transition with `EasingGraph`,
   and keep exact time values nearby with `NumberInput`. Read
   `docs/components/keyframe-lane.md` before use.
+- Block lane: `BlockLane` is a row-scale lane of blocks (things that run
+  for a while: an animation, an effect's active span) for a host's own
+  multi-track timeline. It maps 0 → `duration` across its whole width with no
+  inset, so it lines up with the host ruler and playhead (it draws neither).
+  Blocks move, trim at either end and carry optional `ramps` (entrance and
+  exit lengths) whose inner edges drag; `locked` draws a block dashed and
+  fixed (driven elsewhere). Overlapping blocks stack into rows in array order.
+  Positions are application-owned: handle `onBlockChange`, and bracket undo
+  with `onEditStart`/`onEditEnd`. `selectedIds` + `onSelectedIdsChange` select
+  several (Shift/Cmd-click; one selection across lanes, group-moved by the host).
+  Read `docs/components/block-lane.md` before use.
+- Easing picker: `EasingPicker` is a small button drawn as an easing's own
+  curve, for the line between two keyframes; it opens the presets
+  (`EASING_PICKER_PRESETS`: the CSS keywords plus Hold) and an editable
+  `EasingGraph`. `value` is a preset's value or a curve; `onValueChange`
+  reports either. `EasingGlyph` draws a curve small. Read
+  `docs/components/easing-picker.md` before use.
 - Video timeline: `VideoTimeline` is a multi-track editorial timeline with
   moving, trimming, splitting, duplication, renaming, and per-lane mute/lock.
   Pass controlled `VideoTimelineTrack[]` with stable ids; persist
@@ -223,7 +247,9 @@ content?, icon?, meta?, disabled? }` items; when every item has `content`, it
 - Popover: `Popover` attaches a non-modal, viewport-aware dialog surface to one
   trigger for compact actions, settings, or supporting detail. Choose a
   `placement`; it flips and clamps at viewport edges. Use `open` with
-  `onOpenChange` when nearby surfaces must coordinate. Read
+  `onOpenChange` when nearby surfaces must coordinate. Dropdowns, combos,
+  context menus, colour fields and nested popovers inside the panel count as
+  inside it (picking from them keeps it open). Read
   `docs/components/popover.md` before use.
 - Context menu: `ContextMenu` attaches keyboard-complete right-click actions to
   one focusable target. It supports shortcuts, destructive actions, separators,

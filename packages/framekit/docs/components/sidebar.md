@@ -61,11 +61,50 @@ only when the user should be able to move a floating sidebar.
 | `bounds`           | `'parent' \| 'viewport'`            | `'parent'`         | Boundary used to constrain floating movement.       |
 | `boundaryPadding`  | `number`                            | `8`                | Minimum retained distance from the boundary.        |
 | `dragLabel`        | `string`                            | `'Move sidebar'`   | Accessible drag-handle name.                        |
+| `resizable`        | `boolean`                           | `false`            | Adds a width handle on the workspace-facing edge.   |
+| `minWidth`         | `number`                            | `200`              | Narrowest resize width in pixels.                   |
+| `maxWidth`         | `number`                            | `480`              | Widest resize width in pixels.                      |
+| `onWidthChange`    | `(width: number) => void`           | —                  | Receives each new width; makes `width` controlled.  |
+| `resetWidth`       | `number`                            | starting `width`   | Width that double-click and Home return to.         |
+| `resizeLabel`      | `string`                            | `'Resize sidebar'` | Accessible resize-handle name.                      |
 
 The component forwards its ref and standard `<aside>` attributes. A parent-
 bounded floating sidebar is absolutely positioned; viewport bounds switch it
 to fixed positioning. Both use CSS transforms for immediate movement, so
 application styles should not replace the root `transform`.
+
+## Resizing
+
+Set `resizable` when the user should be able to widen or narrow the sidebar,
+for example a layers panel holding long names. The handle sits on the edge
+facing the workspace: the right edge for `side="left"` (the default) and the
+left edge for `side="right"`. It is an invisible 8px strip with a
+`col-resize` cursor. A thin accent line appears after a short hover, and while
+dragging.
+
+Store the width when it should survive reloads: pass `onWidthChange`, keep the
+value (per machine, not in documents), and pass it back as `width`. Without
+`onWidthChange` the sidebar keeps its own width for the session, starting from
+`width`.
+
+```tsx
+const [width, setWidth] = useState(240);
+
+<Sidebar
+  title="Layers"
+  width={width}
+  resizable
+  minWidth={200}
+  maxWidth={480}
+  resetWidth={240}
+  onWidthChange={setWidth}
+>
+  …
+</Sidebar>
+```
+
+When the sidebar overlays a canvas, move whatever sits beside it, such as a
+toolbar or the zoom-to-fit insets, with the same width.
 
 ## SidebarSection props
 
@@ -177,6 +216,11 @@ const [curve, setCurve] = useState<ToneCurvePoint[]>(initialCurve);
   boundary so the drag continues when the pointer leaves the handle.
 - Movement is bounded for pointer and keyboard users. It is not animated behind
   the pointer.
+- The resize handle is a focusable `role="separator"` with
+  `aria-valuenow/min/max`. Arrow keys change the width by 8px, or 32px with
+  Shift. Home, Enter or a double-click returns it to `resetWidth`. While
+  resizing, the sidebar's content ignores the pointer and text selection is
+  off.
 
 ## Examples
 

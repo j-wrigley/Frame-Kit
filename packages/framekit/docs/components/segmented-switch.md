@@ -32,14 +32,23 @@ Options have a mono, uppercase label treatment to match compact tool controls.
 
 ## Props
 
-| Prop            | Type                      | Default       | Description                                                                        |
-| --------------- | ------------------------- | ------------- | ---------------------------------------------------------------------------------- |
-| `options`       | `SegmentedSwitchOption[]` | —             | Required, unique `{ value, label, disabled? }` options.                            |
-| `value`         | `string`                  | —             | Controlled selected value.                                                         |
-| `defaultValue`  | `string`                  | first enabled | Initial uncontrolled value. Disabled or unknown values fall back to first enabled. |
-| `onValueChange` | `(value: string) => void` | —             | Called when an enabled option is chosen.                                           |
-| `size`          | `'sm' \| 'md'`            | `'md'`        | Track height: 24 / 30px.                                                           |
-| `fullWidth`     | `boolean`                 | `false`       | Stretches the track and divides its available width evenly between segments.       |
+| Prop            | Type                      | Default       | Description                                                                                         |
+| --------------- | ------------------------- | ------------- | --------------------------------------------------------------------------------------------------- |
+| `options`       | `SegmentedSwitchOption[]` | —             | Required, unique `{ value, label, disabled? }` options.                                             |
+| `value`         | `string \| null`          | —             | Controlled selected value. `null`, or a value naming no enabled option, shows no selection (Mixed). |
+| `defaultValue`  | `string`                  | first enabled | Initial uncontrolled value. Disabled or unknown values fall back to first enabled.                  |
+| `onValueChange` | `(value: string) => void` | —             | Called when an enabled option is chosen.                                                            |
+| `size`          | `'sm' \| 'md'`            | `'md'`        | Track height: 24 / 30px.                                                                            |
+| `fullWidth`     | `boolean`                 | `false`       | Stretches the track and divides its available width evenly between segments.                        |
+
+### Mixed value
+
+When the control edits several selected items that disagree, pass `value={null}` (any value
+that names no enabled option works the same). The switch then shows **no selection**: the
+raised surface is hidden and every option has `aria-checked="false"`. Choosing an option calls
+`onValueChange` as usual; apply it to every selected item. Label the row so the mixed state is
+also said in words (for example "Scale · Mixed"). An uncontrolled switch always has a
+selection.
 
 The component forwards its ref and standard `<div>` attributes to the
 `radiogroup` root. Give it an `aria-label` or `aria-labelledby` to name the
@@ -63,6 +72,8 @@ choice group.
   `role="radio"` and `aria-checked`.
 - `Tab` enters the selected segment. Arrow keys move selection and focus across
   enabled options; `Home` and `End` choose the first and last enabled option.
+- With no selection (Mixed), `Tab` enters the first enabled option and the arrow
+  keys start from it, like a native radio group with nothing checked.
 - Disabled segments are unavailable to both pointer and keyboard interaction.
 - Labels inside an option name that option; always name the group with
   `aria-label` or `aria-labelledby`.
@@ -95,6 +106,16 @@ const frameRateOptions = [
   ]}
   value={playback}
   onValueChange={setPlayback}
+/>
+
+// Three selected artboards: shared value, or null for Mixed.
+const shared = boards.every((b) => b.scale === boards[0].scale) ? boards[0].scale : null;
+
+<SegmentedSwitch
+  aria-label="Scale"
+  options={scaleOptions}
+  value={shared}
+  onValueChange={(scale) => setBoards(boards.map((b) => ({ ...b, scale })))}
 />
 ```
 

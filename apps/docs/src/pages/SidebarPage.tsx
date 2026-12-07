@@ -102,8 +102,8 @@ export function SidebarPage() {
           >
             <SidebarSection label="Layout">
               <div className="sidebar-demo__input-grid">
-                <Input size="sm" label="X" suffix="PX" font="mono" align="end" defaultValue="128" />
-                <Input size="sm" label="Y" suffix="PX" font="mono" align="end" defaultValue="96" />
+                <Input size="sm" label="X" suffix="px" font="mono" align="end" defaultValue="128" />
+                <Input size="sm" label="Y" suffix="px" font="mono" align="end" defaultValue="96" />
               </div>
             </SidebarSection>
             <SidebarSection label="Appearance">
@@ -204,8 +204,8 @@ export function SidebarPage() {
           >
             <SidebarSection label="Transform">
               <div className="sidebar-demo__input-grid">
-                <Input size="sm" label="W" suffix="PX" font="mono" align="end" defaultValue="640" />
-                <Input size="sm" label="H" suffix="PX" font="mono" align="end" defaultValue="384" />
+                <Input size="sm" label="W" suffix="px" font="mono" align="end" defaultValue="640" />
+                <Input size="sm" label="H" suffix="px" font="mono" align="end" defaultValue="384" />
               </div>
             </SidebarSection>
             <SidebarSection label="Effects">

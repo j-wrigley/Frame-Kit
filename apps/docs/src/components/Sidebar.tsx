@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowTopRightIcon,
   Button,
+  Dropdown,
+  type FrameKitDensity,
+  type FrameKitDesign,
   Cross1Icon,
   CursorArrowIcon,
   HamburgerMenuIcon,
@@ -12,6 +15,7 @@ import {
 import { NAV, type PageId } from '../nav';
 import { hasSpec } from '../specs';
 import { reapplyAccentForTheme } from '../lib/accent-store';
+import { setDensity, setDesign, useDensity, useDesign } from '../lib/design-store';
 
 export function Sidebar({ active, spec = false }: { active: PageId; spec?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -141,6 +145,7 @@ export function Sidebar({ active, spec = false }: { active: PageId; spec?: boole
         </nav>
 
         <div className="sidebar-footer">
+          <DesignSwitcher />
           <div className="sidebar-footer-actions">
             <FigmaCaptureToggle />
             <ThemeToggle />
@@ -148,6 +153,45 @@ export function Sidebar({ active, spec = false }: { active: PageId; spec?: boole
         </div>
       </aside>
     </>
+  );
+}
+
+const DESIGN_OPTIONS = [
+  { value: 'frame', label: 'Frame' },
+  { value: 'studio', label: 'Studio' },
+] as const;
+
+const DENSITY_OPTIONS = [
+  { value: 'compact', label: 'Compact' },
+  { value: 'comfortable', label: 'Comfortable' },
+] as const;
+
+/** Which Frame Kit design the whole docs site wears, and its density. */
+function DesignSwitcher() {
+  const design = useDesign();
+  const density = useDensity();
+
+  return (
+    <div className="sidebar-design">
+      <Dropdown
+        size="sm"
+        fullWidth
+        label="Design"
+        options={DESIGN_OPTIONS}
+        value={design}
+        onValueChange={(value) => setDesign(value as FrameKitDesign)}
+      />
+      {design !== 'frame' && (
+        <Dropdown
+          size="sm"
+          fullWidth
+          label="Density"
+          options={DENSITY_OPTIONS}
+          value={density}
+          onValueChange={(value) => setDensity(value as FrameKitDensity)}
+        />
+      )}
+    </div>
   );
 }
 

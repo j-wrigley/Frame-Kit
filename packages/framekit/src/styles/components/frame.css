@@ -3,36 +3,68 @@
    Named canvas boundaries for creative-workspace layouts.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-frame-text: var(--fk-text-primary)
+   --fk-frame-bg: var(--fk-bg-raised)
+   --fk-frame-border-width: var(--fk-border-width)
+   --fk-frame-border: var(--fk-border)
+   --fk-frame-radius: var(--fk-radius-xs)
+   --fk-frame-shadow-selected: 0 0 0 1px var(--fk-accent)
+   --fk-frame-label-offset: 5px
+   --fk-frame-label-text: var(--fk-text-secondary)
+   --fk-frame-label-font: var(--fk-font-sans)
+   --fk-frame-label-size: var(--fk-fs-1)
+   --fk-frame-label-weight: var(--fk-fw-regular)
+   --fk-frame-label-tracking: var(--fk-tracking-ui)
+   --fk-frame-label-lh: var(--fk-lh-tight)
+   --fk-frame-label-transform: none
+   --fk-frame-name-text: var(--fk-text-primary)
+   --fk-frame-name-weight: var(--fk-fw-medium)
+   --fk-frame-name-text-selected: var(--fk-accent-text)
+   --fk-frame-name-text-recording: var(--fk-accent-text)
+   --fk-frame-recording-stroke: var(--fk-accent)
+   --fk-frame-recording-stroke-width: 1.5
+   --fk-frame-handle-size: 9px
+   --fk-frame-handle-bg: var(--fk-bg-raised)
+   --fk-frame-handle-border-width: var(--fk-border-width)
+   --fk-frame-handle-border: var(--fk-accent)
+   --fk-frame-handle-radius: 1px
+   --fk-frame-duration: var(--fk-duration-fast)
+   --fk-frame-ease: var(--fk-ease)
+ */
+
 .fk-frame {
   position: relative;
   display: block;
   min-width: 120px;
   min-height: 80px;
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-raised);
-  border: 1px solid var(--fk-border);
-  border-radius: var(--fk-radius-xs);
+  color: var(--fk-frame-text, var(--fk-text-primary));
+  background: var(--fk-frame-bg, var(--fk-bg-raised));
+  border: var(--fk-frame-border-width, var(--fk-border-width)) solid var(--fk-frame-border, var(--fk-border));
+  border-radius: var(--fk-frame-radius, var(--fk-radius-xs));
   isolation: isolate;
   transition:
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    box-shadow var(--fk-duration-fast) var(--fk-ease);
+    border-color var(--fk-frame-duration, var(--fk-duration-fast)) var(--fk-frame-ease, var(--fk-ease)),
+    box-shadow var(--fk-frame-duration, var(--fk-duration-fast)) var(--fk-frame-ease, var(--fk-ease));
 }
 
 .fk-frame__label {
   position: absolute;
-  bottom: calc(100% + 5px);
+  bottom: calc(100% + var(--fk-frame-label-offset, 5px));
   left: 0;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: normal;
-  line-height: 1.2;
-  text-transform: none;
+  color: var(--fk-frame-label-text, var(--fk-text-secondary));
+  font-family: var(--fk-frame-label-font, var(--fk-font-sans));
+  font-size: var(--fk-frame-label-size, var(--fk-fs-1));
+  font-weight: var(--fk-frame-label-weight, var(--fk-fw-regular));
+  letter-spacing: var(--fk-frame-label-tracking, var(--fk-tracking-ui));
+  line-height: var(--fk-frame-label-lh, var(--fk-lh-tight));
+  text-transform: var(--fk-frame-label-transform, none);
   pointer-events: none;
 }
 
@@ -43,8 +75,8 @@
 }
 
 .fk-frame__name {
-  color: var(--fk-text-primary);
-  font-weight: var(--fk-fw-medium);
+  color: var(--fk-frame-name-text, var(--fk-text-primary));
+  font-weight: var(--fk-frame-name-weight, var(--fk-fw-medium));
 }
 
 .fk-frame__content {
@@ -59,11 +91,11 @@
 
 .fk-frame[data-selected] {
   border-color: transparent;
-  box-shadow: 0 0 0 1px var(--fk-accent);
+  box-shadow: var(--fk-frame-shadow-selected, 0 0 0 1px var(--fk-accent));
 }
 
 .fk-frame[data-selected] .fk-frame__name {
-  color: var(--fk-accent-text);
+  color: var(--fk-frame-name-text-selected, var(--fk-accent-text));
 }
 
 .fk-frame[data-recording] {
@@ -71,7 +103,7 @@
 }
 
 .fk-frame[data-recording] .fk-frame__name {
-  color: var(--fk-accent-text);
+  color: var(--fk-frame-name-text-recording, var(--fk-accent-text));
 }
 
 .fk-frame[data-recording][data-selected] {
@@ -90,8 +122,8 @@
 
 .fk-frame__recording-progress {
   fill: none;
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  stroke: var(--fk-frame-recording-stroke, var(--fk-accent));
+  stroke-width: var(--fk-frame-recording-stroke-width, 1.5);
   stroke-linecap: square;
 }
 
@@ -104,11 +136,11 @@
 
 .fk-frame__handle {
   position: absolute;
-  width: 9px;
-  height: 9px;
-  background: var(--fk-bg-raised);
-  border: 1px solid var(--fk-accent);
-  border-radius: 1px;
+  width: var(--fk-frame-handle-size, 9px);
+  height: var(--fk-frame-handle-size, 9px);
+  background: var(--fk-frame-handle-bg, var(--fk-bg-raised));
+  border: var(--fk-frame-handle-border-width, var(--fk-border-width)) solid var(--fk-frame-handle-border, var(--fk-accent));
+  border-radius: var(--fk-frame-handle-radius, 1px);
   pointer-events: auto;
 }
 

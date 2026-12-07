@@ -19,3 +19,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+────────────────────────────────────────────────────────────────────────
+
+Third-party notices
+
+The icons bundled in this package are derived from the following works,
+both under the MIT License (the permission notice and warranty disclaimer
+above apply to each, with their own copyright lines):
+
+- Radix Icons — Copyright (c) 2022 WorkOS
+  Frame design icons (icons/*.svg).
+- Tabler Icons — Copyright (c) 2020-2026 Paweł Kuna
+  Studio design icons (icons-studio/*.svg), full licence text in
+  icons-studio/LICENSE-TABLER.txt in the source repository.

@@ -3,6 +3,27 @@
    A compact, neutral two-axis editor for paired creative values.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-axis-field-surface-fill: var(--fk-bg-control)
+   --fk-axis-field-surface-stroke: var(--fk-border-control)
+   --fk-axis-field-surface-stroke-width: 1
+   --fk-axis-field-dot-fill: var(--fk-text-tertiary)
+   --fk-axis-field-crosshair-stroke: var(--fk-text-tertiary)
+   --fk-axis-field-crosshair-opacity: 0.44
+   --fk-axis-field-crosshair-stroke-width: 1
+   --fk-axis-field-handle-fill: var(--fk-bg-raised)
+   --fk-axis-field-handle-fill-active: var(--fk-accent)
+   --fk-axis-field-handle-stroke: var(--fk-accent)
+   --fk-axis-field-handle-stroke-width: 2
+   --fk-axis-field-handle-center: var(--fk-accent)
+   --fk-axis-field-handle-center-active: var(--fk-bg-raised)
+   --fk-axis-field-focus-stroke: var(--fk-accent)
+   --fk-axis-field-focus-stroke-width: 2
+   --fk-axis-field-disabled-opacity: 0.55
+ */
+
 .fk-axis-field {
   width: 100%;
   min-width: 0;
@@ -19,13 +40,13 @@
 }
 
 .fk-axis-field__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-axis-field-surface-fill, var(--fk-bg-control));
+  stroke: var(--fk-axis-field-surface-stroke, var(--fk-border-control));
+  stroke-width: var(--fk-axis-field-surface-stroke-width, 1);
 }
 
 .fk-axis-field__dot {
-  fill: var(--fk-text-tertiary);
+  fill: var(--fk-axis-field-dot-fill, var(--fk-text-tertiary));
 }
 
 .fk-axis-field__interaction {
@@ -43,10 +64,10 @@
 
 .fk-axis-field__crosshair {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-axis-field-crosshair-stroke, var(--fk-text-tertiary));
   stroke-dasharray: 2 4;
-  stroke-opacity: 0.44;
-  stroke-width: 1;
+  stroke-opacity: var(--fk-axis-field-crosshair-opacity, 0.44);
+  stroke-width: var(--fk-axis-field-crosshair-stroke-width, 1);
 }
 
 .fk-axis-field__handle {
@@ -67,33 +88,33 @@
 .fk-axis-field__handle-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 2;
+  stroke-width: var(--fk-axis-field-focus-stroke-width, 2);
 }
 
 .fk-axis-field__handle-outer {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 2;
+  fill: var(--fk-axis-field-handle-fill, var(--fk-bg-raised));
+  stroke: var(--fk-axis-field-handle-stroke, var(--fk-accent));
+  stroke-width: var(--fk-axis-field-handle-stroke-width, 2);
 }
 
 .fk-axis-field__handle-center {
-  fill: var(--fk-accent);
+  fill: var(--fk-axis-field-handle-center, var(--fk-accent));
 }
 
 .fk-axis-field__interaction[data-dragging] .fk-axis-field__handle-outer {
-  fill: var(--fk-accent);
+  fill: var(--fk-axis-field-handle-fill-active, var(--fk-accent));
 }
 
 .fk-axis-field__interaction[data-dragging] .fk-axis-field__handle-center {
-  fill: var(--fk-bg-raised);
+  fill: var(--fk-axis-field-handle-center-active, var(--fk-bg-raised));
 }
 
 .fk-axis-field__handle:focus-visible .fk-axis-field__handle-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-axis-field-focus-stroke, var(--fk-accent));
 }
 
 .fk-axis-field__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-axis-field-disabled-opacity, 0.55);
 }
 
 @media (forced-colors: active) {

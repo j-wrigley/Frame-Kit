@@ -3,14 +3,66 @@
    Keystone correction with direct corner handles and restrained controls.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-perspective-grid-gap: var(--fk-space-2)
+   --fk-perspective-grid-gap-compact: var(--fk-space-2)
+   --fk-perspective-grid-surface-bg: var(--fk-bg-control)
+   --fk-perspective-grid-surface-border: var(--fk-border-control)
+   --fk-perspective-grid-surface-border-width: var(--fk-border-width)
+   --fk-perspective-grid-field-bg: var(--fk-accent-subtle)
+   --fk-perspective-grid-line-color: var(--fk-text-tertiary)
+   --fk-perspective-grid-outline-color: var(--fk-accent)
+   --fk-perspective-grid-outline-width: 1
+   --fk-perspective-grid-handle-bg: var(--fk-bg-raised)
+   --fk-perspective-grid-handle-bg-active: var(--fk-accent)
+   --fk-perspective-grid-handle-border: var(--fk-accent)
+   --fk-perspective-grid-handle-border-width: 1.25
+   --fk-perspective-grid-focus-color: var(--fk-accent)
+   --fk-perspective-grid-focus-width: 1.25
+   --fk-perspective-grid-controls-gap: var(--fk-space-2)
+   --fk-perspective-grid-controls-gap-compact: var(--fk-space-2)
+   --fk-perspective-grid-controls-pad-top: var(--fk-space-2)
+   --fk-perspective-grid-controls-pad-top-compact: var(--fk-space-2)
+   --fk-perspective-grid-controls-divider: var(--fk-border-subtle)
+   --fk-perspective-grid-controls-divider-width: var(--fk-border-width)
+   --fk-perspective-grid-control-gap: var(--fk-space-2)
+   --fk-perspective-grid-label-text: var(--fk-text-secondary)
+   --fk-perspective-grid-label-font: var(--fk-font-sans)
+   --fk-perspective-grid-label-size: var(--fk-fs-1)
+   --fk-perspective-grid-label-size-compact: var(--fk-fs-0)
+   --fk-perspective-grid-label-line-height: var(--fk-lh-none)
+   --fk-perspective-grid-value-size: var(--fk-fs-0)
+   --fk-perspective-grid-value-weight: var(--fk-fw-medium)
+   --fk-perspective-grid-slider-h: 16px
+   --fk-perspective-grid-slider-track-h: 3px
+   --fk-perspective-grid-slider-track-bg: var(--fk-bg-control-hover)
+   --fk-perspective-grid-slider-track-fill: var(--fk-accent)
+   --fk-perspective-grid-slider-track-mark: var(--fk-text-tertiary)
+   --fk-perspective-grid-slider-track-radius: var(--fk-radius-full)
+   --fk-perspective-grid-slider-thumb-size: 10px
+   --fk-perspective-grid-slider-thumb-size-moz: 8px
+   --fk-perspective-grid-slider-thumb-bg: var(--fk-bg-raised)
+   --fk-perspective-grid-slider-thumb-bg-active: var(--fk-accent)
+   --fk-perspective-grid-slider-thumb-border: var(--fk-accent)
+   --fk-perspective-grid-slider-thumb-border-width: 2px
+   --fk-perspective-grid-slider-thumb-radius: var(--fk-radius-full)
+   --fk-perspective-grid-slider-thumb-shadow: var(--fk-shadow-sm)
+   --fk-perspective-grid-focus-outline: var(--fk-focus-outline)
+   --fk-perspective-grid-focus-offset: 3px
+   --fk-perspective-grid-slider-focus-radius: var(--fk-radius-sm)
+   --fk-perspective-grid-readonly-opacity: 0.62
+ */
+
 .fk-perspective-grid {
   display: grid;
-  gap: var(--fk-space-2);
+  gap: var(--fk-perspective-grid-gap, var(--fk-space-2));
   min-width: 0;
 }
 
 .fk-perspective-grid--compact {
-  gap: var(--fk-space-2);
+  gap: var(--fk-perspective-grid-gap-compact, var(--fk-space-2));
 }
 
 .fk-perspective-grid__canvas {
@@ -24,13 +76,13 @@
 }
 
 .fk-perspective-grid__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-perspective-grid-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-perspective-grid-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-perspective-grid-surface-border-width, var(--fk-border-width));
 }
 
 .fk-perspective-grid__field {
-  fill: var(--fk-accent-subtle);
+  fill: var(--fk-perspective-grid-field-bg, var(--fk-accent-subtle));
   fill-opacity: 0.14;
   pointer-events: none;
 }
@@ -40,16 +92,16 @@
 }
 
 .fk-perspective-grid__lines line {
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-perspective-grid-line-color, var(--fk-text-tertiary));
   stroke-opacity: 0.3;
   stroke-width: 0.7;
 }
 
 .fk-perspective-grid__outline {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-perspective-grid-outline-color, var(--fk-accent));
   stroke-opacity: 0.78;
-  stroke-width: 1;
+  stroke-width: var(--fk-perspective-grid-outline-width, 1);
   pointer-events: none;
 }
 
@@ -70,45 +122,46 @@
 .fk-perspective-grid__handle-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 1.25;
+  stroke-width: var(--fk-perspective-grid-focus-width, 1.25);
 }
 
 .fk-perspective-grid__handle-square {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.25;
+  fill: var(--fk-perspective-grid-handle-bg, var(--fk-bg-raised));
+  stroke: var(--fk-perspective-grid-handle-border, var(--fk-accent));
+  stroke-width: var(--fk-perspective-grid-handle-border-width, 1.25);
 }
 
 .fk-perspective-grid__handle[data-dragging] .fk-perspective-grid__handle-square {
-  fill: var(--fk-accent);
+  fill: var(--fk-perspective-grid-handle-bg-active, var(--fk-accent));
 }
 
 .fk-perspective-grid__handle:focus-visible .fk-perspective-grid__handle-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-perspective-grid-focus-color, var(--fk-accent));
 }
 
 .fk-perspective-grid__controls {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--fk-space-2);
-  padding-top: var(--fk-space-2);
-  border-top: 1px solid var(--fk-border-subtle);
+  gap: var(--fk-perspective-grid-controls-gap, var(--fk-space-2));
+  padding-top: var(--fk-perspective-grid-controls-pad-top, var(--fk-space-2));
+  border-top: var(--fk-perspective-grid-controls-divider-width, var(--fk-border-width)) solid
+    var(--fk-perspective-grid-controls-divider, var(--fk-border-subtle));
 }
 
 .fk-perspective-grid__control {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--fk-space-2);
+  gap: var(--fk-perspective-grid-control-gap, var(--fk-space-2));
   min-width: 0;
 }
 
 .fk-perspective-grid__control > span,
 .fk-perspective-grid__control output {
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  line-height: 1;
+  color: var(--fk-perspective-grid-label-text, var(--fk-text-secondary));
+  font-family: var(--fk-perspective-grid-label-font, var(--fk-font-sans));
+  font-size: var(--fk-perspective-grid-label-size, var(--fk-fs-1));
+  line-height: var(--fk-perspective-grid-label-line-height, var(--fk-lh-none));
 }
 
 .fk-perspective-grid__control > span {
@@ -119,14 +172,14 @@
 }
 
 .fk-perspective-grid__control output {
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
+  font-size: var(--fk-perspective-grid-value-size, var(--fk-fs-0));
+  font-weight: var(--fk-perspective-grid-value-weight, var(--fk-fw-medium));
 }
 
 .fk-perspective-grid__control input {
   width: 100%;
   min-width: 0;
-  height: 16px;
+  height: var(--fk-perspective-grid-slider-h, 16px);
   padding: 0;
   margin: 0;
   cursor: pointer;
@@ -136,81 +189,86 @@
 }
 
 .fk-perspective-grid__control input::-webkit-slider-runnable-track {
-  height: 3px;
+  height: var(--fk-perspective-grid-slider-track-h, 3px);
   background:
     linear-gradient(
       to right,
       transparent 0 var(--fk-perspective-grid-start),
-      var(--fk-accent) var(--fk-perspective-grid-start) var(--fk-perspective-grid-end),
+      var(--fk-perspective-grid-slider-track-fill, var(--fk-accent)) var(--fk-perspective-grid-start)
+        var(--fk-perspective-grid-end),
       transparent var(--fk-perspective-grid-end) 100%
     ),
     linear-gradient(
       to right,
       transparent 0 calc(50% - 0.5px),
-      var(--fk-text-tertiary) calc(50% - 0.5px) calc(50% + 0.5px),
+      var(--fk-perspective-grid-slider-track-mark, var(--fk-text-tertiary)) calc(50% - 0.5px) calc(50% + 0.5px),
       transparent calc(50% + 0.5px) 100%
     ),
-    var(--fk-bg-control-hover);
-  border-radius: var(--fk-radius-full);
+    var(--fk-perspective-grid-slider-track-bg, var(--fk-bg-control-hover));
+  border-radius: var(--fk-perspective-grid-slider-track-radius, var(--fk-radius-full));
 }
 
 .fk-perspective-grid__control input::-webkit-slider-thumb {
-  width: 10px;
-  height: 10px;
-  margin-top: -3.5px;
+  width: var(--fk-perspective-grid-slider-thumb-size, 10px);
+  height: var(--fk-perspective-grid-slider-thumb-size, 10px);
+  margin-top: calc(
+    (var(--fk-perspective-grid-slider-track-h, 3px) - var(--fk-perspective-grid-slider-thumb-size, 10px)) / 2
+  );
   cursor: grab;
   appearance: none;
-  background: var(--fk-bg-raised);
-  border: 2px solid var(--fk-accent);
-  border-radius: var(--fk-radius-full);
-  box-shadow: var(--fk-shadow-sm);
+  background: var(--fk-perspective-grid-slider-thumb-bg, var(--fk-bg-raised));
+  border: var(--fk-perspective-grid-slider-thumb-border-width, 2px) solid
+    var(--fk-perspective-grid-slider-thumb-border, var(--fk-accent));
+  border-radius: var(--fk-perspective-grid-slider-thumb-radius, var(--fk-radius-full));
+  box-shadow: var(--fk-perspective-grid-slider-thumb-shadow, var(--fk-shadow-sm));
 }
 
 .fk-perspective-grid__control input:active::-webkit-slider-thumb {
   cursor: grabbing;
-  background: var(--fk-accent);
+  background: var(--fk-perspective-grid-slider-thumb-bg-active, var(--fk-accent));
 }
 
 .fk-perspective-grid__control input::-moz-range-track {
-  height: 3px;
-  background: var(--fk-bg-control-hover);
-  border-radius: var(--fk-radius-full);
+  height: var(--fk-perspective-grid-slider-track-h, 3px);
+  background: var(--fk-perspective-grid-slider-track-bg, var(--fk-bg-control-hover));
+  border-radius: var(--fk-perspective-grid-slider-track-radius, var(--fk-radius-full));
 }
 
 .fk-perspective-grid__control input::-moz-range-progress {
-  height: 3px;
-  background: var(--fk-accent);
-  border-radius: var(--fk-radius-full);
+  height: var(--fk-perspective-grid-slider-track-h, 3px);
+  background: var(--fk-perspective-grid-slider-track-fill, var(--fk-accent));
+  border-radius: var(--fk-perspective-grid-slider-track-radius, var(--fk-radius-full));
 }
 
 .fk-perspective-grid__control input::-moz-range-thumb {
-  width: 8px;
-  height: 8px;
+  width: var(--fk-perspective-grid-slider-thumb-size-moz, 8px);
+  height: var(--fk-perspective-grid-slider-thumb-size-moz, 8px);
   cursor: grab;
-  background: var(--fk-bg-raised);
-  border: 2px solid var(--fk-accent);
-  border-radius: var(--fk-radius-full);
-  box-shadow: var(--fk-shadow-sm);
+  background: var(--fk-perspective-grid-slider-thumb-bg, var(--fk-bg-raised));
+  border: var(--fk-perspective-grid-slider-thumb-border-width, 2px) solid
+    var(--fk-perspective-grid-slider-thumb-border, var(--fk-accent));
+  border-radius: var(--fk-perspective-grid-slider-thumb-radius, var(--fk-radius-full));
+  box-shadow: var(--fk-perspective-grid-slider-thumb-shadow, var(--fk-shadow-sm));
 }
 
 .fk-perspective-grid__control input:focus-visible {
-  outline: var(--fk-focus-outline);
-  outline-offset: 3px;
-  border-radius: var(--fk-radius-sm);
+  outline: var(--fk-perspective-grid-focus-outline, var(--fk-focus-outline));
+  outline-offset: var(--fk-perspective-grid-focus-offset, 3px);
+  border-radius: var(--fk-perspective-grid-slider-focus-radius, var(--fk-radius-sm));
 }
 
 .fk-perspective-grid--compact .fk-perspective-grid__controls {
-  gap: var(--fk-space-2);
-  padding-top: var(--fk-space-2);
+  gap: var(--fk-perspective-grid-controls-gap-compact, var(--fk-space-2));
+  padding-top: var(--fk-perspective-grid-controls-pad-top-compact, var(--fk-space-2));
 }
 
 .fk-perspective-grid--compact .fk-perspective-grid__control > span,
 .fk-perspective-grid--compact .fk-perspective-grid__control output {
-  font-size: var(--fk-fs-0);
+  font-size: var(--fk-perspective-grid-label-size-compact, var(--fk-fs-0));
 }
 
 .fk-perspective-grid--readonly {
-  opacity: 0.62;
+  opacity: var(--fk-perspective-grid-readonly-opacity, 0.62);
 }
 
 .fk-perspective-grid--readonly .fk-perspective-grid__handle,

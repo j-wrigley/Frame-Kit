@@ -1,0 +1,244 @@
+/* ─────────────────────────────────────────────────────────────
+   Frame Kit — TreeSelect
+   One choice from a tree, in the Dropdown's trigger and panel: a
+   search field over a scrolling tree of rows with disclosure arrows,
+   indented by depth like a layers panel. Focus stays in the search
+   field (or the tree); rows are aria-activedescendant targets.
+   ───────────────────────────────────────────────────────────── */
+
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component). Each is read with its default as a var() fallback:
+   --fk-tree-select-max-h: 400px
+   --fk-tree-select-step: 16px
+   --fk-tree-select-row-h: 28px
+   --fk-tree-select-indent: 4px
+   --fk-tree-select-search-h: 32px
+   --fk-tree-select-search-weight: var(--fk-fw-medium)
+   --fk-tree-select-row-weight: var(--fk-fw-medium)
+   --fk-tree-select-gap-x: 4px
+   --fk-tree-select-icon: 14px
+   --fk-tree-select-toggle: 16px
+   --fk-tree-select-toggle-icon: 12px
+   Rows also read the shared menu tokens (--fk-menu-pad, -gap, -item-h,
+   -item-radius, -item-text, -item-bg-hover, -item-text-hover,
+   -item-text-selected), so a tree matches the dropdowns in every design.
+ */
+
+.fk-tree-select__value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--fk-space-2);
+}
+
+.fk-tree-select__value-label {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fk-tree-select__value .fk-tree-select__icon {
+  color: var(--fk-text-tertiary);
+}
+
+/* The panel holds the search field still and scrolls only the tree. */
+.fk-tree-select__panel {
+  display: flex;
+  flex-direction: column;
+  max-width: min(420px, calc(100vw - 24px));
+  max-height: min(var(--fk-tree-select-max-h, 400px), var(--fk-floating-available-h, calc(100vh - 24px)));
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+}
+
+.fk-tree-select__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--fk-space-2);
+  height: var(--fk-tree-select-search-h, 32px);
+  padding: 0 var(--fk-space-3);
+  color: var(--fk-text-tertiary);
+  border-bottom: var(--fk-border-width) solid var(--fk-menu-separator, var(--fk-border-subtle));
+}
+
+.fk-tree-select__search-icon {
+  width: var(--fk-tree-select-icon, 14px);
+  height: var(--fk-tree-select-icon, 14px);
+  flex: none;
+}
+
+.fk-tree-select__search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: var(--fk-text-primary);
+  appearance: none;
+  background: transparent;
+  border: 0;
+  font-family: var(--fk-font-sans);
+  font-size: var(--fk-fs-1);
+  font-weight: var(--fk-tree-select-search-weight, var(--fk-fw-medium));
+}
+
+.fk-tree-select__search-input::placeholder {
+  color: var(--fk-text-tertiary);
+  opacity: 1;
+}
+
+.fk-tree-select__search-input:focus {
+  outline: none;
+}
+
+.fk-tree-select__list {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  min-height: 0;
+  gap: var(--fk-menu-gap, 2px);
+  padding: var(--fk-menu-pad, 4px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.fk-tree-select__list:focus {
+  outline: none;
+}
+
+/* A row is the whole width; depth is padding inside it, so nested rows
+   step in while their hover and selection still span the panel. */
+.fk-tree-select__row {
+  display: grid;
+  grid-template-columns: var(--fk-tree-select-toggle, 16px) auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: var(--fk-tree-select-row-h, var(--fk-menu-item-h, 28px));
+  gap: var(--fk-tree-select-gap-x, 4px);
+  padding: 0 var(--fk-space-2) 0
+    calc(var(--fk-tree-select-indent, 4px) + var(--fk-tree-select-depth, 0) * var(--fk-tree-select-step, 16px));
+  color: var(--fk-menu-item-text, var(--fk-text-secondary));
+  cursor: pointer;
+  border-radius: var(--fk-menu-item-radius, var(--fk-radius-xs));
+  font-family: var(--fk-font-sans);
+  font-size: var(--fk-fs-1);
+  font-weight: var(--fk-tree-select-row-weight, var(--fk-fw-medium));
+  line-height: var(--fk-lh-tight);
+  user-select: none;
+}
+
+.fk-tree-select__row:not(:has(.fk-tree-select__icon)) {
+  grid-template-columns: var(--fk-tree-select-toggle, 16px) minmax(0, 1fr) auto;
+}
+
+.fk-tree-select__row[data-active] {
+  color: var(--fk-menu-item-text-active, var(--fk-menu-item-text-hover, var(--fk-text-primary)));
+  background: var(--fk-menu-item-bg-active, var(--fk-menu-item-bg-hover, var(--fk-bg-control)));
+}
+
+/* The current choice reads in the accent; the pointer or keyboard
+   position carries the fill, so the two never look the same. */
+.fk-tree-select__row[aria-selected='true'] {
+  color: var(--fk-menu-item-text-selected, var(--fk-accent-text));
+}
+
+.fk-tree-select__row[aria-selected='true'][data-active] {
+  color: var(--fk-menu-item-text-active, var(--fk-menu-item-text-selected, var(--fk-accent-text)));
+}
+
+.fk-tree-select__row[aria-disabled='true'] {
+  color: var(--fk-text-tertiary);
+  cursor: default;
+}
+
+.fk-tree-select__disclosure {
+  display: grid;
+  place-items: center;
+  width: var(--fk-tree-select-toggle, 16px);
+  height: var(--fk-tree-select-toggle, 16px);
+}
+
+.fk-tree-select__toggle {
+  display: grid;
+  place-items: center;
+  width: var(--fk-tree-select-toggle, 16px);
+  height: var(--fk-tree-select-toggle, 16px);
+  padding: 0;
+  color: var(--fk-text-tertiary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--fk-radius-xs);
+}
+
+.fk-tree-select__toggle:hover:not(:disabled) {
+  color: var(--fk-text-primary);
+}
+
+.fk-tree-select__toggle:disabled {
+  cursor: default;
+}
+
+.fk-tree-select__toggle svg {
+  width: var(--fk-tree-select-toggle-icon, 12px);
+  height: var(--fk-tree-select-toggle-icon, 12px);
+}
+
+.fk-tree-select__icon {
+  display: grid;
+  place-items: center;
+  width: var(--fk-tree-select-icon, 14px);
+  height: var(--fk-tree-select-icon, 14px);
+  flex: none;
+  color: var(--fk-text-tertiary);
+}
+
+.fk-tree-select__icon svg {
+  width: var(--fk-tree-select-icon, 14px);
+  height: var(--fk-tree-select-icon, 14px);
+}
+
+.fk-tree-select__row[aria-selected='true'] .fk-tree-select__icon {
+  color: inherit;
+}
+
+.fk-tree-select__label {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fk-tree-select__description {
+  color: var(--fk-text-tertiary);
+  font-size: var(--fk-fs-0);
+  white-space: nowrap;
+}
+
+/* Quiet parts of the active row follow the row when a design fills it. */
+.fk-tree-select__row[data-active]:not([aria-selected='true']) .fk-tree-select__icon,
+.fk-tree-select__row[data-active] .fk-tree-select__toggle:not(:hover),
+.fk-tree-select__row[data-active] .fk-tree-select__description {
+  color: var(--fk-menu-item-text-muted-active, var(--fk-text-tertiary));
+}
+
+.fk-tree-select__empty {
+  padding: var(--fk-space-3);
+  color: var(--fk-text-tertiary);
+  font-family: var(--fk-font-sans);
+  font-size: var(--fk-fs-1);
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .fk-tree-select__row[data-active] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .fk-tree-select__row[aria-selected='true'] {
+    color: Highlight;
+  }
+}

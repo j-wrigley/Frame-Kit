@@ -3,6 +3,33 @@
    Canvas and layer actions with quiet hierarchy and precise focus.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-context-menu-min-w: 208px
+   --fk-context-menu-max-w: 280px
+   --fk-context-menu-item-gap: var(--fk-space-2)
+   --fk-context-menu-item-font: var(--fk-font-sans)
+   --fk-context-menu-item-size: var(--fk-fs-1)
+   --fk-context-menu-item-weight: var(--fk-fw-medium)
+   --fk-context-menu-item-tracking: 0
+   --fk-context-menu-item-lh: var(--fk-lh-tight)
+   --fk-context-menu-item-text-disabled: var(--fk-text-disabled)
+   --fk-context-menu-danger-text: var(--fk-danger-text)
+   --fk-context-menu-danger-bg: var(--fk-danger-subtle)
+   --fk-context-menu-icon-size: var(--fk-icon-md)
+   --fk-context-menu-shortcut-size: var(--fk-fs-0)
+   --fk-context-menu-shortcut-weight: var(--fk-fw-regular)
+   --fk-context-menu-shortcut-lh: var(--fk-lh-none)
+   --fk-context-menu-shortcut-danger-opacity: 0.7
+   --fk-context-menu-separator-h: var(--fk-border-width)
+   --fk-context-menu-separator-margin-y: 3px
+   --fk-context-menu-separator-margin-x: 2px
+   --fk-context-menu-submenu-offset: 4px
+   --fk-context-menu-duration: var(--fk-duration-fast)
+   --fk-context-menu-ease: var(--fk-ease)
+ */
+
 .fk-context-menu {
   display: contents;
 }
@@ -11,21 +38,21 @@
 .fk-context-menu__submenu-panel {
   z-index: var(--fk-z-popover, 1100);
   display: grid;
-  min-width: 208px;
-  max-width: min(280px, calc(100vw - 16px));
-  gap: 2px;
-  padding: 4px;
-  background: var(--fk-bg-raised);
+  min-width: var(--fk-context-menu-min-w, 208px);
+  max-width: min(var(--fk-context-menu-max-w, 280px), calc(100vw - 16px));
+  gap: var(--fk-menu-gap, 2px);
+  padding: var(--fk-menu-pad, 4px);
+  background: var(--fk-menu-bg, var(--fk-bg-raised));
   -webkit-backdrop-filter: var(--fk-surface-backdrop-filter);
   backdrop-filter: var(--fk-surface-backdrop-filter);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-md);
-  box-shadow: var(--fk-shadow-md);
+  border: var(--fk-border-width) solid var(--fk-menu-border, var(--fk-border-control));
+  border-radius: var(--fk-menu-radius, var(--fk-radius-md));
+  box-shadow: var(--fk-menu-shadow, var(--fk-shadow-md));
 }
 
 .fk-context-menu__surface {
   position: fixed;
-  animation: fk-context-menu-in var(--fk-duration-fast) var(--fk-ease) both;
+  animation: fk-context-menu-in var(--fk-context-menu-duration, var(--fk-duration-fast)) var(--fk-context-menu-ease, var(--fk-ease)) both;
 }
 
 .fk-context-menu__item-wrap,
@@ -35,60 +62,68 @@
 
 .fk-context-menu__item {
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-columns: var(--fk-context-menu-icon-size, var(--fk-icon-md)) minmax(0, 1fr) auto;
   align-items: center;
   width: 100%;
-  min-height: 30px;
-  gap: var(--fk-space-2);
-  padding: 0 7px;
-  color: var(--fk-text-secondary);
+  min-height: var(--fk-menu-item-h-lg, 30px);
+  gap: var(--fk-context-menu-item-gap, var(--fk-space-2));
+  padding: 0 var(--fk-menu-item-pad-x, 7px);
+  color: var(--fk-menu-item-text, var(--fk-text-secondary));
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: var(--fk-radius-xs);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0;
-  line-height: 1.2;
+  border-radius: var(--fk-menu-item-radius, var(--fk-radius-xs));
+  font-family: var(--fk-context-menu-item-font, var(--fk-font-sans));
+  font-size: var(--fk-context-menu-item-size, var(--fk-fs-1));
+  font-weight: var(--fk-context-menu-item-weight, var(--fk-fw-medium));
+  letter-spacing: var(--fk-context-menu-item-tracking, 0);
+  line-height: var(--fk-context-menu-item-lh, var(--fk-lh-tight));
   text-align: left;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-context-menu-duration, var(--fk-duration-fast)) var(--fk-context-menu-ease, var(--fk-ease)),
+    color var(--fk-context-menu-duration, var(--fk-duration-fast)) var(--fk-context-menu-ease, var(--fk-ease));
 }
 
 .fk-context-menu__item:hover:not(:disabled),
 .fk-context-menu__item:focus-visible {
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control);
+  color: var(--fk-menu-item-text-active, var(--fk-menu-item-text-hover, var(--fk-text-primary)));
+  background: var(--fk-menu-item-bg-active, var(--fk-menu-item-bg-hover, var(--fk-bg-control)));
   outline: none;
+}
+
+.fk-context-menu__item:hover:not(:disabled) .fk-context-menu__shortcut,
+.fk-context-menu__item:focus-visible .fk-context-menu__shortcut {
+  color: var(--fk-menu-item-text-muted-active, var(--fk-menu-item-text-muted, var(--fk-text-tertiary)));
 }
 
 .fk-context-menu__item--danger:hover:not(:disabled),
 .fk-context-menu__item--danger:focus-visible {
-  color: var(--fk-danger-text);
-  background: var(--fk-danger-subtle);
+  color: var(--fk-context-menu-danger-text, var(--fk-danger-text));
+  background: var(--fk-context-menu-danger-bg, var(--fk-danger-subtle));
 }
 
 .fk-context-menu__item:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-context-menu-item-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
 .fk-context-menu__icon {
   display: grid;
   place-items: center;
-  width: 14px;
-  height: 14px;
+  width: var(--fk-context-menu-icon-size, var(--fk-icon-md));
+  height: var(--fk-context-menu-icon-size, var(--fk-icon-md));
 }
 
 .fk-context-menu__icon svg,
 .fk-context-menu__submenu-chevron {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-context-menu-icon-size, var(--fk-icon-md));
+  height: var(--fk-context-menu-icon-size, var(--fk-icon-md));
 }
 
 .fk-context-menu__item-label {
+  /* Its own column whether or not the item has an icon, so labels line up
+     and an icon-less item's label never squeezes into the icon column. */
+  grid-column: 2;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -96,27 +131,28 @@
 }
 
 .fk-context-menu__shortcut {
-  color: var(--fk-text-tertiary);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-regular);
-  line-height: 1;
+  grid-column: 3;
+  color: var(--fk-menu-item-text-muted, var(--fk-text-tertiary));
+  font-size: var(--fk-context-menu-shortcut-size, var(--fk-fs-0));
+  font-weight: var(--fk-context-menu-shortcut-weight, var(--fk-fw-regular));
+  line-height: var(--fk-context-menu-shortcut-lh, var(--fk-lh-none));
   white-space: nowrap;
 }
 
 .fk-context-menu__item--danger .fk-context-menu__shortcut {
   color: currentColor;
-  opacity: 0.7;
+  opacity: var(--fk-context-menu-shortcut-danger-opacity, 0.7);
 }
 
 .fk-context-menu__submenu-chevron {
-  color: var(--fk-text-tertiary);
+  color: var(--fk-menu-item-text-muted, var(--fk-text-tertiary));
 }
 
 .fk-context-menu__separator {
   display: block;
-  height: 1px;
-  margin: 3px 2px;
-  background: var(--fk-border-subtle);
+  height: var(--fk-context-menu-separator-h, var(--fk-border-width));
+  margin: var(--fk-context-menu-separator-margin-y, 3px) var(--fk-context-menu-separator-margin-x, 2px);
+  background: var(--fk-menu-separator, var(--fk-border-subtle));
 }
 
 .fk-context-menu__submenu {
@@ -125,8 +161,8 @@
 
 .fk-context-menu__submenu-panel {
   position: absolute;
-  top: -4px;
-  left: calc(100% + 4px);
+  top: calc(-1 * var(--fk-menu-pad, 4px));
+  left: calc(100% + var(--fk-context-menu-submenu-offset, 4px));
 }
 
 @keyframes fk-context-menu-in {

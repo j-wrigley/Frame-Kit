@@ -2,8 +2,42 @@
    or pick; toggle chips (aria-pressed) fill solid in the accent when pressed,
    so "on" reads at a glance without a second control. */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-chip-h-sm: 18px
+   --fk-chip-h-md: var(--fk-control-h-sm)
+   --fk-chip-pad-x-sm: 6px
+   --fk-chip-pad-x-md: 7px
+   --fk-chip-radius: var(--fk-radius-xs)
+   --fk-chip-border-width: var(--fk-border-width)
+   --fk-chip-font: var(--fk-font-sans)
+   --fk-chip-font-mono: var(--fk-font-mono)
+   --fk-chip-size: var(--fk-fs-0)
+   --fk-chip-weight: var(--fk-fw-medium)
+   --fk-chip-weight-mono: var(--fk-fw-regular)
+   --fk-chip-line-height: var(--fk-lh-none)
+   --fk-chip-duration: var(--fk-duration-fast)
+   --fk-chip-ease: var(--fk-ease)
+   --fk-chip-bg: var(--fk-bg-control)
+   --fk-chip-border: var(--fk-border-control)
+   --fk-chip-text: var(--fk-text-secondary)
+   --fk-chip-border-hover: var(--fk-border-control-hover)
+   --fk-chip-text-hover: var(--fk-text-primary)
+   --fk-chip-bg-pressed: var(--fk-accent)
+   --fk-chip-border-pressed: var(--fk-accent)
+   --fk-chip-text-pressed: var(--fk-text-on-accent)
+   --fk-chip-bg-pressed-hover: var(--fk-accent-hover)
+   --fk-chip-border-pressed-hover: var(--fk-accent-hover)
+   --fk-chip-text-pressed-hover: var(--fk-text-on-accent)
+   --fk-chip-bg-pressed-active: var(--fk-accent-active)
+   --fk-chip-border-pressed-active: var(--fk-accent-active)
+   --fk-chip-focus-offset: 1px
+   --fk-chip-opacity-disabled: 0.5
+ */
+
 .fk-chip {
-  --fk-chip-height: 18px;
+  --fk-chip-height: var(--fk-chip-h-sm, 18px);
 
   display: inline-flex;
   flex: none;
@@ -12,23 +46,23 @@
   max-width: 100%;
   height: var(--fk-chip-height);
   box-sizing: border-box;
-  padding: 0 6px;
+  padding: 0 var(--fk-chip-pad-x-sm, 6px);
   overflow: hidden;
-  color: var(--fk-text-secondary);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-xs);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1;
+  color: var(--fk-chip-text, var(--fk-text-secondary));
+  background: var(--fk-chip-bg, var(--fk-bg-control));
+  border: var(--fk-chip-border-width, var(--fk-border-width)) solid var(--fk-chip-border, var(--fk-border-control));
+  border-radius: var(--fk-chip-radius, var(--fk-radius-xs));
+  font-family: var(--fk-chip-font, var(--fk-font-sans));
+  font-size: var(--fk-chip-size, var(--fk-fs-0));
+  font-weight: var(--fk-chip-weight, var(--fk-fw-medium));
+  line-height: var(--fk-chip-line-height, var(--fk-lh-none));
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-chip-duration, var(--fk-duration-fast)) var(--fk-chip-ease, var(--fk-ease)),
+    border-color var(--fk-chip-duration, var(--fk-duration-fast)) var(--fk-chip-ease, var(--fk-ease)),
+    color var(--fk-chip-duration, var(--fk-duration-fast)) var(--fk-chip-ease, var(--fk-ease));
 }
 
 /* The label truncates, not the button: text-overflow has no effect on the
@@ -43,19 +77,19 @@
 }
 
 .fk-chip--md {
-  --fk-chip-height: 24px;
+  --fk-chip-height: var(--fk-chip-h-md, var(--fk-control-h-sm));
 
-  padding: 0 7px;
+  padding: 0 var(--fk-chip-pad-x-md, 7px);
 }
 
 .fk-chip--mono {
-  font-family: var(--fk-font-mono);
-  font-weight: var(--fk-fw-regular);
+  font-family: var(--fk-chip-font-mono, var(--fk-font-mono));
+  font-weight: var(--fk-chip-weight-mono, var(--fk-fw-regular));
 }
 
 .fk-chip:hover:not(:disabled) {
-  color: var(--fk-text-primary);
-  border-color: var(--fk-border-control-hover);
+  color: var(--fk-chip-text-hover, var(--fk-text-primary));
+  border-color: var(--fk-chip-border-hover, var(--fk-border-control-hover));
 }
 
 /* Pressed is ON: the solid accent with on-accent text, as a Toggle that is
@@ -64,30 +98,30 @@
    chip. Declared after the resting hover, and as specific, so hovering a
    pressed chip deepens the fill instead of greying its text. */
 .fk-chip[aria-pressed='true'] {
-  color: var(--fk-text-on-accent);
-  background: var(--fk-accent);
-  border-color: var(--fk-accent);
+  color: var(--fk-chip-text-pressed, var(--fk-text-on-accent));
+  background: var(--fk-chip-bg-pressed, var(--fk-accent));
+  border-color: var(--fk-chip-border-pressed, var(--fk-accent));
 }
 
 .fk-chip[aria-pressed='true']:hover:not(:disabled) {
-  color: var(--fk-text-on-accent);
-  background: var(--fk-accent-hover);
-  border-color: var(--fk-accent-hover);
+  color: var(--fk-chip-text-pressed-hover, var(--fk-text-on-accent));
+  background: var(--fk-chip-bg-pressed-hover, var(--fk-accent-hover));
+  border-color: var(--fk-chip-border-pressed-hover, var(--fk-accent-hover));
 }
 
 .fk-chip[aria-pressed='true']:active:not(:disabled) {
-  background: var(--fk-accent-active);
-  border-color: var(--fk-accent-active);
+  background: var(--fk-chip-bg-pressed-active, var(--fk-accent-active));
+  border-color: var(--fk-chip-border-pressed-active, var(--fk-accent-active));
 }
 
 .fk-chip:focus-visible {
   outline: var(--fk-focus-outline);
-  outline-offset: 1px;
+  outline-offset: var(--fk-chip-focus-offset, 1px);
 }
 
 .fk-chip:disabled {
   cursor: default;
-  opacity: 0.5;
+  opacity: var(--fk-chip-opacity-disabled, 0.5);
 }
 
 @media (forced-colors: active) {

@@ -158,6 +158,88 @@
   --fk-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
   --fk-duration-fast: 120ms;
   --fk-duration: 180ms;
+
+  /* ═════════════════════════════════════════════════════════════
+     Design layer
+     The values a design (data-design, see designs/) restyles. These
+     defaults ARE the Frame design: changing one changes Frame. Components
+     read these, or their own --fk-<component>-* tokens (listed at the top
+     of each component file), never raw values.
+
+     Tokens whose default refers to another token are NOT declared here:
+     each use reads them with the default as a var() fallback, so they
+     resolve on the element (a scoped theme, accent or wrapper override
+     reaches them). Set them on the root or any wrapper to change them.
+     ═════════════════════════════════════════════════════════════ */
+
+  /* Control size ladder, shared by every control that has a height. */
+  --fk-control-h-xs: 20px;
+  --fk-control-h-sm: 24px;
+  --fk-control-h-md: 30px;
+  --fk-control-h-lg: 34px;
+
+  /* Icon glyphs inside controls. */
+  --fk-icon-xs: 12px;
+  --fk-icon-sm: 13px;
+  --fk-icon-md: 14px;
+  --fk-icon-lg: 15px;
+  /* Line weight for stroke-drawn icon sets (a design's icons). */
+  --fk-icon-stroke: 1.25;
+
+  /* Line heights. */
+  --fk-lh-none: 1;
+  --fk-lh-tight: 1.2;
+  --fk-lh-snug: 1.25;
+  --fk-lh-normal: 1.35;
+  --fk-lh-relaxed: 1.45;
+
+  /* Weight roles (read with fallbacks):
+       --fk-fw-control: var(--fk-fw-medium)
+       --fk-fw-strong: var(--fk-fw-semibold) */
+
+  /* Letter spacing of plain UI text (labels, values, menu items). */
+  --fk-tracking-ui: normal;
+
+  /* Hairlines: borders, dividers, rings. */
+  --fk-border-width: 1px;
+
+  /* Fields: inputs, steppers, dropdown and combobox triggers (read with fallbacks):
+       --fk-field-bg: var(--fk-bg-control)
+       --fk-field-bg-hover: var(--fk-bg-control)
+       --fk-field-bg-focus: var(--fk-bg-control)
+       --fk-field-border: var(--fk-border-control)
+       --fk-field-border-hover: var(--fk-border-control-hover)
+       --fk-field-border-focus: var(--fk-border-control-hover)
+       --fk-field-radius: var(--fk-radius-sm) */
+
+  /* Labels: the micro-label voice of .fk-tag (read with fallbacks):
+       --fk-label-font: var(--fk-font-mono)
+       --fk-label-size: var(--fk-fs-0)
+       --fk-label-weight: var(--fk-fw-medium)
+       --fk-label-tracking: var(--fk-tracking-label)
+       --fk-label-transform: uppercase */
+
+  /* Menus: dropdown, context and combobox lists (read with fallbacks):
+       --fk-menu-bg: var(--fk-bg-raised)
+       --fk-menu-border: var(--fk-border-control)
+       --fk-menu-radius: var(--fk-radius-md)
+       --fk-menu-shadow: var(--fk-shadow-md)
+       --fk-menu-pad: 4px
+       --fk-menu-gap: 2px
+       --fk-menu-item-h: 28px
+       --fk-menu-item-h-lg: 30px
+       --fk-menu-item-pad-x: 7px
+       --fk-menu-item-radius: var(--fk-radius-xs)
+       --fk-menu-item-text: var(--fk-text-secondary)
+       --fk-menu-item-bg-hover: var(--fk-bg-control)
+       --fk-menu-item-text-hover: var(--fk-text-primary)
+       --fk-menu-item-text-selected: var(--fk-accent-text)
+       --fk-menu-item-text-muted: var(--fk-text-tertiary)
+       --fk-menu-item-bg-selected: var(--fk-menu-item-bg-hover)
+       --fk-menu-item-bg-active: var(--fk-menu-item-bg-hover)  (pointer / keyboard position)
+       --fk-menu-item-text-active: the item's hover or selected text
+       --fk-menu-item-text-muted-active: var(--fk-menu-item-text-muted)
+       --fk-menu-separator: var(--fk-border-subtle) */
 }
 
 [data-theme='dark'] {

@@ -1072,7 +1072,7 @@ export function SidebarBuilder() {
                       size="sm"
                       label="Width"
                       value={shell.width}
-                      suffix="PX"
+                      suffix="px"
                       onDecrement={() => setShell({ ...shell, width: Math.max(240, shell.width - 10) })}
                       onIncrement={() => setShell({ ...shell, width: Math.min(420, shell.width + 10) })}
                       decrementDisabled={shell.width <= 240}

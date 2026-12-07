@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { DragValue } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { unit, useDesign } from '../lib/design-store';
 
 const percent = (value: number) => `${Math.round(value)}%`;
-const pixels = (value: number) => `${value.toFixed(1)} PX`;
-const signedPixels = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)} PX`;
+const pixels = (value: number) => `${value.toFixed(1)} ${unit('px')}`;
+const signedPixels = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)} ${unit('px')}`;
 
 export function DragValuePage() {
+  useDesign(); // units follow the design
   const [opacity, setOpacity] = useState(74);
   const [blur, setBlur] = useState(16);
   const [offset, setOffset] = useState(-18);

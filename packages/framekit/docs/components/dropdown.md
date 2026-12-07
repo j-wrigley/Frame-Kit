@@ -24,12 +24,19 @@ import: import { Disclosure, Dropdown, NestedDropdown } from '@presentstandards/
 - Use `RadioGroup` when all choices need to remain visible with descriptions.
 - Do not put a long form or multi-step task inside `NestedDropdown`.
 - Use [Combobox](./combobox.md) when a typed value is valid too (`1.5x`, `1920w`).
+- Use [TreeSelect](./tree-select.md) when the choices nest (layers, folders) or
+  run long enough to need a search.
 
 ## `Dropdown`
 
 `Dropdown` renders a custom button, listbox, and option controls. It supports
 controlled or uncontrolled selection, description lines, disabled options, and
 outside dismissal.
+
+A long list never runs off screen: it opens on whichever side of the trigger has
+room for all of it (else the side with more room), caps its height there (at
+most `--fk-dropdown-menu-max-h`, 360px), scrolls, and opens scrolled to the
+current choice.
 
 | Prop            | Type                      | Default           | Description                                                          |
 | --------------- | ------------------------- | ----------------- | -------------------------------------------------------------------- |
@@ -94,6 +101,9 @@ under `prefers-reduced-motion`.
 - `Dropdown`: Arrow keys open and travel options; `Home` and `End` move to the
   first and last enabled choices; `Escape` closes and returns focus to trigger.
 - `NestedDropdown`: `Escape` and outside clicks close the anchored panel.
+- Inside a `Popover` (or any other overlay, including a `NestedDropdown` panel), the menu or
+  panel counts as inside its parent: picking an option never closes the parent, and the menu
+  draws one layer above it.
 - `Disclosure`: its button exposes `aria-expanded` and `aria-controls`; content
   remains in normal reading and tab order when open.
 

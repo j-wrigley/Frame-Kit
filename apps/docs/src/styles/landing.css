@@ -56,11 +56,17 @@
   pointer-events: none;
 }
 
-.landing-particle-title__version {
+.landing-particle-title__badges {
   position: absolute;
   top: 1px;
   left: calc(100% + var(--fk-space-2));
   z-index: 1;
+  display: flex;
+  gap: var(--fk-space-1);
+  pointer-events: none;
+}
+
+.landing-particle-title__version {
   display: inline-flex;
   align-items: center;
   height: 17px;

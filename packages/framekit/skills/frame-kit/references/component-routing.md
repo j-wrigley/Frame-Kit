@@ -43,7 +43,7 @@ Inventory the complete relevant component catalogue rather than reaching for the
 | Image framing                                  | `FocusCrop`, `CameraPath`                                              | Separate framing/crop from ordered camera movement.                            |
 | Tonal or colour distribution                   | `HistogramScope`, `ToneCurve`, `ColorBalanceWheels`                    | Histogram is readout; curve and wheels are editable.                           |
 | Procedural modulation                          | `ModulationStrip`, `EnvelopeEditor`, `LoopComposer`                    | Match waveform, staged envelope, or repeat behaviour.                          |
-| Temporal editing                               | `KeyframeLane`, `VideoTimeline`, `ValueGraph`                          | Match events, editorial clips, or continuous value animation.                  |
+| Temporal editing                               | `KeyframeLane`, `BlockLane`, `VideoTimeline`, `ValueGraph`, `EasingPicker` | Match events, spans on a host timeline, editorial clips, continuous values, or the easing between two keyframes. |
 | Connected processing                           | `NodeCanvas`                                                           | Application owns the node schema and domain execution.                         |
 | Node card or wireable settings list            | `NodeRows`, `NodeRow`, `NodeSocket`                                    | Socket on the row it drives; the application owns wiring and legality.         |
 | Frame or workspace composition                 | `Frame`, `Sidebar`, Ready Made examples, Sidebar builder               | Reuse complete patterns when they already match the tool.                      |

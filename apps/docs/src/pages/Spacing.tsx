@@ -1,4 +1,5 @@
 import { PageHeader, Section } from '../components/Page';
+import { useTokens } from '../lib/use-tokens';
 
 const SPACES = [
   { token: '--fk-space-1', px: 4 },
@@ -21,6 +22,8 @@ const RADII = [
 ];
 
 export function Spacing() {
+  // Radii differ by design; read the live values rather than Frame's.
+  const live = useTokens([...SPACES, ...RADII].map((r) => r.token));
   return (
     <>
       <PageHeader
@@ -35,7 +38,7 @@ export function Spacing() {
             <div className="space-row" key={s.token}>
               <div className="space-meta">
                 <code>{s.token}</code>
-                <span>{s.px}px</span>
+                <span>{live[s.token] || `${s.px}px`}</span>
               </div>
               <div className="space-bar" style={{ width: s.px * 4 }} />
             </div>
@@ -51,7 +54,7 @@ export function Spacing() {
               <div className="radius-demo" style={{ borderRadius: `var(${r.token})` }} />
               <code>{r.token}</code>
               <span>
-                {r.px}px · {r.use}
+                {live[r.token] || `${r.px}px`} · {r.use}
               </span>
             </div>
           ))}

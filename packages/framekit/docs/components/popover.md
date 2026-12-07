@@ -58,11 +58,20 @@ attributes to the root.
 | `--fk-space-3`                | Panel padding and internal rhythm. |
 | `--fk-duration` / `--fk-ease` | Entrance motion.                   |
 
+## Menus and popovers inside the panel
+
+`Dropdown`, `NestedDropdown`, `Combobox`, `TreeSelect`, `ContextMenu`, `HoverCard`, toolbar
+flyouts and a nested `Popover` (including `ColorField`'s picker) all portal to
+`document.body`. Opened from inside a popover panel, each one counts as inside it: picking an
+option keeps the popover open, the inner surface draws one layer above the panel, and Escape
+closes the innermost surface first. This works at any depth and needs no props.
+
 ## Keyboard & accessibility
 
 - The cloned trigger exposes `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls`.
 - A trigger that is already a native button keeps its normal Enter and Space activation.
-- Escape closes the panel and returns focus to the trigger.
+- Escape closes the panel and returns focus to the trigger. Escape inside a menu or popover
+  opened from the panel closes only that inner surface.
 - Pointer interaction outside the trigger and panel closes it.
 - The surface has `role="dialog"` and `aria-modal="false"`; use `panelLabel` to name it.
 - `autoFocus` is opt-in so the trigger remains the active element for lightweight information.

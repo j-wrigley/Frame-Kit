@@ -3,9 +3,88 @@
    Repeat, ping-pong, hold, offset, and seamless playback controls.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-loop-composer-gap: var(--fk-space-2)
+   --fk-loop-composer-toolbar-gap: var(--fk-space-3)
+   --fk-loop-composer-mode-pad: 2px
+   --fk-loop-composer-mode-bg: var(--fk-bg-control)
+   --fk-loop-composer-mode-border: var(--fk-border-control)
+   --fk-loop-composer-mode-border-width: var(--fk-border-width)
+   --fk-loop-composer-mode-radius: var(--fk-radius-sm)
+   --fk-loop-composer-button-h: 22px
+   --fk-loop-composer-button-pad-x: var(--fk-space-2)
+   --fk-loop-composer-button-text: var(--fk-text-secondary)
+   --fk-loop-composer-button-text-selected: var(--fk-text-primary)
+   --fk-loop-composer-button-bg-selected: var(--fk-bg-raised)
+   --fk-loop-composer-button-shadow-selected: var(--fk-shadow-sm)
+   --fk-loop-composer-button-font: var(--fk-font-sans)
+   --fk-loop-composer-button-size: var(--fk-fs-0)
+   --fk-loop-composer-button-weight: var(--fk-fw-medium)
+   --fk-loop-composer-button-line-height: var(--fk-lh-none)
+   --fk-loop-composer-seamless-gap: 6px
+   --fk-loop-composer-switch-w: 20px
+   --fk-loop-composer-switch-h: 12px
+   --fk-loop-composer-switch-bg: var(--fk-bg-control-hover)
+   --fk-loop-composer-switch-bg-on: var(--fk-accent-subtle)
+   --fk-loop-composer-switch-border: var(--fk-border-control)
+   --fk-loop-composer-switch-border-on: var(--fk-accent-muted)
+   --fk-loop-composer-switch-border-width: var(--fk-border-width)
+   --fk-loop-composer-switch-radius: var(--fk-radius-full)
+   --fk-loop-composer-switch-knob-inset: 2px
+   --fk-loop-composer-switch-knob-size: 6px
+   --fk-loop-composer-switch-knob-bg: var(--fk-text-tertiary)
+   --fk-loop-composer-switch-knob-bg-on: var(--fk-accent)
+   --fk-loop-composer-duration: var(--fk-duration-fast)
+   --fk-loop-composer-ease: var(--fk-ease)
+   --fk-loop-composer-focus-outline: var(--fk-focus-outline)
+   --fk-loop-composer-focus-offset: var(--fk-focus-outline-offset)
+   --fk-loop-composer-surface-bg: var(--fk-bg-control)
+   --fk-loop-composer-surface-border: var(--fk-border-control)
+   --fk-loop-composer-surface-border-width: var(--fk-border-width)
+   --fk-loop-composer-track-color: var(--fk-text-tertiary)
+   --fk-loop-composer-segment-color: var(--fk-text-secondary)
+   --fk-loop-composer-segment-color-reverse: var(--fk-accent)
+   --fk-loop-composer-segment-width: 1.25
+   --fk-loop-composer-divider-color: var(--fk-border-control)
+   --fk-loop-composer-hold-bg: var(--fk-accent-subtle)
+   --fk-loop-composer-seam-color: var(--fk-accent)
+   --fk-loop-composer-open-endpoint-color: var(--fk-danger)
+   --fk-loop-composer-offset-color: var(--fk-accent)
+   --fk-loop-composer-offset-handle-bg: var(--fk-bg-raised)
+   --fk-loop-composer-offset-handle-bg-active: var(--fk-accent)
+   --fk-loop-composer-offset-handle-border-width: 1.5
+   --fk-loop-composer-offset-core: var(--fk-accent)
+   --fk-loop-composer-offset-core-active: var(--fk-bg-raised)
+   --fk-loop-composer-controls-gap: var(--fk-space-2)
+   --fk-loop-composer-field-gap: var(--fk-space-2)
+   --fk-loop-composer-field-label-text: var(--fk-text-secondary)
+   --fk-loop-composer-field-label-font: var(--fk-font-sans)
+   --fk-loop-composer-field-label-size: var(--fk-fs-0)
+   --fk-loop-composer-field-label-weight: var(--fk-fw-medium)
+   --fk-loop-composer-field-line-height: var(--fk-lh-none)
+   --fk-loop-composer-field-value-text: var(--fk-text-primary)
+   --fk-loop-composer-field-value-font: var(--fk-font-mono)
+   --fk-loop-composer-slider-h: 16px
+   --fk-loop-composer-slider-track-h: 3px
+   --fk-loop-composer-slider-track-bg: var(--fk-bg-control-hover)
+   --fk-loop-composer-slider-track-fill: var(--fk-accent)
+   --fk-loop-composer-slider-track-radius: var(--fk-radius-full)
+   --fk-loop-composer-slider-thumb-size: 10px
+   --fk-loop-composer-slider-thumb-size-moz: 8px
+   --fk-loop-composer-slider-thumb-bg: var(--fk-bg-raised)
+   --fk-loop-composer-slider-thumb-bg-active: var(--fk-accent)
+   --fk-loop-composer-slider-thumb-border: var(--fk-accent)
+   --fk-loop-composer-slider-thumb-border-width: 2px
+   --fk-loop-composer-slider-thumb-radius: var(--fk-radius-full)
+   --fk-loop-composer-slider-thumb-shadow: var(--fk-shadow-sm)
+   --fk-loop-composer-readonly-opacity: 0.62
+ */
+
 .fk-loop-composer {
   display: grid;
-  gap: var(--fk-space-2);
+  gap: var(--fk-loop-composer-gap, var(--fk-space-2));
   min-width: 0;
 }
 
@@ -13,17 +92,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--fk-space-3);
+  gap: var(--fk-loop-composer-toolbar-gap, var(--fk-space-3));
 }
 
 .fk-loop-composer__mode {
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  padding: 2px;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  padding: var(--fk-loop-composer-mode-pad, 2px);
+  background: var(--fk-loop-composer-mode-bg, var(--fk-bg-control));
+  border: var(--fk-loop-composer-mode-border-width, var(--fk-border-width)) solid var(--fk-loop-composer-mode-border, var(--fk-border-control));
+  border-radius: var(--fk-loop-composer-mode-radius, var(--fk-radius-sm));
 }
 
 .fk-loop-composer__mode-button,
@@ -31,72 +110,72 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 22px;
-  padding: 0 var(--fk-space-2);
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1;
+  min-height: var(--fk-loop-composer-button-h, 22px);
+  padding: 0 var(--fk-loop-composer-button-pad-x, var(--fk-space-2));
+  color: var(--fk-loop-composer-button-text, var(--fk-text-secondary));
+  font-family: var(--fk-loop-composer-button-font, var(--fk-font-sans));
+  font-size: var(--fk-loop-composer-button-size, var(--fk-fs-0));
+  font-weight: var(--fk-loop-composer-button-weight, var(--fk-fw-medium));
+  line-height: var(--fk-loop-composer-button-line-height, var(--fk-lh-none));
   white-space: nowrap;
   background: transparent;
   border: 0;
-  border-radius: calc(var(--fk-radius-sm) - 2px);
+  border-radius: calc(var(--fk-loop-composer-mode-radius, var(--fk-radius-sm)) - var(--fk-loop-composer-mode-pad, 2px));
   cursor: pointer;
 }
 
 .fk-loop-composer__mode-button[aria-checked='true'] {
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-raised);
-  box-shadow: var(--fk-shadow-sm);
+  color: var(--fk-loop-composer-button-text-selected, var(--fk-text-primary));
+  background: var(--fk-loop-composer-button-bg-selected, var(--fk-bg-raised));
+  box-shadow: var(--fk-loop-composer-button-shadow-selected, var(--fk-shadow-sm));
 }
 
 .fk-loop-composer__seamless {
-  gap: 6px;
+  gap: var(--fk-loop-composer-seamless-gap, 6px);
   padding-right: 0;
 }
 
 .fk-loop-composer__seamless > span {
   position: relative;
-  width: 20px;
-  height: 12px;
-  background: var(--fk-bg-control-hover);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-full);
+  width: var(--fk-loop-composer-switch-w, 20px);
+  height: var(--fk-loop-composer-switch-h, 12px);
+  background: var(--fk-loop-composer-switch-bg, var(--fk-bg-control-hover));
+  border: var(--fk-loop-composer-switch-border-width, var(--fk-border-width)) solid var(--fk-loop-composer-switch-border, var(--fk-border-control));
+  border-radius: var(--fk-loop-composer-switch-radius, var(--fk-radius-full));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-loop-composer-duration, var(--fk-duration-fast)) var(--fk-loop-composer-ease, var(--fk-ease)),
+    border-color var(--fk-loop-composer-duration, var(--fk-duration-fast)) var(--fk-loop-composer-ease, var(--fk-ease));
 }
 
 .fk-loop-composer__seamless > span::after {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 6px;
-  height: 6px;
+  top: var(--fk-loop-composer-switch-knob-inset, 2px);
+  left: var(--fk-loop-composer-switch-knob-inset, 2px);
+  width: var(--fk-loop-composer-switch-knob-size, 6px);
+  height: var(--fk-loop-composer-switch-knob-size, 6px);
   content: '';
-  background: var(--fk-text-tertiary);
+  background: var(--fk-loop-composer-switch-knob-bg, var(--fk-text-tertiary));
   border-radius: inherit;
   transition:
-    transform var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease);
+    transform var(--fk-loop-composer-duration, var(--fk-duration-fast)) var(--fk-loop-composer-ease, var(--fk-ease)),
+    background var(--fk-loop-composer-duration, var(--fk-duration-fast)) var(--fk-loop-composer-ease, var(--fk-ease));
 }
 
 .fk-loop-composer__seamless[aria-checked='true'] > span {
-  background: var(--fk-accent-subtle);
-  border-color: var(--fk-accent-muted);
+  background: var(--fk-loop-composer-switch-bg-on, var(--fk-accent-subtle));
+  border-color: var(--fk-loop-composer-switch-border-on, var(--fk-accent-muted));
 }
 
 .fk-loop-composer__seamless[aria-checked='true'] > span::after {
-  background: var(--fk-accent);
-  transform: translateX(8px);
+  background: var(--fk-loop-composer-switch-knob-bg-on, var(--fk-accent));
+  transform: translateX(calc(var(--fk-loop-composer-switch-w, 20px) - var(--fk-loop-composer-switch-h, 12px)));
 }
 
 .fk-loop-composer__mode-button:focus-visible,
 .fk-loop-composer__seamless:focus-visible,
 .fk-loop-composer__field input:focus-visible {
-  outline: var(--fk-focus-outline);
-  outline-offset: 2px;
+  outline: var(--fk-loop-composer-focus-outline, var(--fk-focus-outline));
+  outline-offset: var(--fk-loop-composer-focus-offset, var(--fk-focus-outline-offset));
 }
 
 .fk-loop-composer__mode-button:disabled,
@@ -114,55 +193,55 @@
 }
 
 .fk-loop-composer__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-loop-composer-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-loop-composer-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-loop-composer-surface-border-width, var(--fk-border-width));
 }
 
 .fk-loop-composer__offset-track {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-loop-composer-track-color, var(--fk-text-tertiary));
   stroke-opacity: 0.6;
   stroke-width: 1;
 }
 
 .fk-loop-composer__offset-track circle {
-  fill: var(--fk-text-tertiary);
+  fill: var(--fk-loop-composer-track-color, var(--fk-text-tertiary));
   stroke: none;
 }
 
 .fk-loop-composer__segment > path {
   fill: none;
-  stroke: var(--fk-text-secondary);
+  stroke: var(--fk-loop-composer-segment-color, var(--fk-text-secondary));
   stroke-linecap: round;
-  stroke-width: 1.25;
+  stroke-width: var(--fk-loop-composer-segment-width, 1.25);
 }
 
 .fk-loop-composer__segment-divider {
   fill: none;
-  stroke: var(--fk-border-control);
+  stroke: var(--fk-loop-composer-divider-color, var(--fk-border-control));
   stroke-width: 1;
 }
 
 .fk-loop-composer__hold {
-  fill: var(--fk-accent-subtle);
+  fill: var(--fk-loop-composer-hold-bg, var(--fk-accent-subtle));
   fill-opacity: 0.9;
   stroke: none;
 }
 
 .fk-loop-composer__arrow {
-  fill: var(--fk-text-secondary);
+  fill: var(--fk-loop-composer-segment-color, var(--fk-text-secondary));
 }
 
 .fk-loop-composer__segment[data-reverse] > path,
 .fk-loop-composer__segment[data-reverse] .fk-loop-composer__arrow {
-  stroke: var(--fk-accent);
-  fill: var(--fk-accent);
+  stroke: var(--fk-loop-composer-segment-color-reverse, var(--fk-accent));
+  fill: var(--fk-loop-composer-segment-color-reverse, var(--fk-accent));
 }
 
 .fk-loop-composer__seam {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-loop-composer-seam-color, var(--fk-accent));
   stroke-dasharray: 2 3;
   stroke-linecap: round;
   stroke-opacity: 0.5;
@@ -170,32 +249,32 @@
 }
 
 .fk-loop-composer__open-endpoints circle {
-  fill: var(--fk-danger);
+  fill: var(--fk-loop-composer-open-endpoint-color, var(--fk-danger));
 }
 
 .fk-loop-composer__offset path {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-loop-composer-offset-color, var(--fk-accent));
   stroke-width: 1;
 }
 
 .fk-loop-composer__offset circle {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  fill: var(--fk-loop-composer-offset-handle-bg, var(--fk-bg-raised));
+  stroke: var(--fk-loop-composer-offset-color, var(--fk-accent));
+  stroke-width: var(--fk-loop-composer-offset-handle-border-width, 1.5);
 }
 
 .fk-loop-composer__offset .fk-loop-composer__offset-core {
-  fill: var(--fk-accent);
+  fill: var(--fk-loop-composer-offset-core, var(--fk-accent));
   stroke: none;
 }
 
 .fk-loop-composer__offset[data-dragging] circle:not(.fk-loop-composer__offset-core) {
-  fill: var(--fk-accent);
+  fill: var(--fk-loop-composer-offset-handle-bg-active, var(--fk-accent));
 }
 
 .fk-loop-composer__offset[data-dragging] .fk-loop-composer__offset-core {
-  fill: var(--fk-bg-raised);
+  fill: var(--fk-loop-composer-offset-core-active, var(--fk-bg-raised));
 }
 
 .fk-loop-composer__offset-interaction {
@@ -212,7 +291,7 @@
 .fk-loop-composer__controls {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--fk-space-2);
+  gap: var(--fk-loop-composer-controls-gap, var(--fk-space-2));
 }
 
 .fk-loop-composer__field {
@@ -220,26 +299,26 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   min-width: 0;
-  gap: var(--fk-space-2);
+  gap: var(--fk-loop-composer-field-gap, var(--fk-space-2));
 }
 
 .fk-loop-composer__field > span,
 .fk-loop-composer__field output {
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1;
+  color: var(--fk-loop-composer-field-label-text, var(--fk-text-secondary));
+  font-family: var(--fk-loop-composer-field-label-font, var(--fk-font-sans));
+  font-size: var(--fk-loop-composer-field-label-size, var(--fk-fs-0));
+  font-weight: var(--fk-loop-composer-field-label-weight, var(--fk-fw-medium));
+  line-height: var(--fk-loop-composer-field-line-height, var(--fk-lh-none));
 }
 
 .fk-loop-composer__field output {
-  color: var(--fk-text-primary);
-  font-family: var(--fk-font-mono);
+  color: var(--fk-loop-composer-field-value-text, var(--fk-text-primary));
+  font-family: var(--fk-loop-composer-field-value-font, var(--fk-font-mono));
 }
 
 .fk-loop-composer__field input {
   width: 100%;
-  height: 16px;
+  height: var(--fk-loop-composer-slider-h, 16px);
   min-width: 0;
   padding: 0;
   margin: 0;
@@ -250,56 +329,60 @@
 }
 
 .fk-loop-composer__field input::-webkit-slider-runnable-track {
-  height: 3px;
+  height: var(--fk-loop-composer-slider-track-h, 3px);
   background: linear-gradient(
     to right,
-    var(--fk-accent) 0 var(--fk-loop-composer-progress),
-    var(--fk-bg-control-hover) var(--fk-loop-composer-progress) 100%
+    var(--fk-loop-composer-slider-track-fill, var(--fk-accent)) 0 var(--fk-loop-composer-progress),
+    var(--fk-loop-composer-slider-track-bg, var(--fk-bg-control-hover)) var(--fk-loop-composer-progress) 100%
   );
-  border-radius: var(--fk-radius-full);
+  border-radius: var(--fk-loop-composer-slider-track-radius, var(--fk-radius-full));
 }
 
 .fk-loop-composer__field input::-webkit-slider-thumb {
-  width: 10px;
-  height: 10px;
-  margin-top: -3.5px;
+  width: var(--fk-loop-composer-slider-thumb-size, 10px);
+  height: var(--fk-loop-composer-slider-thumb-size, 10px);
+  margin-top: calc(
+    (var(--fk-loop-composer-slider-track-h, 3px) - var(--fk-loop-composer-slider-thumb-size, 10px)) / 2
+  );
   cursor: grab;
   appearance: none;
-  background: var(--fk-bg-raised);
-  border: 2px solid var(--fk-accent);
-  border-radius: var(--fk-radius-full);
-  box-shadow: var(--fk-shadow-sm);
+  background: var(--fk-loop-composer-slider-thumb-bg, var(--fk-bg-raised));
+  border: var(--fk-loop-composer-slider-thumb-border-width, 2px) solid
+    var(--fk-loop-composer-slider-thumb-border, var(--fk-accent));
+  border-radius: var(--fk-loop-composer-slider-thumb-radius, var(--fk-radius-full));
+  box-shadow: var(--fk-loop-composer-slider-thumb-shadow, var(--fk-shadow-sm));
 }
 
 .fk-loop-composer__field input:active::-webkit-slider-thumb {
   cursor: grabbing;
-  background: var(--fk-accent);
+  background: var(--fk-loop-composer-slider-thumb-bg-active, var(--fk-accent));
 }
 
 .fk-loop-composer__field input::-moz-range-track {
-  height: 3px;
-  background: var(--fk-bg-control-hover);
-  border-radius: var(--fk-radius-full);
+  height: var(--fk-loop-composer-slider-track-h, 3px);
+  background: var(--fk-loop-composer-slider-track-bg, var(--fk-bg-control-hover));
+  border-radius: var(--fk-loop-composer-slider-track-radius, var(--fk-radius-full));
 }
 
 .fk-loop-composer__field input::-moz-range-progress {
-  height: 3px;
-  background: var(--fk-accent);
-  border-radius: var(--fk-radius-full);
+  height: var(--fk-loop-composer-slider-track-h, 3px);
+  background: var(--fk-loop-composer-slider-track-fill, var(--fk-accent));
+  border-radius: var(--fk-loop-composer-slider-track-radius, var(--fk-radius-full));
 }
 
 .fk-loop-composer__field input::-moz-range-thumb {
-  width: 8px;
-  height: 8px;
+  width: var(--fk-loop-composer-slider-thumb-size-moz, 8px);
+  height: var(--fk-loop-composer-slider-thumb-size-moz, 8px);
   cursor: grab;
-  background: var(--fk-bg-raised);
-  border: 2px solid var(--fk-accent);
-  border-radius: var(--fk-radius-full);
-  box-shadow: var(--fk-shadow-sm);
+  background: var(--fk-loop-composer-slider-thumb-bg, var(--fk-bg-raised));
+  border: var(--fk-loop-composer-slider-thumb-border-width, 2px) solid
+    var(--fk-loop-composer-slider-thumb-border, var(--fk-accent));
+  border-radius: var(--fk-loop-composer-slider-thumb-radius, var(--fk-radius-full));
+  box-shadow: var(--fk-loop-composer-slider-thumb-shadow, var(--fk-shadow-sm));
 }
 
 .fk-loop-composer--readonly {
-  opacity: 0.62;
+  opacity: var(--fk-loop-composer-readonly-opacity, 0.62);
 }
 
 .fk-loop-composer--readonly .fk-loop-composer__field input {
@@ -318,7 +401,7 @@
 
   .fk-loop-composer__controls {
     grid-template-columns: 1fr;
-    gap: var(--fk-space-2);
+    gap: var(--fk-loop-composer-controls-gap, var(--fk-space-2));
   }
 }
 

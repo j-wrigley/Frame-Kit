@@ -43,11 +43,12 @@ Frame Kit does not provide the application's renderer, data model, persistence, 
 
 Before feature UI, turn the user's visual choices into an explicit contract:
 
-1. Record the exact accent. Use `data-accent="<preset>"` for a Frame Kit preset or `applyAccent("#HEX")` for a custom colour. Reapply a custom accent after theme changes and preserve the generated `--fk-text-on-accent` foreground.
-2. Record the surface style: base is the unchanged default; transparent uses `data-style="transparent"` or `applyFrameKitStyle('transparent')`. Keep the application canvas solid.
-3. Record supported themes and intended density or size variants.
-4. When the user supplies JSON from the beta Sidebar Builder, preserve its `kind`, `label`, order, and nested `children`. Resolve each `kind` to the corresponding public Frame Kit component. Treat the JSON as an implementation brief, not a required runtime format.
-5. Keep application state, domain data, rendering, history, persistence, and export outside the Frame Kit component layer.
+1. Record the design: Frame (default, no attribute) or Studio (`data-design="studio"` on `<html>`, or `applyFrameKitDesign('studio')`), and for Studio its density (`data-density="comfortable"` for 28px controls; compact 24px is the default). The design restyles every component and swaps the icon set; never imitate one design by overriding the other. See `docs/designs.md`.
+2. Record the exact accent. Use `data-accent="<preset>"` for a Frame Kit preset or `applyAccent("#HEX")` for a custom colour. Reapply a custom accent after theme changes and preserve the generated `--fk-text-on-accent` foreground.
+3. Record the surface style: base is the unchanged default; transparent uses `data-style="transparent"` or `applyFrameKitStyle('transparent')`. Keep the application canvas solid.
+4. Record supported themes and intended density or size variants.
+5. When the user supplies JSON from the beta Sidebar Builder, preserve its `kind`, `label`, order, and nested `children`. Resolve each `kind` to the corresponding public Frame Kit component. Treat the JSON as an implementation brief, not a required runtime format.
+6. Keep application state, domain data, rendering, history, persistence, and export outside the Frame Kit component layer.
 
 Read [prompt recipes](references/prompt-recipes.md) for a copyable foundation schema.
 
@@ -77,7 +78,7 @@ When a requested control, pattern, or visual treatment is not already in Frame K
 4. For a reusable need, add a public Frame Kit component and complete the public component contract below. Do not leave a reusable primitive as an undocumented local fork.
 5. Compare the result with the closest existing Frame Kit control or pattern. Refine density, states, interaction response, and optical spacing until it belongs beside it.
 
-Small design adjustments are allowed when the user asks for them. Use this order: documented component props and composition first; theme or accent APIs second; scoped semantic `--fk-*` token overrides third; a new documented variant or component when the adjustment becomes a recurring product need. Keep overrides local to the application surface, preserve both themes and accessible contrast, and do not restyle private component internals to force a new design language.
+Small design adjustments are allowed when the user asks for them. Use this order: documented component props and composition first; design, theme or accent APIs second; scoped semantic `--fk-*` or component `--fk-<component>-*` token overrides third (component tokens are listed at the top of each component stylesheet); a new documented variant or component when the adjustment becomes a recurring product need. Keep overrides local to the application surface, preserve both themes and accessible contrast, and do not restyle private component internals to force a new design language.
 
 ## Work in this order
 

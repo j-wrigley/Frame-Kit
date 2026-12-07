@@ -26,8 +26,13 @@ export interface SegmentedSwitchProps extends Omit<
 > {
   /** Mutually exclusive options. Use stable, unique string values. */
   options: readonly SegmentedSwitchOption[];
-  /** Controlled selected value. */
-  value?: string;
+  /**
+   * Controlled selected value. A value that names no enabled option (or
+   * `null`) shows no selection: no thumb and no option checked. Use it for a
+   * "Mixed" value when several selected items disagree; choosing an option
+   * then sets them all.
+   */
+  value?: string | null;
   /** Initial selected value when uncontrolled. Defaults to the first enabled option. */
   defaultValue?: string;
   /** Called whenever an enabled option is selected. */
@@ -44,7 +49,8 @@ function firstEnabledIndex(options: readonly SegmentedSwitchOption[]) {
 
 /** A quiet, mutually exclusive text control for compact mode choices such as
  * frame rate, quality, aspect ratio, or an On/Off setting. Arrow keys select
- * and move through enabled options like a native radio group. */
+ * and move through enabled options like a native radio group. A controlled
+ * `value` that names no option shows no selection, for a "Mixed" value. */
 export const SegmentedSwitch = forwardRef<HTMLDivElement, SegmentedSwitchProps>(
   function SegmentedSwitch(
     {
@@ -74,16 +80,21 @@ export const SegmentedSwitch = forwardRef<HTMLDivElement, SegmentedSwitchProps>(
     }, [defaultValue, firstEnabled, options]);
     const [uncontrolledValue, setUncontrolledValue] = useState(initialValue);
     const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
-    const selectedValue = value ?? uncontrolledValue;
+    const controlled = value !== undefined;
+    const selectedValue = controlled ? value : uncontrolledValue;
     const matchedSelectedIndex = options.findIndex(
       (option) => option.value === selectedValue && !option.disabled
     );
-    const selectedIndex = matchedSelectedIndex >= 0 ? matchedSelectedIndex : firstEnabled;
+    // A controlled value that matches no enabled option is shown as no
+    // selection (a "Mixed" value). Uncontrolled, the first enabled option.
+    const selectedIndex =
+      matchedSelectedIndex >= 0 ? matchedSelectedIndex : controlled ? -1 : firstEnabled;
+    const mixed = selectedIndex < 0 && options.length > 0;
 
     const select = (nextValue: string) => {
       const nextOption = options.find((option) => option.value === nextValue);
       if (!nextOption || nextOption.disabled || nextValue === selectedValue) return;
-      if (value === undefined) setUncontrolledValue(nextValue);
+      if (!controlled) setUncontrolledValue(nextValue);
       onValueChange?.(nextValue);
     };
 
@@ -111,7 +122,9 @@ export const SegmentedSwitch = forwardRef<HTMLDivElement, SegmentedSwitchProps>(
           ? event.target.closest<HTMLButtonElement>('.fk-segmented-switch__option')
           : null;
       const targetIndex = buttonRefs.current.findIndex((button) => button === targetButton);
-      const currentIndex = targetIndex >= 0 ? targetIndex : selectedIndex;
+      // With no selection, travel starts from the first enabled option.
+      const currentIndex =
+        targetIndex >= 0 ? targetIndex : selectedIndex >= 0 ? selectedIndex : firstEnabled;
       let nextIndex: number | undefined;
 
       if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
@@ -137,6 +150,7 @@ export const SegmentedSwitch = forwardRef<HTMLDivElement, SegmentedSwitchProps>(
       `fk-segmented-switch--${size}`,
       fullWidth && 'fk-segmented-switch--full',
       options.length === 0 && 'fk-segmented-switch--empty',
+      mixed && 'fk-segmented-switch--mixed',
       className,
     ]
       .filter(Boolean)
@@ -144,8 +158,10 @@ export const SegmentedSwitch = forwardRef<HTMLDivElement, SegmentedSwitchProps>(
     const optionCount = Math.max(options.length, 1);
     const segmentStyle = {
       ...style,
-      '--fk-segmented-selected-width': `calc(${100 / optionCount}% - ${2 + 2 / optionCount}px)`,
-      '--fk-segmented-selected-left': `calc(${(100 * Math.max(0, selectedIndex)) / optionCount}% + ${2 - (2 * Math.max(0, selectedIndex)) / optionCount}px)`,
+      // Each option's share of the track, less the padding and the gaps,
+      // read from the design's --fk-segmented-pad / -gap tokens.
+      '--fk-segmented-selected-width': `calc(${100 / optionCount}% - (2 * var(--fk-segmented-pad, 2px) + ${optionCount - 1} * var(--fk-segmented-gap, 2px)) / ${optionCount})`,
+      '--fk-segmented-selected-left': `calc(${(100 * Math.max(0, selectedIndex)) / optionCount}% + var(--fk-segmented-pad, 2px) + ${Math.max(0, selectedIndex)} * (var(--fk-segmented-gap, 2px) - 2 * var(--fk-segmented-pad, 2px)) / ${optionCount})`,
       gridTemplateColumns: `repeat(${optionCount}, minmax(0, 1fr))`,
     } as CSSProperties;
 

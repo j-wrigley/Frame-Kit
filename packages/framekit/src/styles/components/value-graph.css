@@ -3,6 +3,27 @@
    Multi-channel animation curves with an intentionally quiet context layer.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-value-graph-surface-bg: var(--fk-bg-control)
+   --fk-value-graph-surface-border: var(--fk-border-control)
+   --fk-value-graph-surface-border-width: var(--fk-border-width)
+   --fk-value-graph-grid-color: var(--fk-text-tertiary)
+   --fk-value-graph-zero-color: var(--fk-text-tertiary)
+   --fk-value-graph-curve-context-color: var(--fk-text-tertiary)
+   --fk-value-graph-curve-context-width: 1
+   --fk-value-graph-curve-color: var(--fk-accent)
+   --fk-value-graph-curve-width: 1.5
+   --fk-value-graph-point-bg: var(--fk-bg-raised)
+   --fk-value-graph-point-bg-selected: var(--fk-accent)
+   --fk-value-graph-point-border: var(--fk-accent)
+   --fk-value-graph-point-border-width: 1.5
+   --fk-value-graph-focus-color: var(--fk-accent)
+   --fk-value-graph-focus-width: 1.25
+   --fk-value-graph-readonly-opacity: 0.62
+ */
+
 .fk-value-graph {
   min-width: 0;
 }
@@ -18,9 +39,9 @@
 }
 
 .fk-value-graph__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-value-graph-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-value-graph-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-value-graph-surface-border-width, var(--fk-border-width));
 }
 
 .fk-value-graph__grid {
@@ -28,13 +49,13 @@
 }
 
 .fk-value-graph__grid line {
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-value-graph-grid-color, var(--fk-text-tertiary));
   stroke-opacity: 0.12;
   stroke-width: 0.75;
 }
 
 .fk-value-graph__zero {
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-value-graph-zero-color, var(--fk-text-tertiary));
   stroke-opacity: 0.42;
   stroke-dasharray: 2 3;
   stroke-width: 0.8;
@@ -49,14 +70,14 @@
 }
 
 .fk-value-graph__curve--context {
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-value-graph-curve-context-color, var(--fk-text-tertiary));
   stroke-opacity: 0.21;
-  stroke-width: 1;
+  stroke-width: var(--fk-value-graph-curve-context-width, 1);
 }
 
 .fk-value-graph__curve--active {
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  stroke: var(--fk-value-graph-curve-color, var(--fk-accent));
+  stroke-width: var(--fk-value-graph-curve-width, 1.5);
 }
 
 .fk-value-graph__point {
@@ -76,26 +97,26 @@
 .fk-value-graph__point-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 1.25;
+  stroke-width: var(--fk-value-graph-focus-width, 1.25);
 }
 
 .fk-value-graph__point-marker {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  fill: var(--fk-value-graph-point-bg, var(--fk-bg-raised));
+  stroke: var(--fk-value-graph-point-border, var(--fk-accent));
+  stroke-width: var(--fk-value-graph-point-border-width, 1.5);
 }
 
 .fk-value-graph__point[data-selected] .fk-value-graph__point-marker,
 .fk-value-graph__point[data-dragging] .fk-value-graph__point-marker {
-  fill: var(--fk-accent);
+  fill: var(--fk-value-graph-point-bg-selected, var(--fk-accent));
 }
 
 .fk-value-graph__point:focus-visible .fk-value-graph__point-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-value-graph-focus-color, var(--fk-accent));
 }
 
 .fk-value-graph--readonly {
-  opacity: 0.62;
+  opacity: var(--fk-value-graph-readonly-opacity, 0.62);
 }
 
 .fk-value-graph--readonly .fk-value-graph__point {

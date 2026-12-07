@@ -590,8 +590,9 @@ function ParticleTitle() {
         ))}
       </span>
       <canvas className="landing-particle-title__canvas" ref={canvasRef} aria-hidden="true" />
-      <span className="landing-particle-title__version" aria-hidden="true">
-        v0.1
+      <span className="landing-particle-title__badges" aria-hidden="true">
+        <span className="landing-particle-title__version">v0.1</span>
+        <span className="docs-beta">Beta</span>
       </span>
     </h1>
   );

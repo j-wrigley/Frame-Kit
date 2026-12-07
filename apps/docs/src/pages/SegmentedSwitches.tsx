@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SegmentedSwitch } from '@presentstandards/framekit-ui';
+import { Button, SegmentedSwitch } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
 
 const FRAME_RATE_OPTIONS = [
@@ -33,6 +33,11 @@ export function SegmentedSwitches() {
   const [hold, setHold] = useState('off');
   const [density, setDensity] = useState('compact');
   const [playback, setPlayback] = useState('loop');
+  // Three selected layers: two blend 'normal', one 'screen'.
+  const [layerBlends, setLayerBlends] = useState(['normal', 'normal', 'screen']);
+  const sharedBlend = layerBlends.every((blend) => blend === layerBlends[0])
+    ? layerBlends[0]
+    : null;
 
   return (
     <>
@@ -132,6 +137,39 @@ export function SegmentedSwitches() {
         </div>
       </Section>
 
+      <Section title="Mixed value">
+        <p className="section-intro">
+          When several selected items disagree, pass <code>null</code> (or any value that names no
+          option) as <code>value</code>. The switch shows no selection: no raised surface and no
+          option checked. Choosing an option sets them all. <code>Tab</code> lands on the first
+          option and the arrow keys start from there.
+        </p>
+        <div className="demo">
+          <div className="segmented-settings">
+            <div className="segmented-setting-row">
+              <span>{sharedBlend ? 'Blend' : 'Blend · Mixed'}</span>
+              <SegmentedSwitch
+                aria-label="Blend mode for 3 layers"
+                options={[
+                  { value: 'normal', label: 'Normal' },
+                  { value: 'screen', label: 'Screen' },
+                  { value: 'multiply', label: 'Multiply' },
+                ]}
+                value={sharedBlend}
+                onValueChange={(next) => setLayerBlends((blends) => blends.map(() => next))}
+              />
+            </div>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setLayerBlends(['normal', 'normal', 'screen'])}
+          >
+            Reset to mixed
+          </Button>
+        </div>
+      </Section>
+
       <Section title="Usage">
         <pre className="code-block">
           <code>{`import { SegmentedSwitch } from '@presentstandards/framekit-ui';
@@ -147,6 +185,16 @@ const frameRateOptions = [
   options={frameRateOptions}
   value={frameRate}
   onValueChange={setFrameRate}
+/>
+
+// Several selected items disagree: show "Mixed" (no selection).
+const shared = items.every((item) => item.fps === items[0].fps) ? items[0].fps : null;
+
+<SegmentedSwitch
+  aria-label="Frame rate"
+  options={frameRateOptions}
+  value={shared}
+  onValueChange={(fps) => setAll({ fps })}
 />`}</code>
         </pre>
       </Section>

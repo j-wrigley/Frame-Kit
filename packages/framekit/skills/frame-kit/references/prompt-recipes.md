@@ -6,7 +6,7 @@ Extract these fields from the request or establish them through repository inspe
 
 | Field       | Question                                                                                                 |
 | ----------- | -------------------------------------------------------------------------------------------------------- |
-| Foundation  | Which accent, surface style, themes, density, and generated sidebar structure must be established first? |
+| Foundation  | Which design, accent, surface style, themes, density, and generated sidebar structure must be established first? |
 | Outcome     | What should the tool create, inspect, or transform?                                                      |
 | Evidence    | What reference demonstrates the intended behaviour?                                                      |
 | Controls    | Which parameters need direct control, with what ranges and units?                                        |
@@ -23,6 +23,7 @@ Place this before the feature description. Use an exact preset or hex value rath
 
 ```text
 Frame Kit foundation
+- Design: [frame (default) OR studio via data-design="studio"; for studio, compact OR comfortable density]
 - Accent: [preset via data-accent="preset" OR #HEX via applyAccent("#HEX")]
 - Style: [base OR transparent via data-style="transparent"]
 - Themes: [light, dark, or both]
@@ -46,7 +47,7 @@ The Sidebar Builder exports portable `kind`, `label`, and `children` data. It is
 ```text
 Use the Frame Kit skill to build [tool] that produces [output].
 
-First apply this foundation: [accent, style, themes, density, copied sidebar data].
+First apply this foundation: [design, accent, style, themes, density, copied sidebar data].
 Create a control map: [parameter, value model, interaction, candidates, choice,
 sidebar group, and reason]. Reconsider repeated generic sliders and group the
 sidebar around the user's workflow rather than component type.

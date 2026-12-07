@@ -5,6 +5,43 @@
    rows: 24px sm controls and 6px gaps.
    ───────────────────────────────────────────────────────────── */
 
+/* Socket geometry below (the 10.5px / 13px insets, the 20px gutter, the
+   zoomed-out reach maths) is tied to the NodeSocket glyph and the card's
+   border, so it stays raw. The look is tokenised here. */
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-node-row-h: var(--fk-control-h-sm)
+   --fk-node-row-gap: 6px
+   --fk-node-row-gap-y: 4px
+   --fk-node-row-label-w-max: 96px
+   --fk-node-row-radius: var(--fk-radius-sm)
+   --fk-node-row-body-pad-top: 8px
+   --fk-node-row-body-pad-bottom: 10px
+   --fk-node-row-label-text: var(--fk-text-secondary)
+   --fk-node-row-label-text-hover: var(--fk-text-primary)
+   --fk-node-row-label-font: var(--fk-font-sans)
+   --fk-node-row-label-size: var(--fk-fs-0)
+   --fk-node-row-label-lh: var(--fk-lh-tight)
+   --fk-node-row-label-gap: 4px
+   --fk-node-row-meta-text: var(--fk-text-tertiary)
+   --fk-node-row-meta-font: var(--fk-font-mono)
+   --fk-node-row-animated-size: 5px
+   --fk-node-row-animated-radius: 1px
+   --fk-node-row-animated-bg: var(--fk-accent-text)
+   --fk-node-row-socket-hover: var(--fk-accent)
+   --fk-node-row-drop-outline: var(--fk-accent)
+   --fk-node-row-drop-outline-width: var(--fk-border-width)
+   --fk-node-row-drop-outline-offset: 2px
+   --fk-node-row-opacity-inactive: 0.4
+   --fk-node-row-driven-text: var(--fk-accent-text)
+   --fk-node-row-duration: var(--fk-duration-fast)
+   --fk-node-row-ease: var(--fk-ease)
+   --fk-node-row-field-h: var(--fk-node-row-h)
+   --fk-node-row-field-pad-x: 6px
+   --fk-node-row-field-font-size: var(--fk-fs-0)
+ */
+
 /* Zoomed-out room for the sockets. A zoomable canvas grows each socket
    glyph to a 7px on-screen minimum (node-socket.css). The socket's centre
    never moves — it stays on the card edge (or in the gutter) at every zoom,
@@ -25,14 +62,14 @@
 /* The body grid. Rows are subgrids of it, so the longest visible label
    sizes the label column once for the whole card. */
 .fk-node-rows {
-  --fk-node-rows-label-max: 96px;
+  --fk-node-rows-label-max: var(--fk-node-row-label-w-max, 96px);
 
   display: grid;
   grid-template-columns: fit-content(var(--fk-node-rows-label-max)) minmax(0, 1fr);
   align-content: start;
   min-width: 0;
   box-sizing: border-box;
-  gap: 6px;
+  gap: var(--fk-node-row-gap, 6px);
 }
 
 /* Edge placement owns the card body padding: sockets are centred on the
@@ -50,7 +87,8 @@
   );
   --fk-node-row-socket-room-end: var(--fk-node-row-socket-room);
 
-  padding: 8px calc(10px + var(--fk-node-row-socket-room)) 10px;
+  padding: var(--fk-node-row-body-pad-top, 8px) calc(10px + var(--fk-node-row-socket-room))
+    var(--fk-node-row-body-pad-bottom, 10px);
 }
 
 /* Gutter placement reserves a 14px socket column (plus the 6px gap) on every
@@ -87,16 +125,16 @@
 .fk-node-row {
   position: relative;
   display: grid;
-  grid-template-columns: fit-content(96px) minmax(0, 1fr);
+  grid-template-columns: fit-content(var(--fk-node-row-label-w-max, 96px)) minmax(0, 1fr);
   align-items: center;
   min-width: 0;
-  min-height: 24px;
-  column-gap: 6px;
-  row-gap: 4px;
-  border-radius: var(--fk-radius-sm);
+  min-height: var(--fk-node-row-h, var(--fk-control-h-sm));
+  column-gap: var(--fk-node-row-gap, 6px);
+  row-gap: var(--fk-node-row-gap-y, 4px);
+  border-radius: var(--fk-node-row-radius, var(--fk-radius-sm));
   transition:
-    opacity var(--fk-duration-fast) var(--fk-ease),
-    outline-color var(--fk-duration-fast) var(--fk-ease);
+    opacity var(--fk-node-row-duration, var(--fk-duration-fast)) var(--fk-node-row-ease, var(--fk-ease)),
+    outline-color var(--fk-node-row-duration, var(--fk-duration-fast)) var(--fk-node-row-ease, var(--fk-ease));
 }
 
 /* A row used on its own in a gutter reserves the gutter itself: the socket
@@ -114,15 +152,15 @@
   grid-column: 1;
   align-items: center;
   min-width: 0;
-  min-height: 24px;
-  gap: 4px;
+  min-height: var(--fk-node-row-h, var(--fk-control-h-sm));
+  gap: var(--fk-node-row-label-gap, 4px);
   overflow: hidden;
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  line-height: 1.2;
+  color: var(--fk-node-row-label-text, var(--fk-text-secondary));
+  font-family: var(--fk-node-row-label-font, var(--fk-font-sans));
+  font-size: var(--fk-node-row-label-size, var(--fk-fs-0));
+  line-height: var(--fk-node-row-label-lh, var(--fk-lh-tight));
   white-space: nowrap;
-  transition: color var(--fk-duration-fast) var(--fk-ease);
+  transition: color var(--fk-node-row-duration, var(--fk-duration-fast)) var(--fk-node-row-ease, var(--fk-ease));
 }
 
 .fk-node-row__label-text {
@@ -141,11 +179,11 @@
 /* Animated: a small non-interactive diamond after the name. */
 .fk-node-row__animated {
   flex: none;
-  width: 5px;
-  height: 5px;
+  width: var(--fk-node-row-animated-size, 5px);
+  height: var(--fk-node-row-animated-size, 5px);
   margin-inline: 1px;
-  background: var(--fk-accent-text);
-  border-radius: 1px;
+  background: var(--fk-node-row-animated-bg, var(--fk-accent-text));
+  border-radius: var(--fk-node-row-animated-radius, 1px);
   transform: rotate(45deg);
 }
 
@@ -154,8 +192,8 @@
   grid-column: 2;
   align-items: center;
   min-width: 0;
-  min-height: 24px;
-  gap: 6px;
+  min-height: var(--fk-node-row-h, var(--fk-control-h-sm));
+  gap: var(--fk-node-row-gap, 6px);
 }
 
 /* Controls share the column; a lone control spans it. Give a fixed-width
@@ -174,19 +212,19 @@
 
 .fk-node-row__control .fk-color-field__popover-shell,
 .fk-node-row__control .fk-color-field__swatch {
-  flex-basis: 24px;
-  width: 24px;
-  height: 24px;
+  flex-basis: var(--fk-node-row-field-h, var(--fk-node-row-h, var(--fk-control-h-sm)));
+  width: var(--fk-node-row-field-h, var(--fk-node-row-h, var(--fk-control-h-sm)));
+  height: var(--fk-node-row-field-h, var(--fk-node-row-h, var(--fk-control-h-sm)));
 }
 
 .fk-node-row__control .fk-color-field__input {
-  --fk-input-height: 24px;
-  --fk-input-pad: 6px;
-  --fk-input-font-size: var(--fk-fs-0);
+  --fk-input-height: var(--fk-node-row-field-h, var(--fk-node-row-h, var(--fk-control-h-sm)));
+  --fk-input-pad: var(--fk-node-row-field-pad-x, 6px);
+  --fk-input-font-size: var(--fk-node-row-field-font-size, var(--fk-fs-0));
 
   flex: 1;
   width: auto;
-  height: 24px;
+  height: var(--fk-node-row-field-h, var(--fk-node-row-h, var(--fk-control-h-sm)));
 }
 
 /* Without a label the control takes the whole row. */
@@ -234,19 +272,19 @@
   flex: none;
   max-width: 100%;
   margin-left: auto;
-  color: var(--fk-text-secondary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  line-height: 1.2;
+  color: var(--fk-node-row-label-text, var(--fk-text-secondary));
+  font-family: var(--fk-node-row-label-font, var(--fk-font-sans));
+  font-size: var(--fk-node-row-label-size, var(--fk-fs-0));
+  line-height: var(--fk-node-row-label-lh, var(--fk-lh-tight));
   text-align: right;
 }
 
 .fk-node-row__meta {
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-fs-0);
+  color: var(--fk-node-row-meta-text, var(--fk-text-tertiary));
+  font-family: var(--fk-node-row-meta-font, var(--fk-font-mono));
+  font-size: var(--fk-node-row-label-size, var(--fk-fs-0));
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: var(--fk-node-row-label-lh, var(--fk-lh-tight));
   text-align: right;
 }
 
@@ -290,28 +328,28 @@
 .fk-node-row[data-tall] > .fk-node-row__socket,
 .fk-node-row[data-wide] > .fk-node-row__socket {
   bottom: auto;
-  height: 24px;
+  height: var(--fk-node-row-h, var(--fk-control-h-sm));
 }
 
 /* ── States ── */
 
 .fk-node-row:hover > .fk-node-row__label,
 .fk-node-row[data-drop-target] > .fk-node-row__label {
-  color: var(--fk-text-primary);
+  color: var(--fk-node-row-label-text-hover, var(--fk-text-primary));
 }
 
 /* Hovering a row names its socket: the open glyph takes the accent stroke. */
 .fk-node-row:hover > .fk-node-row__socket .fk-node-socket:not([data-state]) {
-  color: var(--fk-accent);
+  color: var(--fk-node-row-socket-hover, var(--fk-accent));
 }
 
 .fk-node-row[data-drop-target] {
-  outline: 1px solid var(--fk-accent);
-  outline-offset: 2px;
+  outline: var(--fk-node-row-drop-outline-width, var(--fk-border-width)) solid var(--fk-node-row-drop-outline, var(--fk-accent));
+  outline-offset: var(--fk-node-row-drop-outline-offset, 2px);
 }
 
 .fk-node-row[data-inactive] {
-  opacity: 0.4;
+  opacity: var(--fk-node-row-opacity-inactive, 0.4);
 }
 
 /* Driven: the control is disabled by the application but shows the live
@@ -331,8 +369,8 @@
 .fk-node-row[data-driven] .fk-drag-value--disabled,
 .fk-node-row[data-driven] .fk-drag-value--disabled .fk-drag-value__value,
 .fk-node-row[data-driven] .fk-node-row__meta {
-  color: var(--fk-accent-text);
-  -webkit-text-fill-color: var(--fk-accent-text);
+  color: var(--fk-node-row-driven-text, var(--fk-accent-text));
+  -webkit-text-fill-color: var(--fk-node-row-driven-text, var(--fk-accent-text));
 }
 
 .fk-node-row[data-driven] :is(.fk-slider--disabled, .fk-drag-value--disabled),

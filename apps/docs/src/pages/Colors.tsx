@@ -125,7 +125,7 @@ function useTokenValues(tokens: string[]): Record<string, string> {
     const observer = new MutationObserver(read);
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme', 'data-accent', 'data-style', 'style'],
+      attributeFilter: ['data-theme', 'data-accent', 'data-style', 'data-design', 'style'],
     });
     return () => observer.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- callers pass module constants

@@ -3,13 +3,60 @@
    View navigation for related workspace, panel, and inspector content.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-tabs-h: var(--fk-control-h-lg)
+   --fk-tabs-h-sm: 28px
+   --fk-tabs-pad-x: var(--fk-space-3)
+   --fk-tabs-pad-x-sm: var(--fk-space-2)
+   --fk-tabs-gap: 2px
+   --fk-tabs-tab-gap: 6px
+   --fk-tabs-tab-radius: var(--fk-radius-sm)
+   --fk-tabs-tab-font: var(--fk-font-sans)
+   --fk-tabs-tab-size: var(--fk-fs-1)
+   --fk-tabs-tab-weight: var(--fk-fw-control)
+   --fk-tabs-tab-weight-selected: var(--fk-tabs-tab-weight)
+   --fk-tabs-tab-lh: var(--fk-lh-none)
+   --fk-tabs-tab-text: var(--fk-text-tertiary)
+   --fk-tabs-tab-text-hover: var(--fk-text-secondary)
+   --fk-tabs-tab-bg-hover: var(--fk-bg-control-hover)
+   --fk-tabs-tab-text-selected: var(--fk-text-primary)
+   --fk-tabs-tab-text-disabled: var(--fk-text-disabled)
+   --fk-tabs-icon-size: var(--fk-icon-md)
+   --fk-tabs-meta-font: var(--fk-font-mono)
+   --fk-tabs-meta-size: var(--fk-fs-0)
+   --fk-tabs-meta-weight: var(--fk-fw-medium)
+   --fk-tabs-meta-lh: var(--fk-lh-none)
+   --fk-tabs-meta-text: var(--fk-text-tertiary)
+   --fk-tabs-meta-text-selected: var(--fk-accent-text)
+   --fk-tabs-duration: var(--fk-duration-fast)
+   --fk-tabs-ease: var(--fk-ease)
+   --fk-tabs-underline-gap: 4px
+   --fk-tabs-underline-border-width: var(--fk-border-width)
+   --fk-tabs-underline-border: var(--fk-border-subtle)
+   --fk-tabs-underline-indicator-width: 2px
+   --fk-tabs-underline-indicator: var(--fk-accent)
+   --fk-tabs-underline-text-selected: var(--fk-accent-text)
+   --fk-tabs-contained-pad: 2px
+   --fk-tabs-contained-bg: var(--fk-bg-control)
+   --fk-tabs-contained-border-width: var(--fk-border-width)
+   --fk-tabs-contained-border: var(--fk-border-control)
+   --fk-tabs-contained-radius: var(--fk-radius-sm)
+   --fk-tabs-contained-tab-radius: var(--fk-radius-xs)
+   --fk-tabs-contained-bg-selected: var(--fk-bg-raised)
+   --fk-tabs-contained-shadow-selected: inset 0 0 0 1px var(--fk-border-subtle), var(--fk-shadow-sm)
+   --fk-tabs-soft-text-selected: var(--fk-accent-text)
+   --fk-tabs-soft-bg-selected: var(--fk-accent-subtle)
+ */
+
 .fk-tabs {
-  --fk-tabs-height: 34px;
-  --fk-tabs-pad-inline: var(--fk-space-3);
+  --fk-tabs-height: var(--fk-tabs-h, var(--fk-control-h-lg));
+  --fk-tabs-pad-inline: var(--fk-tabs-pad-x, var(--fk-space-3));
 
   display: flex;
   align-items: stretch;
-  gap: 2px;
+  gap: var(--fk-tabs-gap, 2px);
   width: max-content;
   max-width: 100%;
   overflow-x: auto;
@@ -21,8 +68,8 @@
 }
 
 .fk-tabs--sm {
-  --fk-tabs-height: 28px;
-  --fk-tabs-pad-inline: var(--fk-space-2);
+  --fk-tabs-height: var(--fk-tabs-h-sm, 28px);
+  --fk-tabs-pad-inline: var(--fk-tabs-pad-x-sm, var(--fk-space-2));
 }
 
 .fk-tabs--full {
@@ -39,31 +86,31 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--fk-tabs-tab-gap, 6px);
   min-width: 0;
   height: var(--fk-tabs-height);
   padding: 0 var(--fk-tabs-pad-inline);
-  color: var(--fk-text-tertiary);
+  color: var(--fk-tabs-tab-text, var(--fk-text-tertiary));
   background: transparent;
   border: 0;
-  border-radius: var(--fk-radius-sm);
+  border-radius: var(--fk-tabs-tab-radius, var(--fk-radius-sm));
   cursor: pointer;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1;
+  font-family: var(--fk-tabs-tab-font, var(--fk-font-sans));
+  font-size: var(--fk-tabs-tab-size, var(--fk-fs-1));
+  font-weight: var(--fk-tabs-tab-weight, var(--fk-fw-control, var(--fk-fw-medium)));
+  line-height: var(--fk-tabs-tab-lh, var(--fk-lh-none));
   text-align: center;
   white-space: nowrap;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease),
-    box-shadow var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-tabs-duration, var(--fk-duration-fast)) var(--fk-tabs-ease, var(--fk-ease)),
+    color var(--fk-tabs-duration, var(--fk-duration-fast)) var(--fk-tabs-ease, var(--fk-ease)),
+    box-shadow var(--fk-tabs-duration, var(--fk-duration-fast)) var(--fk-tabs-ease, var(--fk-ease)),
+    border-color var(--fk-tabs-duration, var(--fk-duration-fast)) var(--fk-tabs-ease, var(--fk-ease));
 }
 
 .fk-tabs__tab:hover:not(:disabled):not([aria-selected='true']) {
-  color: var(--fk-text-secondary);
-  background: var(--fk-bg-control-hover);
+  color: var(--fk-tabs-tab-text-hover, var(--fk-text-secondary));
+  background: var(--fk-tabs-tab-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-tabs__tab:focus-visible {
@@ -73,7 +120,7 @@
 }
 
 .fk-tabs__tab:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-tabs-tab-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
@@ -84,8 +131,8 @@
 }
 
 .fk-tabs__icon svg {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-tabs-icon-size, var(--fk-icon-md));
+  height: var(--fk-tabs-icon-size, var(--fk-icon-md));
 }
 
 .fk-tabs__label {
@@ -96,64 +143,63 @@
 
 .fk-tabs__meta {
   flex: none;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1;
+  color: var(--fk-tabs-meta-text, var(--fk-text-tertiary));
+  font-family: var(--fk-tabs-meta-font, var(--fk-font-mono));
+  font-size: var(--fk-tabs-meta-size, var(--fk-fs-0));
+  font-weight: var(--fk-tabs-meta-weight, var(--fk-fw-medium));
+  line-height: var(--fk-tabs-meta-lh, var(--fk-lh-none));
 }
 
 .fk-tabs__tab[aria-selected='true'] {
-  color: var(--fk-text-primary);
+  color: var(--fk-tabs-tab-text-selected, var(--fk-text-primary));
+  font-weight: var(--fk-tabs-tab-weight-selected, var(--fk-tabs-tab-weight, var(--fk-fw-control, var(--fk-fw-medium))));
 }
 
 .fk-tabs__tab[aria-selected='true'] .fk-tabs__meta {
-  color: var(--fk-accent-text);
+  color: var(--fk-tabs-meta-text-selected, var(--fk-accent-text));
 }
 
 /* Underline is the default for adjacent workspace or editor views. */
 .fk-tabs--underline {
-  gap: 4px;
-  border-bottom: 1px solid var(--fk-border-subtle);
+  gap: var(--fk-tabs-underline-gap, 4px);
+  border-bottom: var(--fk-tabs-underline-border-width, var(--fk-border-width)) solid var(--fk-tabs-underline-border, var(--fk-border-subtle));
 }
 
 .fk-tabs--underline .fk-tabs__tab {
-  margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
-  border-radius: var(--fk-radius-sm) var(--fk-radius-sm) 0 0;
+  margin-bottom: calc(var(--fk-tabs-underline-border-width, var(--fk-border-width)) * -1);
+  border-bottom: var(--fk-tabs-underline-indicator-width, 2px) solid transparent;
+  border-radius: var(--fk-tabs-tab-radius, var(--fk-radius-sm)) var(--fk-tabs-tab-radius, var(--fk-radius-sm)) 0 0;
 }
 
 .fk-tabs--underline .fk-tabs__tab[aria-selected='true'] {
-  color: var(--fk-accent-text);
-  border-bottom-color: var(--fk-accent);
+  color: var(--fk-tabs-underline-text-selected, var(--fk-accent-text));
+  border-bottom-color: var(--fk-tabs-underline-indicator, var(--fk-accent));
 }
 
 /* Contained tabs recreate the compact panel treatment from the original kit,
    but with clearer selected elevation and a full keyboard interaction model. */
 .fk-tabs--contained {
-  padding: 2px;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  padding: var(--fk-tabs-contained-pad, 2px);
+  background: var(--fk-tabs-contained-bg, var(--fk-bg-control));
+  border: var(--fk-tabs-contained-border-width, var(--fk-border-width)) solid var(--fk-tabs-contained-border, var(--fk-border-control));
+  border-radius: var(--fk-tabs-contained-radius, var(--fk-radius-sm));
 }
 
 .fk-tabs--contained .fk-tabs__tab {
-  height: calc(var(--fk-tabs-height) - 4px);
-  border-radius: var(--fk-radius-xs);
+  height: calc(var(--fk-tabs-height) - 2 * var(--fk-tabs-contained-pad, 2px));
+  border-radius: var(--fk-tabs-contained-tab-radius, var(--fk-radius-xs));
 }
 
 .fk-tabs--contained .fk-tabs__tab[aria-selected='true'] {
-  background: var(--fk-bg-raised);
-  box-shadow:
-    inset 0 0 0 1px var(--fk-border-subtle),
-    var(--fk-shadow-sm);
+  background: var(--fk-tabs-contained-bg-selected, var(--fk-bg-raised));
+  box-shadow: var(--fk-tabs-contained-shadow-selected, inset 0 0 0 1px var(--fk-border-subtle), var(--fk-shadow-sm));
 }
 
 /* Soft tabs deliberately avoid a shared outer shell, so they can settle into
    an inspector header or an existing card without adding another border. */
 .fk-tabs--soft .fk-tabs__tab[aria-selected='true'] {
-  color: var(--fk-accent-text);
-  background: var(--fk-accent-subtle);
+  color: var(--fk-tabs-soft-text-selected, var(--fk-accent-text));
+  background: var(--fk-tabs-soft-bg-selected, var(--fk-accent-subtle));
 }
 
 .fk-tabs__panel {

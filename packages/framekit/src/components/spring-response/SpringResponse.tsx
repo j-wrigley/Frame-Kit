@@ -68,7 +68,7 @@ const PARAMETERS: readonly {
   { key: 'mass', label: 'Mass', min: 0.1, max: 8, step: 0.1 },
   { key: 'stiffness', label: 'Stiffness', min: 1, max: 600, step: 1 },
   { key: 'damping', label: 'Damping', min: 0, max: 100, step: 1 },
-  { key: 'velocity', label: 'Velocity', min: -200, max: 200, step: 1, suffix: 'PX/S' },
+  { key: 'velocity', label: 'Velocity', min: -200, max: 200, step: 1, suffix: 'px/s' },
 ];
 
 function clamp(value: number, minimum: number, maximum: number) {
@@ -163,7 +163,7 @@ function pointForResponse(
 }
 
 function formatMilliseconds(seconds: number) {
-  return `${Math.round(seconds * 1000)} MS`;
+  return `${Math.round(seconds * 1000)} ms`;
 }
 
 function formatParameter(key: SpringParameter, value: number) {
@@ -287,7 +287,7 @@ export const SpringResponse = forwardRef<HTMLDivElement, SpringResponseProps>(
           {showAxis && (
             <g className="fk-spring-response__axis">
               <text x={PLOT.x} y="165">
-                0 MS
+                0 ms
               </text>
               <text x={PLOT.x + PLOT.width} y="165">
                 {formatMilliseconds(response.duration)}
@@ -299,7 +299,9 @@ export const SpringResponse = forwardRef<HTMLDivElement, SpringResponseProps>(
         {showSummary && (
           <div className="fk-spring-response__summary" aria-live="polite">
             <span className="fk-tag">{responseCharacter(dampingRatio, overshoot)}</span>
-            <output>{formatMilliseconds(response.settlingTime)} settle</output>
+            <output>
+              {Math.round(response.settlingTime * 1000)} <span className="fk-spring-response__unit">ms</span> settle
+            </output>
             <span>ζ {dampingRatio.toFixed(2)}</span>
             <span>{overshoot > 0.5 ? `${overshoot.toFixed(1)}% overshoot` : 'No overshoot'}</span>
           </div>

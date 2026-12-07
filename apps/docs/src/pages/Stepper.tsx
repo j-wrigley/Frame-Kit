@@ -79,7 +79,7 @@ export function StepperPage() {
               <Stepper
                 label="Duration"
                 value={duration}
-                suffix="S"
+                suffix="s"
                 onChange={(event) => setDuration(event.target.value)}
                 decrementDisabled={Number(duration) <= 0}
                 incrementDisabled={Number(duration) >= 4}
@@ -92,7 +92,7 @@ export function StepperPage() {
               <Stepper
                 label="Frame count"
                 value={frames}
-                suffix="FR"
+                suffix="fr"
                 inputMode="numeric"
                 onChange={(event) => setFrames(event.target.value)}
                 decrementDisabled={Number(frames) <= 12}
@@ -134,7 +134,7 @@ export function StepperPage() {
 <Stepper
   label="Duration"
   value={duration}
-  suffix="S"
+  suffix="s"
   onChange={(event) => setDuration(event.target.value)}
   onDecrement={() => setDuration(nudge(duration, -0.25))}
   onIncrement={() => setDuration(nudge(duration, 0.25))}

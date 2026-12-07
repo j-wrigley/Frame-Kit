@@ -3,10 +3,43 @@
    Physics-based settling preview with direct parameter controls.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-spring-response-gap: var(--fk-space-2)
+   --fk-spring-response-gap-compact: var(--fk-space-1)
+   --fk-spring-response-surface-bg: var(--fk-bg-control)
+   --fk-spring-response-surface-border: var(--fk-border-control)
+   --fk-spring-response-surface-border-width: var(--fk-border-width)
+   --fk-spring-response-grid-color: var(--fk-border)
+   --fk-spring-response-target-color: var(--fk-text-tertiary)
+   --fk-spring-response-area-bg: var(--fk-accent-subtle)
+   --fk-spring-response-curve-color: var(--fk-accent)
+   --fk-spring-response-curve-width: 1.8
+   --fk-spring-response-axis-color: var(--fk-text-tertiary)
+   --fk-spring-response-axis-font: var(--fk-font-sans)
+   --fk-spring-response-axis-size: 8px
+   --fk-spring-response-axis-size-compact: 7px
+   --fk-spring-response-axis-weight: var(--fk-fw-medium)
+   --fk-spring-response-unit-transform: uppercase
+   --fk-spring-response-summary-gap: var(--fk-space-2)
+   --fk-spring-response-summary-pad-x: var(--fk-space-1)
+   --fk-spring-response-summary-text: var(--fk-text-tertiary)
+   --fk-spring-response-summary-size: var(--fk-fs-0)
+   --fk-spring-response-summary-line-height: var(--fk-lh-tight)
+   --fk-spring-response-value-text: var(--fk-text-primary)
+   --fk-spring-response-value-font: var(--fk-font-sans)
+   --fk-spring-response-value-size: var(--fk-fs-1)
+   --fk-spring-response-value-weight: var(--fk-fw-medium)
+   --fk-spring-response-controls-gap: var(--fk-space-2)
+   --fk-spring-response-readonly-opacity: 0.72
+   --fk-spring-response-disabled-opacity: 0.55
+ */
+
 .fk-spring-response {
   display: grid;
   min-width: 0;
-  gap: var(--fk-space-2);
+  gap: var(--fk-spring-response-gap, var(--fk-space-2));
 }
 
 .fk-spring-response__canvas {
@@ -18,65 +51,71 @@
 }
 
 .fk-spring-response__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-spring-response-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-spring-response-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-spring-response-surface-border-width, var(--fk-border-width));
 }
 
 .fk-spring-response__grid line {
-  stroke: var(--fk-border);
+  stroke: var(--fk-spring-response-grid-color, var(--fk-border));
   stroke-opacity: 0.42;
   stroke-width: 1;
   shape-rendering: crispEdges;
 }
 
 .fk-spring-response__target {
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-spring-response-target-color, var(--fk-text-tertiary));
   stroke-dasharray: 3 4;
   stroke-opacity: 0.6;
   stroke-width: 1;
 }
 
 .fk-spring-response__area {
-  fill: var(--fk-accent-subtle);
+  fill: var(--fk-spring-response-area-bg, var(--fk-accent-subtle));
   fill-opacity: 0.7;
 }
 
 .fk-spring-response__curve {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-spring-response-curve-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.8;
+  stroke-width: var(--fk-spring-response-curve-width, 1.8);
 }
 
 .fk-spring-response__axis text {
-  fill: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: 8px;
-  font-weight: var(--fk-fw-medium);
+  fill: var(--fk-spring-response-axis-color, var(--fk-text-tertiary));
+  font-family: var(--fk-spring-response-axis-font, var(--fk-font-sans));
+  font-size: var(--fk-spring-response-axis-size, 8px);
+  font-weight: var(--fk-spring-response-axis-weight, var(--fk-fw-medium));
 }
 
 .fk-spring-response__axis text:last-child {
   text-anchor: end;
 }
 
+/* Units are written lowercase; Frame shows them in its uppercase voice. */
+.fk-spring-response__axis text,
+.fk-spring-response__unit {
+  text-transform: var(--fk-spring-response-unit-transform, uppercase);
+}
+
 .fk-spring-response__summary {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: var(--fk-space-2);
-  padding: 0 var(--fk-space-1);
-  color: var(--fk-text-tertiary);
-  font-size: var(--fk-fs-0);
-  line-height: 1.2;
+  gap: var(--fk-spring-response-summary-gap, var(--fk-space-2));
+  padding: 0 var(--fk-spring-response-summary-pad-x, var(--fk-space-1));
+  color: var(--fk-spring-response-summary-text, var(--fk-text-tertiary));
+  font-size: var(--fk-spring-response-summary-size, var(--fk-fs-0));
+  line-height: var(--fk-spring-response-summary-line-height, var(--fk-lh-tight));
 }
 
 .fk-spring-response__summary output {
-  color: var(--fk-text-primary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
+  color: var(--fk-spring-response-value-text, var(--fk-text-primary));
+  font-family: var(--fk-spring-response-value-font, var(--fk-font-sans));
+  font-size: var(--fk-spring-response-value-size, var(--fk-fs-1));
+  font-weight: var(--fk-spring-response-value-weight, var(--fk-fw-medium));
   white-space: nowrap;
 }
 
@@ -88,7 +127,7 @@
 .fk-spring-response__controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--fk-space-2);
+  gap: var(--fk-spring-response-controls-gap, var(--fk-space-2));
 }
 
 .fk-spring-response__controls .fk-input {
@@ -96,14 +135,14 @@
 }
 
 .fk-spring-response--compact {
-  gap: var(--fk-space-1);
+  gap: var(--fk-spring-response-gap-compact, var(--fk-space-1));
 }
 
 .fk-spring-response--compact .fk-spring-response__summary {
   padding-right: 0;
   padding-left: 0;
   flex-wrap: wrap;
-  row-gap: var(--fk-space-1);
+  row-gap: var(--fk-spring-response-gap-compact, var(--fk-space-1));
 }
 
 .fk-spring-response--compact .fk-spring-response__summary > span:last-child {
@@ -115,7 +154,7 @@
 }
 
 .fk-spring-response--compact .fk-spring-response__axis text {
-  font-size: 7px;
+  font-size: var(--fk-spring-response-axis-size-compact, 7px);
 }
 
 /* Without the axis labels the canvas is the plot plus its margins, at any
@@ -126,11 +165,11 @@
 }
 
 .fk-spring-response--readonly {
-  opacity: 0.72;
+  opacity: var(--fk-spring-response-readonly-opacity, 0.72);
 }
 
 .fk-spring-response--disabled {
-  opacity: 0.55;
+  opacity: var(--fk-spring-response-disabled-opacity, 0.55);
 }
 
 @media (max-width: 360px) {

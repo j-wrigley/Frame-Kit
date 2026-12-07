@@ -3,18 +3,111 @@
    Native selection controls for compact inspector choices.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-checkbox-text: var(--fk-text-secondary)
+   --fk-checkbox-on-bg: var(--fk-accent)
+   --fk-checkbox-on-text: var(--fk-accent-text)
+   --fk-checkbox-on-bg-danger: var(--fk-danger)
+   --fk-checkbox-on-text-danger: var(--fk-danger-text)
+   --fk-checkbox-box-size: 14px
+   --fk-checkbox-mark-size: 10px
+   --fk-checkbox-box-mark: var(--fk-text-on-accent)
+   --fk-checkbox-box-bg: var(--fk-bg-control)
+   --fk-checkbox-box-border-width: var(--fk-border-width)
+   --fk-checkbox-box-border: var(--fk-border-control)
+   --fk-checkbox-box-border-hover: (the resting border)
+   --fk-checkbox-box-radius: var(--fk-radius-xs)
+   --fk-checkbox-box-mark-mixed: var(--fk-bg-raised)
+   --fk-checkbox-box-bg-mixed: var(--fk-text-primary)
+   --fk-checkbox-box-border-mixed: var(--fk-text-primary)
+   --fk-checkbox-row-min-h: 38px
+   --fk-checkbox-row-gap: var(--fk-space-2)
+   --fk-checkbox-row-pad-y: 5px
+   --fk-checkbox-row-pad-x: var(--fk-space-2)
+   --fk-checkbox-row-bg: var(--fk-bg-control)
+   --fk-checkbox-row-border-width: var(--fk-border-width)
+   --fk-checkbox-row-border: var(--fk-border-control)
+   --fk-checkbox-row-radius: var(--fk-radius-sm)
+   --fk-checkbox-row-bg-hover: var(--fk-bg-raised)
+   --fk-checkbox-row-border-hover: var(--fk-border-control-hover)
+   --fk-checkbox-inline-box-size: 13px
+   --fk-checkbox-inline-mark-size: 9px
+   --fk-checkbox-inline-min-h: 26px
+   --fk-checkbox-inline-gap: 5px
+   --fk-checkbox-inline-pad-start: 6px
+   --fk-checkbox-inline-pad-end: var(--fk-space-2)
+   --fk-checkbox-inline-bg: var(--fk-bg-control)
+   --fk-checkbox-inline-border-width: var(--fk-border-width)
+   --fk-checkbox-inline-border: var(--fk-border-control)
+   --fk-checkbox-inline-radius: var(--fk-radius-sm)
+   --fk-checkbox-inline-bg-hover: var(--fk-bg-raised)
+   --fk-checkbox-inline-label-lh: var(--fk-lh-none)
+   --fk-checkbox-text-disabled: var(--fk-text-disabled)
+   --fk-checkbox-bg-disabled: transparent
+   --fk-checkbox-border-disabled: var(--fk-border-subtle)
+   --fk-choice-content-gap: 1px
+   --fk-choice-font: var(--fk-font-sans)
+   --fk-choice-label-text: var(--fk-text-primary)
+   --fk-choice-label-size: var(--fk-fs-1)
+   --fk-choice-label-weight: var(--fk-fw-medium)
+   --fk-choice-label-tracking: 0
+   --fk-choice-label-lh: var(--fk-lh-tight)
+   --fk-choice-description-text: var(--fk-text-tertiary)
+   --fk-choice-description-size: var(--fk-fs-0)
+   --fk-choice-description-lh: var(--fk-lh-tight)
+   --fk-choice-meta-text: var(--fk-text-tertiary)
+   --fk-choice-meta-size: var(--fk-fs-0)
+   --fk-choice-meta-weight: var(--fk-fw-regular)
+   --fk-choice-meta-tracking: 0
+   --fk-choice-meta-lh: var(--fk-lh-tight)
+   --fk-choice-duration: var(--fk-duration-fast)
+   --fk-choice-ease: var(--fk-ease)
+   --fk-radio-group-gap: 2px
+   --fk-radio-group-pad: 2px
+   --fk-radio-group-bg: var(--fk-bg-control)
+   --fk-radio-group-border-width: var(--fk-border-width)
+   --fk-radio-group-border: var(--fk-border-control)
+   --fk-radio-group-radius: var(--fk-radius-sm)
+   --fk-radio-inline-option-min-w: 58px
+   --fk-radio-min-h: 38px
+   --fk-radio-gap: var(--fk-space-2)
+   --fk-radio-pad-y: 5px
+   --fk-radio-pad-x: 6px
+   --fk-radio-text: var(--fk-text-tertiary)
+   --fk-radio-radius: var(--fk-radius-xs)
+   --fk-radio-bg-hover: var(--fk-bg-raised)
+   --fk-radio-dot-size: 12px
+   --fk-radio-dot-border-width: var(--fk-border-width)
+   --fk-radio-dot-border: var(--fk-border-control)
+   --fk-radio-dot-radius: var(--fk-radius-full)
+   --fk-radio-pip-size: 4px
+   --fk-radio-pip-bg: var(--fk-accent)
+   --fk-radio-pip-radius: var(--fk-radius-full)
+   --fk-radio-dot-border-on: var(--fk-accent)
+   --fk-radio-label-text-on: var(--fk-accent-text)
+   --fk-radio-inline-dot-size: 10px
+   --fk-radio-inline-pip-size: 3px
+   --fk-radio-inline-min-h: 26px
+   --fk-radio-inline-gap: 5px
+   --fk-radio-inline-pad-x: var(--fk-space-2)
+   --fk-radio-text-disabled: var(--fk-text-disabled)
+   --fk-radio-dot-border-disabled: var(--fk-border-subtle)
+ */
+
 .fk-checkbox {
-  --fk-choice-solid: var(--fk-accent);
-  --fk-choice-text: var(--fk-accent-text);
+  --fk-choice-solid: var(--fk-checkbox-on-bg, var(--fk-accent));
+  --fk-choice-text: var(--fk-checkbox-on-text, var(--fk-accent-text));
 
   position: relative;
-  color: var(--fk-text-secondary);
+  color: var(--fk-checkbox-text, var(--fk-text-secondary));
   cursor: pointer;
 }
 
 .fk-checkbox--danger {
-  --fk-choice-solid: var(--fk-danger);
-  --fk-choice-text: var(--fk-danger-text);
+  --fk-choice-solid: var(--fk-checkbox-on-bg-danger, var(--fk-danger));
+  --fk-choice-text: var(--fk-checkbox-on-text-danger, var(--fk-danger-text));
 }
 
 .fk-checkbox__input,
@@ -31,24 +124,24 @@
 .fk-checkbox__box {
   display: grid;
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: var(--fk-checkbox-box-size, 14px);
+  height: var(--fk-checkbox-box-size, 14px);
   place-items: center;
-  color: var(--fk-text-on-accent);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-xs);
+  color: var(--fk-checkbox-box-mark, var(--fk-text-on-accent));
+  background: var(--fk-checkbox-box-bg, var(--fk-bg-control));
+  border: var(--fk-checkbox-box-border-width, var(--fk-border-width)) solid var(--fk-checkbox-box-border, var(--fk-border-control));
+  border-radius: var(--fk-checkbox-box-radius, var(--fk-radius-xs));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease)),
+    border-color var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease)),
+    color var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease));
 }
 
 .fk-checkbox__box svg {
-  width: 10px;
-  height: 10px;
+  width: var(--fk-checkbox-mark-size, 10px);
+  height: var(--fk-checkbox-mark-size, 10px);
   opacity: 0;
-  transition: opacity var(--fk-duration-fast) var(--fk-ease);
+  transition: opacity var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease));
 }
 
 .fk-checkbox__input:checked + .fk-checkbox__box {
@@ -62,56 +155,66 @@
 }
 
 .fk-checkbox__input:indeterminate + .fk-checkbox__box {
-  color: var(--fk-bg-raised);
-  background: var(--fk-text-primary);
-  border-color: var(--fk-text-primary);
+  color: var(--fk-checkbox-box-mark-mixed, var(--fk-bg-raised));
+  background: var(--fk-checkbox-box-bg-mixed, var(--fk-text-primary));
+  border-color: var(--fk-checkbox-box-border-mixed, var(--fk-text-primary));
+}
+
+/* Hovering an unchecked box or dot can sharpen its edge (a design token;
+   unset, the edge keeps its resting colour). */
+.fk-checkbox:hover:not([data-disabled]) .fk-checkbox__input:not(:checked, :indeterminate) + .fk-checkbox__box {
+  border-color: var(--fk-checkbox-box-border-hover, var(--fk-checkbox-box-border, var(--fk-border-control)));
+}
+
+.fk-radio:hover:not([data-disabled]) .fk-radio__input:not(:checked) + .fk-radio__dot {
+  border-color: var(--fk-radio-dot-border-hover, var(--fk-radio-dot-border, var(--fk-border-control)));
 }
 
 .fk-checkbox__input:focus-visible + .fk-checkbox__box,
 .fk-radio__input:focus-visible + .fk-radio__dot {
   outline: var(--fk-focus-outline);
-  outline-offset: 2px;
+  outline-offset: var(--fk-focus-outline-offset);
 }
 
 .fk-checkbox--row {
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-columns: var(--fk-checkbox-box-size, 14px) minmax(0, 1fr) auto;
   align-items: center;
   width: 100%;
-  min-height: 38px;
-  gap: var(--fk-space-2);
-  padding: 5px var(--fk-space-2);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  min-height: var(--fk-checkbox-row-min-h, 38px);
+  gap: var(--fk-checkbox-row-gap, var(--fk-space-2));
+  padding: var(--fk-checkbox-row-pad-y, 5px) var(--fk-checkbox-row-pad-x, var(--fk-space-2));
+  background: var(--fk-checkbox-row-bg, var(--fk-bg-control));
+  border: var(--fk-checkbox-row-border-width, var(--fk-border-width)) solid var(--fk-checkbox-row-border, var(--fk-border-control));
+  border-radius: var(--fk-checkbox-row-radius, var(--fk-radius-sm));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease)),
+    border-color var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease));
 }
 
 .fk-checkbox--row:hover:not([data-disabled]),
 .fk-checkbox--row:has(.fk-checkbox__input:checked),
 .fk-checkbox--row:has(.fk-checkbox__input:indeterminate) {
-  background: var(--fk-bg-raised);
-  border-color: var(--fk-border-control-hover);
+  background: var(--fk-checkbox-row-bg-hover, var(--fk-bg-raised));
+  border-color: var(--fk-checkbox-row-border-hover, var(--fk-border-control-hover));
 }
 
 .fk-checkbox__content,
 .fk-radio__content {
   display: grid;
   min-width: 0;
-  gap: 1px;
+  gap: var(--fk-choice-content-gap, 1px);
 }
 
 .fk-checkbox__label,
 .fk-radio__label {
   overflow: hidden;
-  color: var(--fk-text-primary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0;
-  line-height: 1.2;
+  color: var(--fk-choice-label-text, var(--fk-text-primary));
+  font-family: var(--fk-choice-font, var(--fk-font-sans));
+  font-size: var(--fk-choice-label-size, var(--fk-fs-1));
+  font-weight: var(--fk-choice-label-weight, var(--fk-fw-medium));
+  letter-spacing: var(--fk-choice-label-tracking, 0);
+  line-height: var(--fk-choice-label-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -119,21 +222,21 @@
 .fk-checkbox__description,
 .fk-radio__description {
   overflow: hidden;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  line-height: 1.2;
+  color: var(--fk-choice-description-text, var(--fk-text-tertiary));
+  font-family: var(--fk-choice-font, var(--fk-font-sans));
+  font-size: var(--fk-choice-description-size, var(--fk-fs-0));
+  line-height: var(--fk-choice-description-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-checkbox__meta {
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: 0;
-  line-height: 1.2;
+  color: var(--fk-choice-meta-text, var(--fk-text-tertiary));
+  font-family: var(--fk-choice-font, var(--fk-font-sans));
+  font-size: var(--fk-choice-meta-size, var(--fk-fs-0));
+  font-weight: var(--fk-choice-meta-weight, var(--fk-fw-regular));
+  letter-spacing: var(--fk-choice-meta-tracking, 0);
+  line-height: var(--fk-choice-meta-lh, var(--fk-lh-tight));
 }
 
 .fk-checkbox--row:has(.fk-checkbox__input:checked) .fk-checkbox__label,
@@ -143,37 +246,37 @@
 
 .fk-checkbox--inline {
   display: inline-grid;
-  grid-template-columns: 13px minmax(0, 1fr);
+  grid-template-columns: var(--fk-checkbox-inline-box-size, 13px) minmax(0, 1fr);
   align-items: center;
-  min-height: 26px;
-  gap: 5px;
-  padding: 0 var(--fk-space-2) 0 6px;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  min-height: var(--fk-checkbox-inline-min-h, 26px);
+  gap: var(--fk-checkbox-inline-gap, 5px);
+  padding: 0 var(--fk-checkbox-inline-pad-end, var(--fk-space-2)) 0 var(--fk-checkbox-inline-pad-start, 6px);
+  background: var(--fk-checkbox-inline-bg, var(--fk-bg-control));
+  border: var(--fk-checkbox-inline-border-width, var(--fk-border-width)) solid var(--fk-checkbox-inline-border, var(--fk-border-control));
+  border-radius: var(--fk-checkbox-inline-radius, var(--fk-radius-sm));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease)),
+    border-color var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease));
 }
 
 .fk-checkbox--inline .fk-checkbox__box {
-  width: 13px;
-  height: 13px;
+  width: var(--fk-checkbox-inline-box-size, 13px);
+  height: var(--fk-checkbox-inline-box-size, 13px);
 }
 
 .fk-checkbox--inline .fk-checkbox__box svg {
-  width: 9px;
-  height: 9px;
+  width: var(--fk-checkbox-inline-mark-size, 9px);
+  height: var(--fk-checkbox-inline-mark-size, 9px);
 }
 
 .fk-checkbox--inline .fk-checkbox__content {
   display: flex;
   align-items: center;
-  min-height: 13px;
+  min-height: var(--fk-checkbox-inline-box-size, 13px);
 }
 
 .fk-checkbox--inline .fk-checkbox__label {
-  line-height: 1;
+  line-height: var(--fk-checkbox-inline-label-lh, var(--fk-lh-none));
 }
 
 .fk-checkbox--inline .fk-checkbox__description,
@@ -184,8 +287,9 @@
 .fk-checkbox--inline:hover:not([data-disabled]),
 .fk-checkbox--inline:has(.fk-checkbox__input:checked),
 .fk-checkbox--inline:has(.fk-checkbox__input:indeterminate) {
-  background: var(--fk-bg-raised);
-  border-color: var(--fk-choice-solid);
+  background: var(--fk-checkbox-inline-bg-hover, var(--fk-bg-raised));
+  /* Optional design token; unset, the edge takes the choice's own colour. */
+  border-color: var(--fk-checkbox-inline-border-on, var(--fk-choice-solid));
 }
 
 .fk-checkbox--inline:has(.fk-checkbox__input:checked) .fk-checkbox__label,
@@ -199,21 +303,21 @@
 }
 
 .fk-checkbox[data-disabled] {
-  color: var(--fk-text-disabled);
-  background: transparent;
-  border-color: var(--fk-border-subtle);
+  color: var(--fk-checkbox-text-disabled, var(--fk-text-disabled));
+  background: var(--fk-checkbox-bg-disabled, transparent);
+  border-color: var(--fk-checkbox-border-disabled, var(--fk-border-subtle));
 }
 
 .fk-checkbox[data-disabled] .fk-checkbox__box {
-  color: var(--fk-text-disabled);
-  background: transparent;
-  border-color: var(--fk-border-subtle);
+  color: var(--fk-checkbox-text-disabled, var(--fk-text-disabled));
+  background: var(--fk-checkbox-bg-disabled, transparent);
+  border-color: var(--fk-checkbox-border-disabled, var(--fk-border-subtle));
 }
 
 .fk-checkbox[data-disabled] .fk-checkbox__label,
 .fk-checkbox[data-disabled] .fk-checkbox__description,
 .fk-checkbox[data-disabled] .fk-checkbox__meta {
-  color: var(--fk-text-disabled);
+  color: var(--fk-checkbox-text-disabled, var(--fk-text-disabled));
 }
 
 /* ── Radio group ── */
@@ -221,65 +325,65 @@
 .fk-radio-group {
   display: grid;
   width: 100%;
-  gap: 2px;
-  padding: 2px;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  gap: var(--fk-radio-group-gap, 2px);
+  padding: var(--fk-radio-group-pad, 2px);
+  background: var(--fk-radio-group-bg, var(--fk-bg-control));
+  border: var(--fk-radio-group-border-width, var(--fk-border-width)) solid var(--fk-radio-group-border, var(--fk-border-control));
+  border-radius: var(--fk-radio-group-radius, var(--fk-radius-sm));
 }
 
 .fk-radio-group--inline {
   display: inline-grid;
   width: max-content;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(58px, auto);
+  grid-auto-columns: minmax(var(--fk-radio-inline-option-min-w, 58px), auto);
 }
 
 .fk-radio {
   position: relative;
   display: grid;
-  grid-template-columns: 12px minmax(0, 1fr);
+  grid-template-columns: var(--fk-radio-dot-size, 12px) minmax(0, 1fr);
   align-items: center;
-  min-height: 38px;
-  gap: var(--fk-space-2);
-  padding: 5px 6px;
-  color: var(--fk-text-tertiary);
+  min-height: var(--fk-radio-min-h, 38px);
+  gap: var(--fk-radio-gap, var(--fk-space-2));
+  padding: var(--fk-radio-pad-y, 5px) var(--fk-radio-pad-x, 6px);
+  color: var(--fk-radio-text, var(--fk-text-tertiary));
   cursor: pointer;
-  border-radius: var(--fk-radius-xs);
+  border-radius: var(--fk-radio-radius, var(--fk-radius-xs));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease)),
+    color var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease));
 }
 
 .fk-radio:hover:not([data-disabled]),
 .fk-radio:has(.fk-radio__input:checked) {
-  background: var(--fk-bg-raised);
+  background: var(--fk-radio-bg-hover, var(--fk-bg-raised));
 }
 
 .fk-radio__dot {
   display: grid;
-  width: 12px;
-  height: 12px;
+  width: var(--fk-radio-dot-size, 12px);
+  height: var(--fk-radio-dot-size, 12px);
   place-items: center;
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-full);
+  border: var(--fk-radio-dot-border-width, var(--fk-border-width)) solid var(--fk-radio-dot-border, var(--fk-border-control));
+  border-radius: var(--fk-radio-dot-radius, var(--fk-radius-full));
   transition:
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease);
+    border-color var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease)),
+    background var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease));
 }
 
 .fk-radio__dot::after {
-  width: 4px;
-  height: 4px;
+  width: var(--fk-radio-pip-size, 4px);
+  height: var(--fk-radio-pip-size, 4px);
   content: '';
-  background: var(--fk-accent);
-  border-radius: var(--fk-radius-full);
+  background: var(--fk-radio-pip-bg, var(--fk-accent));
+  border-radius: var(--fk-radio-pip-radius, var(--fk-radius-full));
   opacity: 0;
-  transition: opacity var(--fk-duration-fast) var(--fk-ease);
+  transition: opacity var(--fk-choice-duration, var(--fk-duration-fast)) var(--fk-choice-ease, var(--fk-ease));
 }
 
 .fk-radio__input:checked + .fk-radio__dot {
-  border-color: var(--fk-accent);
+  border-color: var(--fk-radio-dot-border-on, var(--fk-accent));
 }
 
 .fk-radio__input:checked + .fk-radio__dot::after {
@@ -287,24 +391,24 @@
 }
 
 .fk-radio:has(.fk-radio__input:checked) .fk-radio__label {
-  color: var(--fk-accent-text);
+  color: var(--fk-radio-label-text-on, var(--fk-accent-text));
 }
 
 .fk-radio-group--inline .fk-radio {
-  grid-template-columns: 10px minmax(0, 1fr);
-  min-height: 26px;
-  gap: 5px;
-  padding: 0 var(--fk-space-2);
+  grid-template-columns: var(--fk-radio-inline-dot-size, 10px) minmax(0, 1fr);
+  min-height: var(--fk-radio-inline-min-h, 26px);
+  gap: var(--fk-radio-inline-gap, 5px);
+  padding: 0 var(--fk-radio-inline-pad-x, var(--fk-space-2));
 }
 
 .fk-radio-group--inline .fk-radio__dot {
-  width: 10px;
-  height: 10px;
+  width: var(--fk-radio-inline-dot-size, 10px);
+  height: var(--fk-radio-inline-dot-size, 10px);
 }
 
 .fk-radio-group--inline .fk-radio__dot::after {
-  width: 3px;
-  height: 3px;
+  width: var(--fk-radio-inline-pip-size, 3px);
+  height: var(--fk-radio-inline-pip-size, 3px);
 }
 
 .fk-radio-group--inline .fk-radio__content {
@@ -316,17 +420,17 @@
 }
 
 .fk-radio[data-disabled] {
-  color: var(--fk-text-disabled);
+  color: var(--fk-radio-text-disabled, var(--fk-text-disabled));
   background: transparent;
 }
 
 .fk-radio[data-disabled] .fk-radio__dot {
-  border-color: var(--fk-border-subtle);
+  border-color: var(--fk-radio-dot-border-disabled, var(--fk-border-subtle));
 }
 
 .fk-radio[data-disabled] .fk-radio__label,
 .fk-radio[data-disabled] .fk-radio__description {
-  color: var(--fk-text-disabled);
+  color: var(--fk-radio-text-disabled, var(--fk-text-disabled));
 }
 
 @media (forced-colors: active) {

@@ -70,7 +70,7 @@ export function SimpleSidebar() {
                   <Input
                     size="sm"
                     label="X"
-                    suffix="PX"
+                    suffix="px"
                     font="mono"
                     align="end"
                     value={x}
@@ -80,7 +80,7 @@ export function SimpleSidebar() {
                   <Input
                     size="sm"
                     label="Y"
-                    suffix="PX"
+                    suffix="px"
                     font="mono"
                     align="end"
                     value={y}
@@ -90,7 +90,7 @@ export function SimpleSidebar() {
                   <Input
                     size="sm"
                     label="W"
-                    suffix="PX"
+                    suffix="px"
                     font="mono"
                     align="end"
                     value={width}
@@ -100,7 +100,7 @@ export function SimpleSidebar() {
                   <Input
                     size="sm"
                     label="H"
-                    suffix="PX"
+                    suffix="px"
                     font="mono"
                     align="end"
                     value={height}

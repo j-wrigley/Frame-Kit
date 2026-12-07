@@ -1,0 +1,127 @@
+/* ─────────────────────────────────────────────────────────────
+   Frame Kit — Easing picker
+   A curve-drawn button for the line between two keyframes, opening
+   the presets and an editable curve.
+   ───────────────────────────────────────────────────────────── */
+
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-easing-picker-size: 16px
+   --fk-easing-picker-panel-width: 224px
+   --fk-easing-picker-bg: var(--fk-bg-raised)
+   --fk-easing-picker-border: var(--fk-border-control-hover)
+   --fk-easing-picker-border-hover: var(--fk-border-strong)
+   --fk-easing-picker-border-open: var(--fk-accent)
+   --fk-easing-picker-glyph: var(--fk-text-secondary)
+   --fk-easing-picker-glyph-open: var(--fk-accent)
+   --fk-easing-picker-radius: var(--fk-radius-xs)
+   --fk-easing-picker-preset-gap: 2px 6px
+   --fk-easing-picker-duration: 120ms
+ */
+
+.fk-easing-picker {
+  display: inline-flex;
+}
+
+.fk-easing-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fk-easing-picker-size, 16px);
+  height: var(--fk-easing-picker-size, 16px);
+  padding: 0;
+  border: 1px solid var(--fk-easing-picker-border, var(--fk-border-control-hover));
+  border-radius: var(--fk-easing-picker-radius, var(--fk-radius-xs));
+  background: var(--fk-easing-picker-bg, var(--fk-bg-raised));
+  color: var(--fk-easing-picker-glyph, var(--fk-text-secondary));
+  cursor: pointer;
+  transition:
+    border-color var(--fk-easing-picker-duration, 120ms) ease,
+    color var(--fk-easing-picker-duration, 120ms) ease;
+}
+
+.fk-easing-picker__trigger:hover {
+  border-color: var(--fk-easing-picker-border-hover, var(--fk-border-strong));
+}
+
+.fk-easing-picker__trigger[data-open] {
+  border-color: var(--fk-easing-picker-border-open, var(--fk-accent));
+  color: var(--fk-easing-picker-glyph-open, var(--fk-accent));
+}
+
+.fk-easing-picker__trigger:focus-visible {
+  outline: var(--fk-focus-outline, 2px solid var(--fk-accent));
+  outline-offset: 1px;
+}
+
+.fk-easing-picker__trigger:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.fk-popover__surface.fk-easing-picker__panel {
+  --fk-popover-width: var(--fk-easing-picker-panel-width, 224px);
+}
+
+.fk-easing-picker__panel {
+  display: grid;
+  gap: var(--fk-space-2);
+}
+
+.fk-easing-picker__presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fk-easing-picker-preset-gap, 2px 6px);
+}
+
+.fk-easing-picker__preset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--fk-radius-xs);
+  background: transparent;
+  color: var(--fk-text-primary);
+  font: inherit;
+  font-size: var(--fk-fs-1);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fk-easing-picker__preset .fk-easing-glyph {
+  flex: none;
+  color: var(--fk-text-tertiary);
+}
+
+.fk-easing-picker__preset:hover {
+  background: var(--fk-bg-control-hover, var(--fk-bg-control));
+}
+
+.fk-easing-picker__preset[aria-pressed='true'] {
+  background: var(--fk-accent-subtle);
+}
+
+.fk-easing-picker__preset[aria-pressed='true'] .fk-easing-glyph {
+  color: var(--fk-accent);
+}
+
+.fk-easing-picker__preset:focus-visible {
+  outline: var(--fk-focus-outline, 2px solid var(--fk-accent));
+  outline-offset: -2px;
+}
+
+.fk-easing-picker__detail {
+  color: var(--fk-text-tertiary);
+  font-size: var(--fk-fs-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-easing-picker__trigger {
+    transition: none;
+  }
+}

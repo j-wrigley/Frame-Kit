@@ -3,23 +3,69 @@
    Compass-based yaw and elevation control for spatial tools.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-orbit-dial-size-sm: 136px
+   --fk-orbit-dial-size-md: 184px
+   --fk-orbit-dial-size-lg: 236px
+   --fk-orbit-dial-surface-bg: var(--fk-bg-control)
+   --fk-orbit-dial-surface-border: var(--fk-border-control)
+   --fk-orbit-dial-surface-border-width: var(--fk-border-width)
+   --fk-orbit-dial-wash-color: var(--fk-accent-subtle)
+   --fk-orbit-dial-ring-color: var(--fk-border)
+   --fk-orbit-dial-ring-color-light: var(--fk-accent-muted)
+   --fk-orbit-dial-tick-color: var(--fk-border)
+   --fk-orbit-dial-tick-color-major: var(--fk-text-tertiary)
+   --fk-orbit-dial-cardinal-color: var(--fk-text-tertiary)
+   --fk-orbit-dial-cardinal-font: var(--fk-font-sans)
+   --fk-orbit-dial-cardinal-size: 9px
+   --fk-orbit-dial-cardinal-weight: var(--fk-fw-medium)
+   --fk-orbit-dial-spoke-color: var(--fk-accent)
+   --fk-orbit-dial-spoke-width: 1.5
+   --fk-orbit-dial-handle-halo: var(--fk-accent-subtle)
+   --fk-orbit-dial-handle-bg: var(--fk-accent)
+   --fk-orbit-dial-handle-border: var(--fk-bg-raised)
+   --fk-orbit-dial-handle-border-width: 2
+   --fk-orbit-dial-ray-color: var(--fk-accent)
+   --fk-orbit-dial-ray-width: 1.5
+   --fk-orbit-dial-readout-bg: var(--fk-bg-raised)
+   --fk-orbit-dial-readout-border: var(--fk-border-control)
+   --fk-orbit-dial-readout-border-width: var(--fk-border-width)
+   --fk-orbit-dial-readout-label-color: var(--fk-text-tertiary)
+   --fk-orbit-dial-readout-label-font: var(--fk-font-sans)
+   --fk-orbit-dial-readout-label-size: 7px
+   --fk-orbit-dial-readout-label-weight: var(--fk-fw-medium)
+   --fk-orbit-dial-readout-label-tracking: 0.04em
+   --fk-orbit-dial-readout-value-color: var(--fk-text-primary)
+   --fk-orbit-dial-readout-value-font: var(--fk-font-sans)
+   --fk-orbit-dial-readout-value-size: 15px
+   --fk-orbit-dial-readout-value-weight: var(--fk-fw-medium)
+   --fk-orbit-dial-readout-value-tracking: 0
+   --fk-orbit-dial-readout-yaw-color: var(--fk-text-secondary)
+   --fk-orbit-dial-readout-yaw-size: 6px
+   --fk-orbit-dial-focus-color: var(--fk-accent)
+   --fk-orbit-dial-focus-width: 2
+   --fk-orbit-dial-disabled-opacity: 0.55
+ */
+
 .fk-orbit-dial {
-  --fk-orbit-dial-size: 184px;
+  --fk-orbit-dial-size: var(--fk-orbit-dial-size-md, 184px);
   display: inline-block;
   flex: none;
   min-width: 0;
 }
 
 .fk-orbit-dial--sm {
-  --fk-orbit-dial-size: 136px;
+  --fk-orbit-dial-size: var(--fk-orbit-dial-size-sm, 136px);
 }
 
 .fk-orbit-dial--md {
-  --fk-orbit-dial-size: 184px;
+  --fk-orbit-dial-size: var(--fk-orbit-dial-size-md, 184px);
 }
 
 .fk-orbit-dial--lg {
-  --fk-orbit-dial-size: 236px;
+  --fk-orbit-dial-size: var(--fk-orbit-dial-size-lg, 236px);
 }
 
 .fk-orbit-dial__canvas {
@@ -41,24 +87,24 @@
 }
 
 .fk-orbit-dial__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-orbit-dial-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-orbit-dial-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-orbit-dial-surface-border-width, var(--fk-border-width));
 }
 
 .fk-orbit-dial__light-wash {
-  fill: var(--fk-accent-subtle);
+  fill: var(--fk-orbit-dial-wash-color, var(--fk-accent-subtle));
   fill-opacity: 0.54;
 }
 
 .fk-orbit-dial--light .fk-orbit-dial__ring {
-  stroke: var(--fk-accent-muted);
+  stroke: var(--fk-orbit-dial-ring-color-light, var(--fk-accent-muted));
 }
 
 .fk-orbit-dial__ring,
 .fk-orbit-dial__inner-ring {
   fill: none;
-  stroke: var(--fk-border);
+  stroke: var(--fk-orbit-dial-ring-color, var(--fk-border));
   stroke-width: 1;
 }
 
@@ -68,84 +114,84 @@
 }
 
 .fk-orbit-dial__tick {
-  stroke: var(--fk-border);
+  stroke: var(--fk-orbit-dial-tick-color, var(--fk-border));
   stroke-width: 1;
   stroke-opacity: 0.7;
 }
 
 .fk-orbit-dial__tick[data-major] {
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-orbit-dial-tick-color-major, var(--fk-text-tertiary));
   stroke-opacity: 0.9;
 }
 
 .fk-orbit-dial__cardinals text {
-  fill: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: 9px;
-  font-weight: var(--fk-fw-medium);
+  fill: var(--fk-orbit-dial-cardinal-color, var(--fk-text-tertiary));
+  font-family: var(--fk-orbit-dial-cardinal-font, var(--fk-font-sans));
+  font-size: var(--fk-orbit-dial-cardinal-size, 9px);
+  font-weight: var(--fk-orbit-dial-cardinal-weight, var(--fk-fw-medium));
   text-anchor: middle;
   dominant-baseline: central;
 }
 
 .fk-orbit-dial__spoke {
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  stroke: var(--fk-orbit-dial-spoke-color, var(--fk-accent));
+  stroke-width: var(--fk-orbit-dial-spoke-width, 1.5);
   stroke-linecap: round;
   stroke-opacity: 0.7;
 }
 
 .fk-orbit-dial__handle-halo {
-  fill: var(--fk-accent-subtle);
+  fill: var(--fk-orbit-dial-handle-halo, var(--fk-accent-subtle));
   stroke: transparent;
 }
 
 .fk-orbit-dial__handle {
-  fill: var(--fk-accent);
-  stroke: var(--fk-bg-raised);
-  stroke-width: 2;
+  fill: var(--fk-orbit-dial-handle-bg, var(--fk-accent));
+  stroke: var(--fk-orbit-dial-handle-border, var(--fk-bg-raised));
+  stroke-width: var(--fk-orbit-dial-handle-border-width, 2);
 }
 
 .fk-orbit-dial__light-rays line {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-orbit-dial-ray-color, var(--fk-accent));
   stroke-linecap: round;
-  stroke-width: 1.5;
+  stroke-width: var(--fk-orbit-dial-ray-width, 1.5);
 }
 
 .fk-orbit-dial__readout-disc {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-orbit-dial-readout-bg, var(--fk-bg-raised));
+  stroke: var(--fk-orbit-dial-readout-border, var(--fk-border-control));
+  stroke-width: var(--fk-orbit-dial-readout-border-width, var(--fk-border-width));
 }
 
 .fk-orbit-dial__readout text {
-  fill: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: 7px;
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0.04em;
+  fill: var(--fk-orbit-dial-readout-label-color, var(--fk-text-tertiary));
+  font-family: var(--fk-orbit-dial-readout-label-font, var(--fk-font-sans));
+  font-size: var(--fk-orbit-dial-readout-label-size, 7px);
+  font-weight: var(--fk-orbit-dial-readout-label-weight, var(--fk-fw-medium));
+  letter-spacing: var(--fk-orbit-dial-readout-label-tracking, 0.04em);
   text-anchor: middle;
 }
 
 .fk-orbit-dial__readout .fk-orbit-dial__elevation-value {
-  fill: var(--fk-text-primary);
-  font-family: var(--fk-font-sans);
-  font-size: 15px;
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0;
+  fill: var(--fk-orbit-dial-readout-value-color, var(--fk-text-primary));
+  font-family: var(--fk-orbit-dial-readout-value-font, var(--fk-font-sans));
+  font-size: var(--fk-orbit-dial-readout-value-size, 15px);
+  font-weight: var(--fk-orbit-dial-readout-value-weight, var(--fk-fw-medium));
+  letter-spacing: var(--fk-orbit-dial-readout-value-tracking, 0);
 }
 
 .fk-orbit-dial__readout .fk-orbit-dial__yaw-value {
-  fill: var(--fk-text-secondary);
-  font-size: 6px;
+  fill: var(--fk-orbit-dial-readout-yaw-color, var(--fk-text-secondary));
+  font-size: var(--fk-orbit-dial-readout-yaw-size, 6px);
 }
 
 .fk-orbit-dial__canvas:focus-visible .fk-orbit-dial__surface {
-  stroke: var(--fk-accent);
-  stroke-width: 2;
+  stroke: var(--fk-orbit-dial-focus-color, var(--fk-accent));
+  stroke-width: var(--fk-orbit-dial-focus-width, 2);
 }
 
 .fk-orbit-dial__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-orbit-dial-disabled-opacity, 0.55);
 }
 
 @media (forced-colors: active) {

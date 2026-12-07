@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Combobox, Dropdown, FieldNote, type ComboboxOption } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { useControlSizes } from '../lib/use-tokens';
 
 /** An export size, Figma convention: a scale, or a width or height in pixels. */
 type Size = { scale: number } | { width: number } | { height: number };
@@ -61,6 +62,7 @@ const parseZoom = (text: string) => {
 };
 
 export function ComboboxPage() {
+  const controlSizes = useControlSizes(2);
   const [size, setSize] = useState<Size>({ scale: 2 });
   const [sizeBad, setSizeBad] = useState(false);
   const [format, setFormat] = useState('png');
@@ -151,7 +153,7 @@ export function ComboboxPage() {
           </div>
         </div>
         <p className="section-note">
-          <code>sm</code> / <code>md</code> are 24 / 30px, matching Dropdown and Input, so a
+          <code>sm</code> / <code>md</code> are {controlSizes}, matching Dropdown and Input, so a
           Combobox sits in a row of either.
         </p>
       </Section>

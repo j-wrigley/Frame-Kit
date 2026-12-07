@@ -3,6 +3,39 @@
    Quiet, viewport-aware supporting detail for dense interfaces.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-hover-card-font: var(--fk-font-sans)
+   --fk-hover-card-weight: var(--fk-fw-regular)
+   --fk-hover-card-tracking: normal
+   --fk-hover-card-transform: none
+   --fk-hover-card-text: var(--fk-text-primary)
+   --fk-hover-card-bg: var(--fk-bg-raised)
+   --fk-hover-card-border: var(--fk-border-control)
+   --fk-hover-card-shadow: var(--fk-shadow-md)
+   --fk-hover-card-duration: var(--fk-duration-fast)
+   --fk-hover-card-ease: var(--fk-ease)
+   --fk-hover-card-w-sm: 208px
+   --fk-hover-card-w-md: 264px
+   --fk-hover-card-w-lg: 336px
+   --fk-hover-card-gap: var(--fk-space-3)
+   --fk-hover-card-pad: var(--fk-space-3)
+   --fk-hover-card-size: var(--fk-fs-2)
+   --fk-hover-card-lh: var(--fk-lh-relaxed)
+   --fk-hover-card-radius: var(--fk-radius-md)
+   --fk-tooltip-max-w: 240px
+   --fk-tooltip-pad-y: 5px
+   --fk-tooltip-pad-x: var(--fk-space-2)
+   --fk-tooltip-size: var(--fk-fs-1)
+   --fk-tooltip-lh: var(--fk-lh-normal)
+   --fk-tooltip-text: var(--fk-text-secondary)
+   --fk-tooltip-bg: var(--fk-hover-card-bg)
+   --fk-tooltip-border: var(--fk-hover-card-border)
+   --fk-tooltip-shadow: var(--fk-hover-card-shadow)
+   --fk-tooltip-radius: var(--fk-radius-sm)
+ */
+
 .fk-tooltip,
 .fk-hover-card,
 .fk-floating-overlay__anchor {
@@ -12,16 +45,16 @@
 .fk-tooltip__surface,
 .fk-hover-card__surface {
   position: fixed;
-  color: var(--fk-text-primary);
-  font-family: var(--fk-font-sans);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: normal;
-  text-transform: none;
-  background: var(--fk-bg-raised);
+  color: var(--fk-hover-card-text, var(--fk-text-primary));
+  font-family: var(--fk-hover-card-font, var(--fk-font-sans));
+  font-weight: var(--fk-hover-card-weight, var(--fk-fw-regular));
+  letter-spacing: var(--fk-hover-card-tracking, normal);
+  text-transform: var(--fk-hover-card-transform, none);
+  background: var(--fk-hover-card-bg, var(--fk-bg-raised));
   -webkit-backdrop-filter: var(--fk-surface-backdrop-filter);
   backdrop-filter: var(--fk-surface-backdrop-filter);
-  border: 1px solid var(--fk-border-control);
-  box-shadow: var(--fk-shadow-md);
+  border: var(--fk-border-width) solid var(--fk-hover-card-border, var(--fk-border-control));
+  box-shadow: var(--fk-hover-card-shadow, var(--fk-shadow-md));
 }
 
 .fk-tooltip__surface {
@@ -34,35 +67,38 @@
 
 .fk-tooltip__surface {
   width: max-content;
-  max-width: min(240px, calc(100vw - var(--fk-space-6)));
-  padding: 5px var(--fk-space-2);
+  max-width: min(var(--fk-tooltip-max-w, 240px), calc(100vw - var(--fk-space-6)));
+  padding: var(--fk-tooltip-pad-y, 5px) var(--fk-tooltip-pad-x, var(--fk-space-2));
   pointer-events: none;
-  font-size: var(--fk-fs-1);
-  line-height: 1.35;
-  color: var(--fk-text-secondary);
-  border-radius: var(--fk-radius-sm);
+  font-size: var(--fk-tooltip-size, var(--fk-fs-1));
+  line-height: var(--fk-tooltip-lh, var(--fk-lh-normal));
+  color: var(--fk-tooltip-text, var(--fk-text-secondary));
+  background: var(--fk-tooltip-bg, var(--fk-hover-card-bg, var(--fk-bg-raised)));
+  border-color: var(--fk-tooltip-border, var(--fk-hover-card-border, var(--fk-border-control)));
+  border-radius: var(--fk-tooltip-radius, var(--fk-radius-sm));
+  box-shadow: var(--fk-tooltip-shadow, var(--fk-hover-card-shadow, var(--fk-shadow-md)));
 }
 
 .fk-hover-card__surface {
-  --fk-hover-card-width: 264px;
+  --fk-hover-card-width: var(--fk-hover-card-w-md, 264px);
 
   display: grid;
-  gap: var(--fk-space-3);
+  gap: var(--fk-hover-card-gap, var(--fk-space-3));
   width: min(var(--fk-hover-card-width), calc(100vw - var(--fk-space-6)));
   max-height: calc(100vh - var(--fk-space-6));
-  padding: var(--fk-space-3);
+  padding: var(--fk-hover-card-pad, var(--fk-space-3));
   overflow: auto;
-  font-size: var(--fk-fs-2);
-  line-height: 1.45;
-  border-radius: var(--fk-radius-md);
+  font-size: var(--fk-hover-card-size, var(--fk-fs-2));
+  line-height: var(--fk-hover-card-lh, var(--fk-lh-relaxed));
+  border-radius: var(--fk-hover-card-radius, var(--fk-radius-md));
 }
 
 .fk-hover-card__surface--sm {
-  --fk-hover-card-width: 208px;
+  --fk-hover-card-width: var(--fk-hover-card-w-sm, 208px);
 }
 
 .fk-hover-card__surface--lg {
-  --fk-hover-card-width: 336px;
+  --fk-hover-card-width: var(--fk-hover-card-w-lg, 336px);
 }
 
 .fk-tooltip__surface[data-side='top'],
@@ -87,7 +123,7 @@
 
 .fk-tooltip__surface[data-positioned='true'],
 .fk-hover-card__surface[data-positioned='true'] {
-  animation: fk-overlay-in var(--fk-duration-fast) var(--fk-ease) both;
+  animation: fk-overlay-in var(--fk-hover-card-duration, var(--fk-duration-fast)) var(--fk-hover-card-ease, var(--fk-ease)) both;
 }
 
 @keyframes fk-overlay-in {

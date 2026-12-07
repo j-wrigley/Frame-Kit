@@ -13,6 +13,7 @@ It is written for two readers at once:
 | ------------------ | ------------------------------------------------------------------ |
 | `principles.md`    | The design charter. Read first — every decision traces back here.  |
 | `tokens.md`        | Design-token reference: names, values, and when to use each.       |
+| `designs.md`       | Designs (Frame, Studio), density, switching, and adding a design.  |
 | `customization.md` | Safe product-level theming, token overrides, and extension rules.  |
 | `icons.md`         | Icon usage + the full name list (generated — do not edit by hand). |
 | `components/`      | One spec per component, following `components/_TEMPLATE.md`.       |

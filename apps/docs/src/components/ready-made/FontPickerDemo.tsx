@@ -20,6 +20,7 @@ import {
   Toolbar,
   UnderlineIcon,
 } from '@presentstandards/framekit-ui';
+import { unit, useDesign } from '../../lib/design-store';
 
 type TextAlignment = 'left' | 'center' | 'right';
 type TextCase = 'none' | 'uppercase' | 'capitalize';
@@ -47,6 +48,7 @@ const WEIGHT_OPTIONS = [
 ];
 
 export function FontPickerDemo({ className }: { className?: string }) {
+  useDesign(); // units follow the design
   const [isOpen, setIsOpen] = useState(true);
   const [fontId, setFontId] = useState('inter');
   const [fontQuery, setFontQuery] = useState('');
@@ -141,7 +143,7 @@ export function FontPickerDemo({ className }: { className?: string }) {
           <Input
             size="sm"
             label="Size"
-            suffix="PX"
+            suffix={unit('px')}
             font="mono"
             align="end"
             inputMode="decimal"

@@ -13,6 +13,7 @@ import {
   type ButtonVariant,
 } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { useControlSizes } from '../lib/use-tokens';
 
 const VARIANTS: { variant: ButtonVariant; label: string }[] = [
   { variant: 'primary', label: 'Primary' },
@@ -22,6 +23,7 @@ const VARIANTS: { variant: ButtonVariant; label: string }[] = [
 ];
 
 export function Buttons() {
+  const controlSizes = useControlSizes();
   const [loading, setLoading] = useState(false);
 
   const runLoading = () => {
@@ -63,7 +65,7 @@ export function Buttons() {
           </div>
         </div>
         <p className="section-note">
-          24 / 30 / 34px. Medium is the default for panels and toolbars.
+          {controlSizes}. Medium is the default for panels and toolbars.
         </p>
       </Section>
 

@@ -3,6 +3,29 @@
    Spatial camera-route editing for creative-tool inspectors.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-camera-path-surface-bg: var(--fk-bg-control)
+   --fk-camera-path-surface-border: var(--fk-border-control)
+   --fk-camera-path-surface-border-width: var(--fk-border-width)
+   --fk-camera-path-snap-dot-color: var(--fk-border)
+   --fk-camera-path-route-color: var(--fk-accent)
+   --fk-camera-path-route-width: 2
+   --fk-camera-path-waypoint-bg: var(--fk-bg-raised)
+   --fk-camera-path-waypoint-bg-active: var(--fk-accent)
+   --fk-camera-path-waypoint-border: var(--fk-accent)
+   --fk-camera-path-waypoint-border-width: 1.25
+   --fk-camera-path-label-color: var(--fk-text-secondary)
+   --fk-camera-path-label-color-active: var(--fk-text-on-accent)
+   --fk-camera-path-label-font: var(--fk-font-mono)
+   --fk-camera-path-label-size: 10px
+   --fk-camera-path-label-weight: var(--fk-fw-bold)
+   --fk-camera-path-focus-color: var(--fk-accent)
+   --fk-camera-path-focus-width: 2
+   --fk-camera-path-disabled-opacity: 0.55
+ */
+
 .fk-camera-path {
   width: 100%;
   min-width: 0;
@@ -19,23 +42,23 @@
 }
 
 .fk-camera-path__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-camera-path-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-camera-path-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-camera-path-surface-border-width, var(--fk-border-width));
 }
 
 .fk-camera-path__snap-dot {
-  fill: var(--fk-border);
+  fill: var(--fk-camera-path-snap-dot-color, var(--fk-border));
   fill-opacity: 0.7;
 }
 
 .fk-camera-path__route {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-camera-path-route-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-opacity: 0.7;
-  stroke-width: 2;
+  stroke-width: var(--fk-camera-path-route-width, 2);
 }
 
 .fk-camera-path__waypoint {
@@ -60,20 +83,20 @@
 .fk-camera-path__waypoint-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 2;
+  stroke-width: var(--fk-camera-path-focus-width, 2);
 }
 
 .fk-camera-path__waypoint-outer {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.25;
+  fill: var(--fk-camera-path-waypoint-bg, var(--fk-bg-raised));
+  stroke: var(--fk-camera-path-waypoint-border, var(--fk-accent));
+  stroke-width: var(--fk-camera-path-waypoint-border-width, 1.25);
 }
 
 .fk-camera-path__waypoint-label {
-  fill: var(--fk-text-secondary);
-  font-family: var(--fk-font-mono);
-  font-size: 10px;
-  font-weight: var(--fk-fw-bold);
+  fill: var(--fk-camera-path-label-color, var(--fk-text-secondary));
+  font-family: var(--fk-camera-path-label-font, var(--fk-font-mono));
+  font-size: var(--fk-camera-path-label-size, 10px);
+  font-weight: var(--fk-camera-path-label-weight, var(--fk-fw-bold));
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
@@ -81,20 +104,20 @@
 
 .fk-camera-path__waypoint[data-active] .fk-camera-path__waypoint-outer,
 .fk-camera-path__waypoint[data-dragging] .fk-camera-path__waypoint-outer {
-  fill: var(--fk-accent);
+  fill: var(--fk-camera-path-waypoint-bg-active, var(--fk-accent));
 }
 
 .fk-camera-path__waypoint[data-active] .fk-camera-path__waypoint-label,
 .fk-camera-path__waypoint[data-dragging] .fk-camera-path__waypoint-label {
-  fill: var(--fk-text-on-accent);
+  fill: var(--fk-camera-path-label-color-active, var(--fk-text-on-accent));
 }
 
 .fk-camera-path__waypoint:focus-visible .fk-camera-path__waypoint-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-camera-path-focus-color, var(--fk-accent));
 }
 
 .fk-camera-path__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-camera-path-disabled-opacity, 0.55);
 }
 
 @media (forced-colors: active) {

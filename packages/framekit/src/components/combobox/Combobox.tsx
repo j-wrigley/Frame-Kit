@@ -13,7 +13,7 @@ import {
   type Ref,
 } from 'react';
 import { ChevronDownIcon } from '../../icons/icons';
-import { FloatingPortal, useAnchoredOverlay } from '../floating-overlay';
+import { FloatingPortal, useAnchoredOverlay, useFloatingLayer } from '../floating-overlay';
 
 export type ComboboxSize = 'sm' | 'md';
 export type ComboboxFont = 'sans' | 'mono';
@@ -131,12 +131,11 @@ function ComboboxInner<T = string>(
     panelRef: menuRef,
     placement: 'bottom-start',
     offset: 4,
+    fitHeight: true,
   });
-  // Inside a Popover, the list sits one layer above its parent surface.
-  const menuZIndex =
-    open && rootRef.current?.closest('.fk-popover__surface')
-      ? 'calc(var(--fk-z-popover, 1100) + 1)'
-      : undefined;
+  // Inside a Popover (or any overlay), the list counts as inside it and sits
+  // one layer above it.
+  const layer = useFloatingLayer(rootRef, menuRef);
 
   const openList = (index: number) => {
     setOpen(true);
@@ -171,8 +170,7 @@ function ComboboxInner<T = string>(
   useEffect(() => {
     if (!open) return undefined;
     const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (rootRef.current?.contains(target) || menuRef.current?.contains(target)) return;
+      if (layer.contains(event.target)) return;
       closeList();
     };
     document.addEventListener('pointerdown', handlePointerDown, true);
@@ -320,7 +318,7 @@ function ComboboxInner<T = string>(
         <ChevronDownIcon className="fk-combobox__chevron" aria-hidden="true" />
       </button>
       {open && (
-        <FloatingPortal>
+        <FloatingPortal layer={layer}>
           <div
             ref={menuRef}
             className="fk-dropdown__menu fk-combobox__menu"
@@ -332,7 +330,7 @@ function ComboboxInner<T = string>(
             style={{
               ...floatingMenu.style,
               minWidth: floatingMenu.anchorWidth,
-              zIndex: menuZIndex,
+              zIndex: layer.zIndex,
             }}
           >
             {options.map((option, index) => {

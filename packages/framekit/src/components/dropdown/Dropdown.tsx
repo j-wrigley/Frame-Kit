@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ChevronDownIcon } from '../../icons/icons';
-import { FloatingPortal, useAnchoredOverlay } from '../floating-overlay';
+import { FloatingPortal, useAnchoredOverlay, useFloatingLayer } from '../floating-overlay';
 
 export type DropdownSize = 'sm' | 'md';
 export type DropdownAlign = 'start' | 'end';
@@ -148,20 +148,27 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
   const [activeIndex, setActiveIndex] = useState(selectedIndex >= 0 ? selectedIndex : 0);
   const menuId = `fk-dropdown-${generatedId}`;
   const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : undefined;
-  // Menus render in a portal. When one is composed inside a Popover, it must
-  // sit one layer above its parent surface rather than below it in the global
-  // menu layer.
-  const menuZIndex =
-    open && rootRef.current?.closest('.fk-popover__surface')
-      ? 'calc(var(--fk-z-popover, 1100) + 1)'
-      : undefined;
+  // Menus render in a portal. Opened from inside a Popover (or any overlay),
+  // the menu counts as inside it and sits one layer above it.
+  const layer = useFloatingLayer(rootRef, menuRef);
   const floatingMenu = useAnchoredOverlay({
     open,
     anchorRef: rootRef,
     panelRef: menuRef,
     placement: 'bottom-start',
     offset: 4,
+    // A long list opens where it has room and scrolls within it.
+    fitHeight: true,
   });
+
+  // Opened, a long list shows the current choice, not its top.
+  useEffect(() => {
+    if (!open || !floatingMenu.positioned) return;
+    const menu = menuRef.current;
+    const option = selectedIndex >= 0 ? optionRefs.current[selectedIndex] : null;
+    if (!menu || !option || menu.scrollHeight <= menu.clientHeight) return;
+    menu.scrollTop = Math.max(0, option.offsetTop - (menu.clientHeight - option.offsetHeight) / 2);
+  }, [open, floatingMenu.positioned]);
 
   const classes = [
     'fk-dropdown',
@@ -196,8 +203,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
   useEffect(() => {
     if (!open) return undefined;
     const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (rootRef.current?.contains(target) || menuRef.current?.contains(target)) return;
+      if (layer.contains(event.target)) return;
       closeMenu();
     };
     document.addEventListener('pointerdown', handlePointerDown, true);
@@ -265,7 +271,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
         <ChevronDownIcon className="fk-dropdown__chevron" aria-hidden="true" />
       </button>
       {open && (
-        <FloatingPortal>
+        <FloatingPortal layer={layer}>
           <div
             ref={menuRef}
             className="fk-dropdown__menu"
@@ -274,7 +280,7 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
             aria-label={label}
             data-side={floatingMenu.side}
             data-positioned={floatingMenu.positioned || undefined}
-            style={{ ...floatingMenu.style, width: floatingMenu.anchorWidth, zIndex: menuZIndex }}
+            style={{ ...floatingMenu.style, width: floatingMenu.anchorWidth, zIndex: layer.zIndex }}
           >
             {options.map((option, index) => {
               const selected = option.value === selectedValue && !option.disabled;
@@ -337,6 +343,7 @@ export const NestedDropdown = forwardRef<HTMLDivElement, NestedDropdownProps>(
     const triggerRef = useRef<HTMLButtonElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    const layer = useFloatingLayer(rootRef, panelRef);
     const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
     const isOpen = open ?? uncontrolledOpen;
     const panelId = `fk-nested-dropdown-${generatedId}`;
@@ -364,8 +371,7 @@ export const NestedDropdown = forwardRef<HTMLDivElement, NestedDropdownProps>(
     useEffect(() => {
       if (!isOpen) return undefined;
       const handlePointerDown = (event: PointerEvent) => {
-        const target = event.target as Node;
-        if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+        if (layer.contains(event.target)) return;
         setPanelOpen(false);
       };
       document.addEventListener('pointerdown', handlePointerDown, true);
@@ -396,7 +402,7 @@ export const NestedDropdown = forwardRef<HTMLDivElement, NestedDropdownProps>(
           <ChevronDownIcon className="fk-nested-dropdown__chevron" aria-hidden="true" />
         </button>
         {isOpen && (
-          <FloatingPortal>
+          <FloatingPortal layer={layer}>
             <div
               ref={panelRef}
               className="fk-nested-dropdown__panel"
@@ -405,7 +411,7 @@ export const NestedDropdown = forwardRef<HTMLDivElement, NestedDropdownProps>(
               aria-label={panelLabel}
               data-side={floatingPanel.side}
               data-positioned={floatingPanel.positioned || undefined}
-              style={floatingPanel.style}
+              style={{ ...floatingPanel.style, zIndex: layer.zIndex }}
             >
               {children}
             </div>

@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { DragValue, RulerReadout, Scrubber } from '@presentstandards/framekit-ui';
 import { PageHeader, Section } from '../components/Page';
+import { unit, useDesign } from '../lib/design-store';
 
 const percent = (value: number) => `${Math.round(value)}%`;
-const pixels = (value: number) => `${Math.round(value)} PX`;
-const signedPixels = (value: number) => `${value > 0 ? '+' : ''}${Math.round(value)} PX`;
-const frames = (value: number) => `${Math.round(value)} FR`;
+const pixels = (value: number) => `${Math.round(value)} ${unit('px')}`;
+const signedPixels = (value: number) => `${value > 0 ? '+' : ''}${Math.round(value)} ${unit('px')}`;
+const frames = (value: number) => `${Math.round(value)} ${unit('fr')}`;
 
 export function RulerReadoutsPage() {
+  useDesign(); // units follow the design
   const [offset, setOffset] = useState(-18);
   const [trimStart, setTrimStart] = useState(42);
 

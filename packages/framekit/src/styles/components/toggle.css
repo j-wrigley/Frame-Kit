@@ -3,24 +3,90 @@
    Native binary settings for inspectors and compact menus.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-toggle-w: 28px
+   --fk-toggle-h: 16px
+   --fk-toggle-w-sm: 24px
+   --fk-toggle-h-sm: 14px
+   --fk-toggle-thumb-size: 12px
+   --fk-toggle-thumb-size-sm: 10px
+   --fk-toggle-thumb-travel: 12px
+   --fk-toggle-thumb-travel-sm: 10px
+   --fk-toggle-thumb-bg: var(--fk-text-tertiary)
+   --fk-toggle-thumb-bg-on: var(--fk-text-on-accent)
+   --fk-toggle-thumb-bg-disabled: var(--fk-text-disabled)
+   --fk-toggle-thumb-radius: var(--fk-radius-full)
+   --fk-toggle-track-pad: 1px
+   --fk-toggle-track-bg: var(--fk-bg-control)
+   --fk-toggle-track-border-width: var(--fk-border-width)
+   --fk-toggle-track-border: var(--fk-border-control)
+   --fk-toggle-track-border-hover: var(--fk-border-control-hover)
+   --fk-toggle-track-radius: var(--fk-radius-full)
+   --fk-toggle-track-bg-disabled: transparent
+   --fk-toggle-track-border-disabled: var(--fk-border-subtle)
+   --fk-toggle-track-bg-on-disabled: var(--fk-bg-control)
+   --fk-toggle-on-bg: var(--fk-accent)
+   --fk-toggle-on-text: var(--fk-accent-text)
+   --fk-toggle-on-bg-danger: var(--fk-danger)
+   --fk-toggle-on-text-danger: var(--fk-danger-text)
+   --fk-toggle-duration: var(--fk-duration-fast)
+   --fk-toggle-ease: var(--fk-ease)
+   --fk-toggle-row-min-h: 42px
+   --fk-toggle-row-gap: var(--fk-space-2)
+   --fk-toggle-row-pad-y: 6px
+   --fk-toggle-row-pad-x: var(--fk-space-2)
+   --fk-toggle-row-text: var(--fk-text-secondary)
+   --fk-toggle-row-bg: var(--fk-bg-control)
+   --fk-toggle-row-bg-hover: var(--fk-bg-raised)
+   --fk-toggle-row-border-width: var(--fk-border-width)
+   --fk-toggle-row-border: var(--fk-border-control)
+   --fk-toggle-row-border-hover: var(--fk-border-control-hover)
+   --fk-toggle-row-radius: var(--fk-radius-sm)
+   --fk-toggle-row-content-gap: 1px
+   --fk-toggle-row-font: var(--fk-font-sans)
+   --fk-toggle-row-label-text: var(--fk-text-primary)
+   --fk-toggle-row-label-size: var(--fk-fs-1)
+   --fk-toggle-row-label-weight: var(--fk-fw-medium)
+   --fk-toggle-row-label-tracking: 0
+   --fk-toggle-row-label-lh: var(--fk-lh-tight)
+   --fk-toggle-row-description-text: var(--fk-text-tertiary)
+   --fk-toggle-row-description-size: var(--fk-fs-0)
+   --fk-toggle-row-description-lh: var(--fk-lh-tight)
+   --fk-toggle-row-meta-text: var(--fk-text-tertiary)
+   --fk-toggle-row-meta-size: var(--fk-fs-0)
+   --fk-toggle-row-meta-weight: var(--fk-fw-regular)
+   --fk-toggle-row-meta-tracking: 0
+   --fk-toggle-row-meta-lh: var(--fk-lh-tight)
+   --fk-toggle-row-compact-min-h: 30px
+   --fk-toggle-row-compact-pad-y: 4px
+   --fk-toggle-row-compact-pad-x: 7px
+   --fk-toggle-row-compact-radius: var(--fk-radius-xs)
+   --fk-toggle-row-compact-bg-hover: var(--fk-bg-control)
+   --fk-toggle-row-bg-disabled: transparent
+   --fk-toggle-row-border-disabled: var(--fk-border-subtle)
+   --fk-toggle-row-text-disabled: var(--fk-text-disabled)
+ */
+
 .fk-toggle,
 .fk-toggle-row {
-  --fk-toggle-solid: var(--fk-accent);
-  --fk-toggle-text: var(--fk-accent-text);
+  --fk-toggle-solid: var(--fk-toggle-on-bg, var(--fk-accent));
+  --fk-toggle-text: var(--fk-toggle-on-text, var(--fk-accent-text));
 }
 
 .fk-toggle--danger,
 .fk-toggle-row--danger {
-  --fk-toggle-solid: var(--fk-danger);
-  --fk-toggle-text: var(--fk-danger-text);
+  --fk-toggle-solid: var(--fk-toggle-on-bg-danger, var(--fk-danger));
+  --fk-toggle-text: var(--fk-toggle-on-text-danger, var(--fk-danger-text));
 }
 
 .fk-toggle {
   position: relative;
   display: inline-flex;
   flex: none;
-  width: 28px;
-  height: 16px;
+  width: var(--fk-toggle-w, 28px);
+  height: var(--fk-toggle-h, 16px);
   cursor: pointer;
 }
 
@@ -44,28 +110,28 @@
   align-items: center;
   width: 100%;
   height: 100%;
-  padding: 1px;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-full);
+  padding: var(--fk-toggle-track-pad, 1px);
+  background: var(--fk-toggle-track-bg, var(--fk-bg-control));
+  border: var(--fk-toggle-track-border-width, var(--fk-border-width)) solid var(--fk-toggle-track-border, var(--fk-border-control));
+  border-radius: var(--fk-toggle-track-radius, var(--fk-radius-full));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-toggle-duration, var(--fk-duration-fast)) var(--fk-toggle-ease, var(--fk-ease)),
+    border-color var(--fk-toggle-duration, var(--fk-duration-fast)) var(--fk-toggle-ease, var(--fk-ease));
 }
 
 .fk-toggle__thumb {
   display: block;
-  width: 12px;
-  height: 12px;
-  background: var(--fk-text-tertiary);
-  border-radius: var(--fk-radius-full);
+  width: var(--fk-toggle-thumb-size, 12px);
+  height: var(--fk-toggle-thumb-size, 12px);
+  background: var(--fk-toggle-thumb-bg, var(--fk-text-tertiary));
+  border-radius: var(--fk-toggle-thumb-radius, var(--fk-radius-full));
   transition:
-    transform var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease);
+    transform var(--fk-toggle-duration, var(--fk-duration-fast)) var(--fk-toggle-ease, var(--fk-ease)),
+    background var(--fk-toggle-duration, var(--fk-duration-fast)) var(--fk-toggle-ease, var(--fk-ease));
 }
 
 .fk-toggle:hover:not([data-disabled]) .fk-toggle__track {
-  border-color: var(--fk-border-control-hover);
+  border-color: var(--fk-toggle-track-border-hover, var(--fk-border-control-hover));
 }
 
 .fk-toggle__input:checked + .fk-toggle__track {
@@ -74,27 +140,27 @@
 }
 
 .fk-toggle__input:checked + .fk-toggle__track .fk-toggle__thumb {
-  background: var(--fk-text-on-accent);
-  transform: translateX(12px);
+  background: var(--fk-toggle-thumb-bg-on, var(--fk-text-on-accent));
+  transform: translateX(var(--fk-toggle-thumb-travel, 12px));
 }
 
 .fk-toggle__input:focus-visible + .fk-toggle__track {
   outline: var(--fk-focus-outline);
-  outline-offset: 2px;
+  outline-offset: var(--fk-focus-outline-offset);
 }
 
 .fk-toggle--sm {
-  width: 24px;
-  height: 14px;
+  width: var(--fk-toggle-w-sm, 24px);
+  height: var(--fk-toggle-h-sm, 14px);
 }
 
 .fk-toggle--sm .fk-toggle__thumb {
-  width: 10px;
-  height: 10px;
+  width: var(--fk-toggle-thumb-size-sm, 10px);
+  height: var(--fk-toggle-thumb-size-sm, 10px);
 }
 
 .fk-toggle--sm .fk-toggle__input:checked + .fk-toggle__track .fk-toggle__thumb {
-  transform: translateX(10px);
+  transform: translateX(var(--fk-toggle-thumb-travel-sm, 10px));
 }
 
 .fk-toggle[data-disabled] {
@@ -102,17 +168,17 @@
 }
 
 .fk-toggle[data-disabled] .fk-toggle__track {
-  background: transparent;
-  border-color: var(--fk-border-subtle);
+  background: var(--fk-toggle-track-bg-disabled, transparent);
+  border-color: var(--fk-toggle-track-border-disabled, var(--fk-border-subtle));
 }
 
 .fk-toggle[data-disabled] .fk-toggle__thumb {
-  background: var(--fk-text-disabled);
+  background: var(--fk-toggle-thumb-bg-disabled, var(--fk-text-disabled));
 }
 
 .fk-toggle[data-disabled] .fk-toggle__input:checked + .fk-toggle__track {
-  background: var(--fk-bg-control);
-  border-color: var(--fk-border-subtle);
+  background: var(--fk-toggle-track-bg-on-disabled, var(--fk-bg-control));
+  border-color: var(--fk-toggle-track-border-disabled, var(--fk-border-subtle));
 }
 
 .fk-toggle-row {
@@ -120,61 +186,61 @@
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   width: 100%;
-  min-height: 42px;
-  gap: var(--fk-space-2);
-  padding: 6px var(--fk-space-2);
-  color: var(--fk-text-secondary);
+  min-height: var(--fk-toggle-row-min-h, 42px);
+  gap: var(--fk-toggle-row-gap, var(--fk-space-2));
+  padding: var(--fk-toggle-row-pad-y, 6px) var(--fk-toggle-row-pad-x, var(--fk-space-2));
+  color: var(--fk-toggle-row-text, var(--fk-text-secondary));
   cursor: pointer;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  background: var(--fk-toggle-row-bg, var(--fk-bg-control));
+  border: var(--fk-toggle-row-border-width, var(--fk-border-width)) solid var(--fk-toggle-row-border, var(--fk-border-control));
+  border-radius: var(--fk-toggle-row-radius, var(--fk-radius-sm));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-toggle-duration, var(--fk-duration-fast)) var(--fk-toggle-ease, var(--fk-ease)),
+    border-color var(--fk-toggle-duration, var(--fk-duration-fast)) var(--fk-toggle-ease, var(--fk-ease)),
+    color var(--fk-toggle-duration, var(--fk-duration-fast)) var(--fk-toggle-ease, var(--fk-ease));
 }
 
 .fk-toggle-row:hover:not([data-disabled]) {
-  background: var(--fk-bg-raised);
-  border-color: var(--fk-border-control-hover);
+  background: var(--fk-toggle-row-bg-hover, var(--fk-bg-raised));
+  border-color: var(--fk-toggle-row-border-hover, var(--fk-border-control-hover));
 }
 
 .fk-toggle-row__content {
   display: grid;
   min-width: 0;
-  gap: 1px;
+  gap: var(--fk-toggle-row-content-gap, 1px);
 }
 
 .fk-toggle-row__label {
   overflow: hidden;
-  color: var(--fk-text-primary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: 0;
-  line-height: 1.2;
+  color: var(--fk-toggle-row-label-text, var(--fk-text-primary));
+  font-family: var(--fk-toggle-row-font, var(--fk-font-sans));
+  font-size: var(--fk-toggle-row-label-size, var(--fk-fs-1));
+  font-weight: var(--fk-toggle-row-label-weight, var(--fk-fw-medium));
+  letter-spacing: var(--fk-toggle-row-label-tracking, 0);
+  line-height: var(--fk-toggle-row-label-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-toggle-row__description {
   overflow: hidden;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  line-height: 1.2;
+  color: var(--fk-toggle-row-description-text, var(--fk-text-tertiary));
+  font-family: var(--fk-toggle-row-font, var(--fk-font-sans));
+  font-size: var(--fk-toggle-row-description-size, var(--fk-fs-0));
+  line-height: var(--fk-toggle-row-description-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-toggle-row__meta {
   overflow: hidden;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: 0;
-  line-height: 1.2;
+  color: var(--fk-toggle-row-meta-text, var(--fk-text-tertiary));
+  font-family: var(--fk-toggle-row-font, var(--fk-font-sans));
+  font-size: var(--fk-toggle-row-meta-size, var(--fk-fs-0));
+  font-weight: var(--fk-toggle-row-meta-weight, var(--fk-fw-regular));
+  letter-spacing: var(--fk-toggle-row-meta-tracking, 0);
+  line-height: var(--fk-toggle-row-meta-lh, var(--fk-lh-tight));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -185,28 +251,28 @@
 }
 
 .fk-toggle-row--compact {
-  min-height: 30px;
-  padding: 4px 7px;
+  min-height: var(--fk-toggle-row-compact-min-h, 30px);
+  padding: var(--fk-toggle-row-compact-pad-y, 4px) var(--fk-toggle-row-compact-pad-x, 7px);
   background: transparent;
   border-color: transparent;
-  border-radius: var(--fk-radius-xs);
+  border-radius: var(--fk-toggle-row-compact-radius, var(--fk-radius-xs));
 }
 
 .fk-toggle-row--compact:hover:not([data-disabled]) {
-  background: var(--fk-bg-control);
+  background: var(--fk-toggle-row-compact-bg-hover, var(--fk-bg-control));
   border-color: transparent;
 }
 
 .fk-toggle-row[data-disabled] {
   cursor: not-allowed;
-  background: transparent;
-  border-color: var(--fk-border-subtle);
+  background: var(--fk-toggle-row-bg-disabled, transparent);
+  border-color: var(--fk-toggle-row-border-disabled, var(--fk-border-subtle));
 }
 
 .fk-toggle-row[data-disabled] .fk-toggle-row__label,
 .fk-toggle-row[data-disabled] .fk-toggle-row__description,
 .fk-toggle-row[data-disabled] .fk-toggle-row__meta {
-  color: var(--fk-text-disabled);
+  color: var(--fk-toggle-row-text-disabled, var(--fk-text-disabled));
 }
 
 .fk-toggle-row--compact[data-disabled] {

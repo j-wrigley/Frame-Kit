@@ -3,57 +3,150 @@
    Shared field chrome for inspectors and dense tool surfaces.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-input-bg: var(--fk-field-bg)
+   --fk-input-bg-hover: var(--fk-field-bg-hover)
+   --fk-input-bg-focus: var(--fk-field-bg-focus)
+   --fk-input-border: var(--fk-field-border)
+   --fk-input-border-hover: var(--fk-field-border-hover)
+   --fk-input-border-focus: var(--fk-field-border-focus)
+   --fk-input-radius: var(--fk-field-radius)
+   --fk-input-border-width: var(--fk-border-width)
+   --fk-input-duration: var(--fk-duration-fast)
+   --fk-input-ease: var(--fk-ease)
+   --fk-input-h-sm: var(--fk-control-h-sm)
+   --fk-input-h-md: var(--fk-control-h-md)
+   --fk-input-h-lg: var(--fk-control-h-lg)
+   --fk-input-pad-x-sm: 6px
+   --fk-input-pad-x-md: var(--fk-space-2)
+   --fk-input-pad-x-lg: var(--fk-space-3)
+   --fk-input-gap-sm: var(--fk-space-1)
+   --fk-input-gap-md: var(--fk-space-2)
+   --fk-input-font-family: var(--fk-font-sans)
+   --fk-input-font-family-mono: var(--fk-font-mono)
+   --fk-input-font-size-sm: var(--fk-fs-0)
+   --fk-input-font-size-md: var(--fk-fs-2)
+   --fk-input-weight: var(--fk-fw-regular)
+   --fk-input-line-height: var(--fk-lh-none)
+   --fk-input-text: var(--fk-text-primary)
+   --fk-input-value-align: end  (numeric and colour values)
+   --fk-input-placeholder: var(--fk-text-tertiary)
+   --fk-input-text-disabled: var(--fk-text-disabled)
+   --fk-search-field-icon-text: var(--fk-text-tertiary)
+   --fk-search-field-icon-text-focus: var(--fk-accent-text)
+   --fk-search-field-icon-sm: var(--fk-icon-xs)
+   --fk-search-field-icon-md: var(--fk-icon-md)
+   --fk-inline-rename-h: var(--fk-control-h-md)
+   --fk-inline-rename-pad-x: var(--fk-space-2)
+   --fk-inline-rename-gap: var(--fk-space-2)
+   --fk-inline-rename-radius: var(--fk-radius-sm)
+   --fk-inline-rename-text: var(--fk-text-primary)
+   --fk-inline-rename-bg-hover: var(--fk-bg-control-hover)
+   --fk-inline-rename-bg-editing: var(--fk-bg-control)
+   --fk-inline-rename-border-editing: var(--fk-border-control-hover)
+   --fk-inline-rename-icon: var(--fk-icon-md)
+   --fk-inline-rename-icon-text: var(--fk-text-tertiary)
+   --fk-inline-rename-font: var(--fk-font-sans)
+   --fk-inline-rename-weight: var(--fk-fw-regular)
+   --fk-inline-rename-tracking: 0
+   --fk-inline-rename-value-size: var(--fk-fs-2)
+   --fk-inline-rename-meta-size: var(--fk-fs-1)
+   --fk-inline-rename-meta-text: var(--fk-text-tertiary)
+   --fk-inline-rename-placeholder: var(--fk-text-tertiary)
+   --fk-inline-rename-text-disabled: var(--fk-text-disabled)
+   --fk-textarea-pad-y: 7px
+   --fk-textarea-pad-x: var(--fk-space-2)
+   --fk-textarea-gap: var(--fk-space-1)
+   --fk-textarea-min-height: 42px
+   --fk-textarea-line-height: var(--fk-lh-relaxed)
+   --fk-textarea-font-size: var(--fk-fs-2)
+   --fk-textarea-font-size-mono: var(--fk-fs-1)
+   --fk-number-input-h-sm: var(--fk-control-h-sm)
+   --fk-number-input-h-md: var(--fk-control-h-md)
+   --fk-number-input-h-lg: var(--fk-control-h-lg)
+   --fk-number-input-divider: var(--fk-border-control)
+   --fk-number-input-field-pad-x-sm: 6px
+   --fk-number-input-field-pad-x-md: var(--fk-space-2)
+   --fk-number-input-icon: var(--fk-icon-sm)
+   --fk-number-input-columns: <height> minmax(0, 1fr) <height> (− value +).
+     A design that sets it on the root must not use --fk-number-input-height
+     inside it (that resolves on the root); the buttons size themselves, so
+     `minmax(0, 1fr) auto auto` with --fk-number-input-field-order: -1 gives
+     value − + .
+   --fk-number-input-field-order: 0
+   --fk-number-input-field-border-width: 0 var(--fk-border-width) (dividers either side of the value)
+   --fk-affix-button-text: var(--fk-text-tertiary)
+   --fk-affix-button-text-hover: var(--fk-accent-text)
+   --fk-affix-button-bg-hover: var(--fk-bg-control-hover)
+   --fk-affix-button-text-disabled: var(--fk-text-disabled)
+   --fk-affix-button-icon: var(--fk-icon-md)
+   --fk-input-composer-h: var(--fk-control-h-lg)
+ */
+
 .fk-input {
-  --fk-input-height: 30px;
-  --fk-input-pad: var(--fk-space-2);
-  --fk-input-font: var(--fk-font-sans);
-  --fk-input-font-size: var(--fk-fs-2);
+  --fk-input-height: var(--fk-input-h-md, var(--fk-control-h-md));
+  --fk-input-pad: var(--fk-input-pad-x-md, var(--fk-space-2));
+  --fk-input-font: var(--fk-input-font-family, var(--fk-font-sans));
+  --fk-input-font-size: var(--fk-input-font-size-md, var(--fk-fs-2));
 
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--fk-space-2);
+  gap: var(--fk-input-gap-md, var(--fk-space-2));
   width: 100%;
   min-width: 0;
   height: var(--fk-input-height);
   padding: 0 var(--fk-input-pad);
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  color: var(--fk-input-text, var(--fk-text-primary));
+  background: var(--fk-input-bg, var(--fk-field-bg, var(--fk-bg-control)));
+  border: var(--fk-input-border-width, var(--fk-border-width)) solid var(--fk-input-border, var(--fk-field-border, var(--fk-border-control)));
+  border-radius: var(--fk-input-radius, var(--fk-field-radius, var(--fk-radius-sm)));
   cursor: text;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease)),
+    border-color var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease));
 }
 
 .fk-input--sm {
-  --fk-input-height: 24px;
-  --fk-input-pad: 6px;
-  --fk-input-font-size: var(--fk-fs-0);
-  gap: var(--fk-space-1);
+  --fk-input-height: var(--fk-input-h-sm, var(--fk-control-h-sm));
+  --fk-input-pad: var(--fk-input-pad-x-sm, 6px);
+  --fk-input-font-size: var(--fk-input-font-size-sm, var(--fk-fs-0));
+  gap: var(--fk-input-gap-sm, var(--fk-space-1));
 }
 
 .fk-input--lg {
-  --fk-input-height: 34px;
-  --fk-input-pad: var(--fk-space-3);
+  --fk-input-height: var(--fk-input-h-lg, var(--fk-control-h-lg));
+  --fk-input-pad: var(--fk-input-pad-x-lg, var(--fk-space-3));
 }
 
 .fk-input--mono {
-  --fk-input-font: var(--fk-font-mono);
+  --fk-input-font: var(--fk-input-font-family-mono, var(--fk-font-mono));
 }
 
 .fk-input--bare {
   background: transparent;
 }
 
-.fk-input:hover:not(.fk-input--disabled),
-.fk-input:focus-within {
-  border-color: var(--fk-border-control-hover);
+.fk-input:hover:not(.fk-input--disabled) {
+  border-color: var(--fk-input-border-hover, var(--fk-field-border-hover, var(--fk-border-control-hover)));
+}
+
+/* Hover fill at base specificity, so field parts that clear their own fill
+   (number input field) keep it; bare and disabled fields never take it. */
+.fk-input:where(:hover:not(.fk-input--disabled, .fk-input--bare)) {
+  background: var(--fk-input-bg-hover, var(--fk-field-bg-hover, var(--fk-bg-control)));
+}
+
+/* The second selector lets focus outrank hover while both apply. */
+.fk-input:focus-within,
+.fk-input:hover:focus-within {
+  border-color: var(--fk-input-border-focus, var(--fk-field-border-focus, var(--fk-border-control-hover)));
 }
 
 .fk-input:focus-within {
-  background: var(--fk-bg-control);
+  background: var(--fk-input-bg-focus, var(--fk-field-bg-focus, var(--fk-bg-control)));
 }
 
 /* Typographic treatment comes from .fk-tag; these add layout only. */
@@ -73,25 +166,25 @@
 .fk-input > input {
   width: 100%;
   min-width: 0;
-  height: calc(var(--fk-input-height) - 2px);
+  height: calc(var(--fk-input-height) - 2 * var(--fk-input-border-width, var(--fk-border-width)));
   padding: 0;
-  color: var(--fk-text-primary);
+  color: var(--fk-input-text, var(--fk-text-primary));
   appearance: none;
   background: transparent;
   border: 0;
   border-radius: 0;
   font-family: var(--fk-input-font);
   font-size: var(--fk-input-font-size);
-  font-weight: var(--fk-fw-regular);
-  line-height: 1;
+  font-weight: var(--fk-input-weight, var(--fk-fw-regular));
+  line-height: var(--fk-input-line-height, var(--fk-lh-none));
 }
 
 .fk-input--align-end > input {
-  text-align: end;
+  text-align: var(--fk-input-value-align, end);
 }
 
 .fk-input > input::placeholder {
-  color: var(--fk-text-tertiary);
+  color: var(--fk-input-placeholder, var(--fk-text-tertiary));
   opacity: 1;
 }
 
@@ -110,19 +203,19 @@
 }
 
 .fk-input--disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-input-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
 .fk-input--disabled > input {
-  color: var(--fk-text-disabled);
+  color: var(--fk-input-text-disabled, var(--fk-text-disabled));
   cursor: inherit;
 }
 
 /* ── Search field ── */
 
 .fk-search-field {
-  color: var(--fk-text-tertiary);
+  color: var(--fk-search-field-icon-text, var(--fk-text-tertiary));
 }
 
 .fk-search-field__icon {
@@ -132,17 +225,17 @@
 }
 
 .fk-search-field__icon svg {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-search-field-icon-md, var(--fk-icon-md));
+  height: var(--fk-search-field-icon-md, var(--fk-icon-md));
 }
 
 .fk-search-field.fk-input--sm .fk-search-field__icon svg {
-  width: 12px;
-  height: 12px;
+  width: var(--fk-search-field-icon-sm, var(--fk-icon-xs));
+  height: var(--fk-search-field-icon-sm, var(--fk-icon-xs));
 }
 
 .fk-search-field:focus-within .fk-search-field__icon {
-  color: var(--fk-accent-text);
+  color: var(--fk-search-field-icon-text-focus, var(--fk-accent-text));
 }
 
 .fk-search-field > input[type='search']::-webkit-search-decoration,
@@ -155,21 +248,21 @@
 .fk-inline-rename {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-columns: var(--fk-inline-rename-icon, var(--fk-icon-md)) minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--fk-space-2);
+  gap: var(--fk-inline-rename-gap, var(--fk-space-2));
   width: 100%;
   min-width: 0;
-  min-height: 30px;
-  padding: 0 var(--fk-space-2);
-  color: var(--fk-text-primary);
+  min-height: var(--fk-inline-rename-h, var(--fk-control-h-md));
+  padding: 0 var(--fk-inline-rename-pad-x, var(--fk-space-2));
+  color: var(--fk-inline-rename-text, var(--fk-text-primary));
   text-align: start;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--fk-radius-sm);
+  border: var(--fk-input-border-width, var(--fk-border-width)) solid transparent;
+  border-radius: var(--fk-inline-rename-radius, var(--fk-radius-sm));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease)),
+    border-color var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease));
 }
 
 button.fk-inline-rename {
@@ -177,27 +270,27 @@ button.fk-inline-rename {
 }
 
 button.fk-inline-rename:hover:not(:disabled) {
-  background: var(--fk-bg-control-hover);
+  background: var(--fk-inline-rename-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-inline-rename:focus-visible {
   outline: var(--fk-focus-outline);
-  outline-offset: 2px;
+  outline-offset: var(--fk-focus-outline-offset);
 }
 
 .fk-inline-rename--editing {
-  background: var(--fk-bg-control);
-  border-color: var(--fk-border-control-hover);
+  background: var(--fk-inline-rename-bg-editing, var(--fk-bg-control));
+  border-color: var(--fk-inline-rename-border-editing, var(--fk-border-control-hover));
 }
 
 .fk-inline-rename__icon {
   display: inline-flex;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-inline-rename-icon-text, var(--fk-text-tertiary));
 }
 
 .fk-inline-rename__icon svg {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-inline-rename-icon, var(--fk-icon-md));
+  height: var(--fk-inline-rename-icon, var(--fk-icon-md));
 }
 
 .fk-inline-rename__value,
@@ -206,40 +299,40 @@ button.fk-inline-rename:hover:not(:disabled) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--fk-font-sans);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: 0;
+  font-family: var(--fk-inline-rename-font, var(--fk-font-sans));
+  font-weight: var(--fk-inline-rename-weight, var(--fk-fw-regular));
+  letter-spacing: var(--fk-inline-rename-tracking, 0);
   text-transform: none;
 }
 
 .fk-inline-rename__value {
-  font-size: var(--fk-fs-2);
+  font-size: var(--fk-inline-rename-value-size, var(--fk-fs-2));
 }
 
 .fk-inline-rename__meta {
-  color: var(--fk-text-tertiary);
-  font-size: var(--fk-fs-1);
+  color: var(--fk-inline-rename-meta-text, var(--fk-text-tertiary));
+  font-size: var(--fk-inline-rename-meta-size, var(--fk-fs-1));
 }
 
 .fk-inline-rename > input {
   width: 100%;
   min-width: 0;
-  height: 28px;
+  height: calc(var(--fk-inline-rename-h, var(--fk-control-h-md)) - 2 * var(--fk-input-border-width, var(--fk-border-width)));
   padding: 0;
-  color: var(--fk-text-primary);
+  color: var(--fk-inline-rename-text, var(--fk-text-primary));
   appearance: none;
   background: transparent;
   border: 0;
   border-radius: 0;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-2);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: 0;
-  line-height: 1;
+  font-family: var(--fk-inline-rename-font, var(--fk-font-sans));
+  font-size: var(--fk-inline-rename-value-size, var(--fk-fs-2));
+  font-weight: var(--fk-inline-rename-weight, var(--fk-fw-regular));
+  letter-spacing: var(--fk-inline-rename-tracking, 0);
+  line-height: var(--fk-input-line-height, var(--fk-lh-none));
 }
 
 .fk-inline-rename > input::placeholder {
-  color: var(--fk-text-tertiary);
+  color: var(--fk-inline-rename-placeholder, var(--fk-text-tertiary));
   opacity: 1;
 }
 
@@ -248,7 +341,7 @@ button.fk-inline-rename:hover:not(:disabled) {
 }
 
 button.fk-inline-rename:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-inline-rename-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
@@ -257,31 +350,39 @@ button.fk-inline-rename:disabled {
 .fk-textarea {
   box-sizing: border-box;
   display: grid;
-  gap: var(--fk-space-1);
+  gap: var(--fk-textarea-gap, var(--fk-space-1));
   width: 100%;
   min-width: 0;
-  padding: 7px var(--fk-space-2);
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  padding: var(--fk-textarea-pad-y, 7px) var(--fk-textarea-pad-x, var(--fk-space-2));
+  color: var(--fk-input-text, var(--fk-text-primary));
+  background: var(--fk-input-bg, var(--fk-field-bg, var(--fk-bg-control)));
+  border: var(--fk-input-border-width, var(--fk-border-width)) solid var(--fk-input-border, var(--fk-field-border, var(--fk-border-control)));
+  border-radius: var(--fk-input-radius, var(--fk-field-radius, var(--fk-radius-sm)));
   cursor: text;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease)),
+    border-color var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease));
 }
 
 .fk-textarea--bare {
   background: transparent;
 }
 
-.fk-textarea:hover:not(.fk-textarea--disabled),
-.fk-textarea:focus-within {
-  border-color: var(--fk-border-control-hover);
+.fk-textarea:hover:not(.fk-textarea--disabled) {
+  border-color: var(--fk-input-border-hover, var(--fk-field-border-hover, var(--fk-border-control-hover)));
+}
+
+.fk-textarea:where(:hover:not(.fk-textarea--disabled, .fk-textarea--bare)) {
+  background: var(--fk-input-bg-hover, var(--fk-field-bg-hover, var(--fk-bg-control)));
+}
+
+.fk-textarea:focus-within,
+.fk-textarea:hover:focus-within {
+  border-color: var(--fk-input-border-focus, var(--fk-field-border-focus, var(--fk-border-control-hover)));
 }
 
 .fk-textarea:focus-within {
-  background: var(--fk-bg-control);
+  background: var(--fk-input-bg-focus, var(--fk-field-bg-focus, var(--fk-bg-control)));
 }
 
 /* Typographic treatment comes from .fk-tag; this adds layout only. */
@@ -296,26 +397,26 @@ button.fk-inline-rename:disabled {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 42px;
+  min-height: var(--fk-textarea-min-height, 42px);
   padding: 0;
-  color: var(--fk-text-primary);
+  color: var(--fk-input-text, var(--fk-text-primary));
   resize: vertical;
   background: transparent;
   border: 0;
   border-radius: 0;
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-2);
-  font-weight: var(--fk-fw-regular);
-  line-height: 1.45;
+  font-family: var(--fk-input-font-family, var(--fk-font-sans));
+  font-size: var(--fk-textarea-font-size, var(--fk-fs-2));
+  font-weight: var(--fk-input-weight, var(--fk-fw-regular));
+  line-height: var(--fk-textarea-line-height, var(--fk-lh-relaxed));
 }
 
 .fk-textarea--mono > textarea {
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-fs-1);
+  font-family: var(--fk-input-font-family-mono, var(--fk-font-mono));
+  font-size: var(--fk-textarea-font-size-mono, var(--fk-fs-1));
 }
 
 .fk-textarea > textarea::placeholder {
-  color: var(--fk-text-tertiary);
+  color: var(--fk-input-placeholder, var(--fk-text-tertiary));
   opacity: 1;
 }
 
@@ -324,50 +425,58 @@ button.fk-inline-rename:disabled {
 }
 
 .fk-textarea--disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-input-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
 .fk-textarea--disabled > textarea {
-  color: var(--fk-text-disabled);
+  color: var(--fk-input-text-disabled, var(--fk-text-disabled));
   cursor: inherit;
 }
 
 /* ── Number input ── */
 
 .fk-number-input {
-  --fk-number-input-height: 30px;
+  --fk-number-input-height: var(--fk-number-input-h-md, var(--fk-control-h-md));
 
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: var(--fk-number-input-height) minmax(0, 1fr) var(--fk-number-input-height);
+  grid-template-columns: var(--fk-number-input-columns, var(--fk-number-input-height) minmax(0, 1fr) var(--fk-number-input-height));
   width: 100%;
   min-width: 0;
   height: var(--fk-number-input-height);
   overflow: hidden;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  background: var(--fk-input-bg, var(--fk-field-bg, var(--fk-bg-control)));
+  border: var(--fk-input-border-width, var(--fk-border-width)) solid var(--fk-input-border, var(--fk-field-border, var(--fk-border-control)));
+  border-radius: var(--fk-input-radius, var(--fk-field-radius, var(--fk-radius-sm)));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease)),
+    border-color var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease));
 }
 
 .fk-number-input--sm {
-  --fk-number-input-height: 24px;
+  --fk-number-input-height: var(--fk-number-input-h-sm, var(--fk-control-h-sm));
 }
 
 .fk-number-input--lg {
-  --fk-number-input-height: 34px;
+  --fk-number-input-height: var(--fk-number-input-h-lg, var(--fk-control-h-lg));
 }
 
-.fk-number-input:hover:not(.fk-number-input--disabled),
-.fk-number-input:focus-within {
-  border-color: var(--fk-border-control-hover);
+.fk-number-input:hover:not(.fk-number-input--disabled) {
+  border-color: var(--fk-input-border-hover, var(--fk-field-border-hover, var(--fk-border-control-hover)));
+}
+
+.fk-number-input:where(:hover:not(.fk-number-input--disabled)) {
+  background: var(--fk-input-bg-hover, var(--fk-field-bg-hover, var(--fk-bg-control)));
+}
+
+.fk-number-input:focus-within,
+.fk-number-input:hover:focus-within {
+  border-color: var(--fk-input-border-focus, var(--fk-field-border-focus, var(--fk-border-control-hover)));
 }
 
 .fk-number-input:focus-within {
-  background: var(--fk-bg-control);
+  background: var(--fk-input-bg-focus, var(--fk-field-bg-focus, var(--fk-bg-control)));
 }
 
 /* Shared affix-button chrome: icon actions attached to a field
@@ -376,19 +485,19 @@ button.fk-inline-rename:disabled {
   display: grid;
   place-items: center;
   padding: 0;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-affix-button-text, var(--fk-text-tertiary));
   cursor: pointer;
   background: transparent;
   border: 0;
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease)),
+    background var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease)),
+    border-color var(--fk-input-duration, var(--fk-duration-fast)) var(--fk-input-ease, var(--fk-ease));
 }
 
 .fk-affix-button:hover:not(:disabled) {
-  color: var(--fk-accent-text);
-  background: var(--fk-bg-control-hover);
+  color: var(--fk-affix-button-text-hover, var(--fk-accent-text));
+  background: var(--fk-affix-button-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-affix-button:focus-visible {
@@ -399,13 +508,13 @@ button.fk-inline-rename:disabled {
 }
 
 .fk-affix-button:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-affix-button-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
 .fk-affix-button svg {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-affix-button-icon, var(--fk-icon-md));
+  height: var(--fk-affix-button-icon, var(--fk-icon-md));
 }
 
 .fk-number-input__button {
@@ -414,27 +523,28 @@ button.fk-inline-rename:disabled {
 }
 
 .fk-number-input__button svg {
-  width: 13px;
-  height: 13px;
+  width: var(--fk-number-input-icon, var(--fk-icon-sm));
+  height: var(--fk-number-input-icon, var(--fk-icon-sm));
 }
 
 .fk-number-input__field {
   height: var(--fk-number-input-height);
-  padding: 0 var(--fk-space-2);
+  order: var(--fk-number-input-field-order, 0);
+  padding: 0 var(--fk-number-input-field-pad-x-md, var(--fk-space-2));
   background: transparent;
-  border-width: 0 1px;
-  border-color: var(--fk-border-control);
+  border-width: var(--fk-number-input-field-border-width, 0 var(--fk-input-border-width, var(--fk-border-width)));
+  border-color: var(--fk-number-input-divider, var(--fk-border-control));
   border-radius: 0;
 }
 
 .fk-number-input__field:hover,
 .fk-number-input__field:focus-within {
   background: transparent;
-  border-color: var(--fk-border-control);
+  border-color: var(--fk-number-input-divider, var(--fk-border-control));
 }
 
 .fk-number-input--sm .fk-number-input__field {
-  padding: 0 6px;
+  padding: 0 var(--fk-number-input-field-pad-x-sm, 6px);
 }
 
 .fk-number-input--disabled {
@@ -445,15 +555,15 @@ button.fk-inline-rename:disabled {
 
 .fk-input-composer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 34px;
+  grid-template-columns: minmax(0, 1fr) var(--fk-input-composer-h, var(--fk-control-h-lg));
   width: 100%;
   min-width: 0;
-  height: 34px;
+  height: var(--fk-input-composer-h, var(--fk-control-h-lg));
 }
 
 .fk-input-composer__field {
-  height: 34px;
-  border-radius: var(--fk-radius-sm) 0 0 var(--fk-radius-sm);
+  height: var(--fk-input-composer-h, var(--fk-control-h-lg));
+  border-radius: var(--fk-input-radius, var(--fk-field-radius, var(--fk-radius-sm))) 0 0 var(--fk-input-radius, var(--fk-field-radius, var(--fk-radius-sm)));
 }
 
 .fk-input-composer__field:hover,
@@ -464,17 +574,21 @@ button.fk-inline-rename:disabled {
 
 /* Adds a segmented surface + geometry on top of .fk-affix-button. */
 .fk-input-composer__button {
-  width: 34px;
-  height: 34px;
-  margin-left: -1px;
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: 0 var(--fk-radius-sm) var(--fk-radius-sm) 0;
+  width: var(--fk-input-composer-h, var(--fk-control-h-lg));
+  height: var(--fk-input-composer-h, var(--fk-control-h-lg));
+  margin-left: calc(-1 * var(--fk-input-border-width, var(--fk-border-width)));
+  background: var(--fk-input-bg, var(--fk-field-bg, var(--fk-bg-control)));
+  border: var(--fk-input-border-width, var(--fk-border-width)) solid var(--fk-input-border, var(--fk-field-border, var(--fk-border-control)));
+  border-radius: 0 var(--fk-input-radius, var(--fk-field-radius, var(--fk-radius-sm))) var(--fk-input-radius, var(--fk-field-radius, var(--fk-radius-sm))) 0;
 }
 
-.fk-input-composer:hover:not(.fk-input-composer--disabled) .fk-input-composer__button,
-.fk-input-composer:focus-within .fk-input-composer__button {
-  border-color: var(--fk-border-control-hover);
+.fk-input-composer:hover:not(.fk-input-composer--disabled) .fk-input-composer__button {
+  border-color: var(--fk-input-border-hover, var(--fk-field-border-hover, var(--fk-border-control-hover)));
+}
+
+.fk-input-composer:focus-within .fk-input-composer__button,
+.fk-input-composer:hover:focus-within .fk-input-composer__button {
+  border-color: var(--fk-input-border-focus, var(--fk-field-border-focus, var(--fk-border-control-hover)));
 }
 
 .fk-input-composer--disabled {

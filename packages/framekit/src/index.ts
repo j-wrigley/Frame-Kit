@@ -72,6 +72,15 @@ export {
 } from './components/sidebar';
 export { EasingGraph, type EasingCurve, type EasingGraphProps } from './components/easing-graph';
 export {
+  EasingGlyph,
+  EasingPicker,
+  EASING_PICKER_PRESETS,
+  easingPickerPreset,
+  type EasingPickerProps,
+  type EasingPickerValue,
+  type EasingPreset,
+} from './components/easing-picker';
+export {
   CameraPath,
   type CameraPathProps,
   type CameraPathWaypoint,
@@ -170,6 +179,14 @@ export {
   type KeyframeLaneRange,
   type KeyframeLaneVariant,
 } from './components/keyframe-lane';
+export {
+  BlockLane,
+  blockLaneRows,
+  type BlockLaneBlock,
+  type BlockLaneChange,
+  type BlockLaneEditPart,
+  type BlockLaneProps,
+} from './components/block-lane';
 export {
   createAudioPeakStore,
   createAudioWaveform,
@@ -274,6 +291,12 @@ export {
   type ComboboxProps,
   type ComboboxSize,
 } from './components/combobox';
+export {
+  TreeSelect,
+  type TreeSelectItem,
+  type TreeSelectProps,
+  type TreeSelectSize,
+} from './components/tree-select';
 export { FieldNote, type FieldNoteProps, type FieldNoteTone } from './components/field-note';
 export {
   Stepper,
@@ -353,6 +376,19 @@ export {
   resetFrameKitStyle,
   type FrameKitStyle,
 } from './style/framekit-style';
+
+// Designs — whole looks for the same components (Frame by default), and density.
+export {
+  FRAMEKIT_DESIGNS,
+  FRAMEKIT_DENSITIES,
+  applyFrameKitDesign,
+  getFrameKitDesign,
+  applyFrameKitDensity,
+  getFrameKitDensity,
+  resetFrameKitDesign,
+  type FrameKitDesign,
+  type FrameKitDensity,
+} from './style/framekit-design';
 
 // Color utilities — shared math behind the accent system and ColorPicker.
 export {

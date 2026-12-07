@@ -1,0 +1,849 @@
+/* ─────────────────────────────────────────────────────────────
+   Frame Kit — Studio design
+   A precise, pro-tool look in the spirit of today's design tools:
+   11px UI text in light weights, borderless filled fields that show a
+   hairline on hover and a blue ring on focus, light menus with a soft
+   layered shadow, one blue for action, selection and focus, and thin
+   line icons. Switch it on with <html data-design="studio">; density with
+   data-density="compact" (default, 24px controls) or "comfortable" (28px).
+
+   Only tokens change here. Components read them, so every component
+   follows. Light and dark each have a block; theme-independent values
+   (type, shape, size) sit in the plain block.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Shape, type and size: both themes ── */
+[data-design='studio'] {
+  /* Type: 11px is the workhorse; weights are lighter than Frame's. */
+  --fk-fs-0: 10px;
+  --fk-fs-1: 11px;
+  --fk-fs-2: 11px;
+  --fk-fs-3: 13px;
+  --fk-fs-4: 15px;
+  --fk-fs-5: 20px;
+  --fk-fs-6: 24px;
+  --fk-fs-7: 32px;
+
+  --fk-fw-regular: 450;
+  --fk-fw-medium: 550;
+  --fk-fw-semibold: 600;
+  --fk-fw-bold: 700;
+  --fk-fw-control: 450;
+  --fk-fw-strong: 550;
+
+  --fk-tracking-ui: 0.005em;
+  --fk-tracking-tight: -0.015em;
+
+  --fk-lh-tight: 1.25;
+  --fk-lh-snug: 1.3;
+  --fk-lh-normal: 1.45;
+  --fk-lh-relaxed: 1.5;
+
+  /* Shape: soft 5px controls, rounder floating surfaces. */
+  --fk-radius-xs: 3px;
+  --fk-radius-sm: 5px;
+  --fk-radius-md: 12px;
+  --fk-radius-lg: 13px;
+
+  /* Size: compact by default. */
+  --fk-control-h-xs: 16px;
+  --fk-control-h-sm: 20px;
+  --fk-control-h-md: 24px;
+  --fk-control-h-lg: 28px;
+
+  /* Icons: thin line glyphs. Each icon's 20-unit working area fills its
+     box, so these are glyph sizes; 1.25 units ≈ a 1px line at 16px. */
+  --fk-icon-xs: 11px;
+  --fk-icon-sm: 12px;
+  --fk-icon-md: 14px;
+  --fk-icon-lg: 16px;
+  --fk-icon-stroke: 1.25;
+
+  /* Labels speak in sentence case, not uppercase mono. */
+  --fk-label-font: var(--fk-font-sans);
+  --fk-label-size: var(--fk-fs-1);
+  --fk-label-weight: var(--fk-fw-regular);
+  --fk-label-tracking: var(--fk-tracking-ui);
+  --fk-label-transform: none;
+
+  /* Fields: filled, borderless at rest. */
+  --fk-field-radius: var(--fk-radius-sm);
+
+  /* Menus: light surfaces, roomy padding, rounded items. */
+  --fk-menu-radius: var(--fk-radius-md);
+  --fk-menu-pad: 8px;
+  --fk-menu-gap: 0px;
+  --fk-menu-item-h: 24px;
+  --fk-menu-item-h-lg: 24px;
+  --fk-menu-item-pad-x: 8px;
+  --fk-menu-item-radius: var(--fk-radius-sm);
+
+  /* Motion: quick and even. */
+  --fk-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --fk-duration-fast: 100ms;
+  --fk-duration: 150ms;
+
+  --fk-focus-outline: 2px solid var(--fk-accent);
+  --fk-focus-outline-offset: 1px;
+}
+
+[data-design='studio'][data-density='comfortable'] {
+  --fk-control-h-xs: 20px;
+  --fk-control-h-sm: 24px;
+  --fk-control-h-md: 28px;
+  --fk-control-h-lg: 32px;
+  --fk-menu-item-h: 28px;
+  --fk-menu-item-h-lg: 28px;
+}
+
+/* ── Colour: light ── */
+[data-design='studio']:not([data-theme='dark']) {
+  /* Neutral greys (no blue cast), every text step AA on every surface. */
+  --fk-gray-1: #ffffff;
+  --fk-gray-2: #fafafa;
+  --fk-gray-3: #f5f5f5;
+  --fk-gray-4: #f0f0f0;
+  --fk-gray-5: #ebebeb;
+  --fk-gray-6: #e6e6e6;
+  --fk-gray-7: #dbdbdb;
+  --fk-gray-8: #b3b3b3;
+  --fk-gray-9: #8c8c8c;
+  --fk-gray-10: #666666; /* tertiary text: ≥4.6:1 through #e6e6e6 */
+  --fk-gray-11: #5c5c5c;
+  --fk-gray-12: #1a1a1a;
+  --fk-text-primary-rgb: 26, 26, 26;
+  --fk-border-rgb: 230, 230, 230;
+
+  /* Panels and cards are white, like the app; filled fields (gray-3)
+     read against them. Canvas-like areas use gray-3 themselves. */
+  --fk-bg-app: var(--fk-gray-1);
+  --fk-bg-surface: var(--fk-gray-1);
+  --fk-bg-raised: #ffffff;
+  --fk-bg-control: var(--fk-gray-3);
+  --fk-bg-control-hover: var(--fk-gray-4);
+  --fk-bg-control-active: var(--fk-gray-6);
+  --fk-bg-overlay: rgba(0, 0, 0, 0.4);
+
+  --fk-border-subtle: var(--fk-gray-6);
+  --fk-border: var(--fk-gray-6);
+  --fk-border-strong: var(--fk-gray-7);
+  --fk-border-control: var(--fk-gray-6);
+  --fk-border-control-hover: var(--fk-gray-7);
+
+  --fk-field-bg: var(--fk-bg-control);
+  --fk-field-bg-hover: var(--fk-bg-raised);
+  --fk-field-bg-focus: var(--fk-bg-raised);
+  --fk-field-border: transparent;
+  --fk-field-border-hover: var(--fk-gray-6);
+  --fk-field-border-focus: var(--fk-accent);
+
+  --fk-menu-bg: var(--fk-bg-raised);
+  --fk-menu-border: var(--fk-gray-6);
+  --fk-menu-shadow: 0 0 1px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08),
+    0 12px 24px rgba(0, 0, 0, 0.08);
+  --fk-menu-text: var(--fk-text-primary);
+  --fk-menu-item-text: var(--fk-text-primary);
+  --fk-menu-item-bg-hover: var(--fk-gray-3);
+  --fk-menu-item-text-hover: var(--fk-text-primary);
+  --fk-menu-item-text-selected: var(--fk-accent-text);
+  --fk-menu-separator: var(--fk-gray-6);
+
+  /* Layered, crisp elevation with a half-pixel edge ring. */
+  --fk-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0.5px rgba(0, 0, 0, 0.3);
+  --fk-shadow-md: 0 1px 3px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.1),
+    0 0 0.5px rgba(0, 0, 0, 0.18);
+  --fk-shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.15), 0 10px 16px rgba(0, 0, 0, 0.12),
+    0 0 0.5px rgba(0, 0, 0, 0.12);
+
+  --fk-scrollbar-thumb: var(--fk-gray-7);
+  --fk-scrollbar-thumb-hover: var(--fk-gray-8);
+}
+
+/* Studio's own blue, unless an accent preset or custom accent is chosen. */
+[data-design='studio']:not([data-theme='dark']):not([data-accent]) {
+  --fk-accent: #0b6fdc; /* 4.9:1 with white text */
+  --fk-accent-hover: #0a64c8;
+  --fk-accent-active: #0959b3;
+  --fk-accent-subtle: #e5f1ff;
+  --fk-accent-muted: #b8d8ff;
+  --fk-accent-text: #0966c4; /* 5.7:1 on white, 5.2:1 on #f5f5f5, 4.95:1 on the subtle tint */
+  --fk-text-on-accent: #ffffff;
+  --fk-accent-rgb: 11, 111, 220;
+}
+
+/* ── Colour: dark ── */
+[data-design='studio'][data-theme='dark'] {
+  --fk-gray-1: #1e1e1e;
+  --fk-gray-2: #252525;
+  --fk-gray-3: #2c2c2c;
+  --fk-gray-4: #333333;
+  --fk-gray-5: #383838;
+  --fk-gray-6: #444444;
+  --fk-gray-7: #4d4d4d;
+  --fk-gray-8: #666666;
+  --fk-gray-9: #8c8c8c;
+  --fk-gray-10: #a6a6a6; /* tertiary text: ≥4.8:1 through #383838 */
+  --fk-gray-11: #c2c2c2;
+  --fk-gray-12: #f2f2f2;
+  --fk-text-primary-rgb: 242, 242, 242;
+  --fk-border-rgb: 68, 68, 68;
+
+  /* Panels, cards and menus share the #2c2c2c panel tone (shadow and
+     hairline set floating ones apart); fields fill a step lighter. */
+  --fk-bg-app: var(--fk-gray-3);
+  --fk-bg-surface: var(--fk-gray-1);
+  --fk-bg-raised: var(--fk-gray-3);
+  --fk-bg-control: var(--fk-gray-5);
+  --fk-bg-control-hover: var(--fk-gray-6);
+  --fk-bg-control-active: var(--fk-gray-7);
+  --fk-bg-overlay: rgba(0, 0, 0, 0.6);
+
+  --fk-border-subtle: var(--fk-gray-6);
+  --fk-border: var(--fk-gray-6);
+  --fk-border-strong: var(--fk-gray-7);
+  --fk-border-control: var(--fk-gray-6);
+  --fk-border-control-hover: var(--fk-gray-7);
+
+  --fk-field-bg: var(--fk-bg-control);
+  --fk-field-bg-hover: var(--fk-bg-raised);
+  --fk-field-bg-focus: var(--fk-bg-app);
+  --fk-field-border: transparent;
+  --fk-field-border-hover: var(--fk-gray-6);
+  --fk-field-border-focus: var(--fk-accent);
+
+  --fk-menu-bg: var(--fk-bg-raised);
+  --fk-menu-border: var(--fk-gray-6);
+  --fk-menu-shadow: 0 0 1px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3),
+    0 12px 24px rgba(0, 0, 0, 0.3);
+  --fk-menu-text: var(--fk-text-primary);
+  --fk-menu-item-text: var(--fk-text-primary);
+  --fk-menu-item-bg-hover: var(--fk-gray-6);
+  --fk-menu-item-text-hover: var(--fk-text-primary);
+  --fk-menu-item-text-selected: var(--fk-accent-text);
+  --fk-menu-separator: var(--fk-gray-6);
+
+  --fk-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0.5px rgba(0, 0, 0, 0.6);
+  --fk-shadow-md: 0 1px 3px rgba(0, 0, 0, 0.3), 0 3px 8px rgba(0, 0, 0, 0.35),
+    0 0 0.5px rgba(0, 0, 0, 0.5);
+  --fk-shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.4), 0 10px 16px rgba(0, 0, 0, 0.4),
+    0 0 0.5px rgba(0, 0, 0, 0.5);
+
+  --fk-scrollbar-thumb: var(--fk-gray-7);
+  --fk-scrollbar-thumb-hover: var(--fk-gray-8);
+}
+
+[data-design='studio'][data-theme='dark']:not([data-accent]) {
+  --fk-accent: #1170d6; /* 4.9:1 with white text */
+  --fk-accent-hover: #0f66c4;
+  --fk-accent-active: #0d5cb0;
+  --fk-accent-subtle: #263449;
+  --fk-accent-muted: #34507a;
+  --fk-accent-text: #5aaef5; /* 5.9:1 on #2c2c2c */
+  --fk-text-on-accent: #ffffff;
+  --fk-accent-rgb: 17, 112, 214;
+}
+
+/* ── The transparent surface style on top of Studio ──
+   Studio's colour blocks outrank surface-styles.css, so the transparent
+   treatment is restated here at a higher specificity. Keep in step with
+   surface-styles.css. */
+[data-design='studio'][data-style='transparent'] {
+  --fk-bg-surface: rgba(255, 255, 255, 0.32);
+  --fk-bg-raised: rgba(255, 255, 255, 0.48);
+  --fk-bg-control: rgba(var(--fk-text-primary-rgb), 0.05);
+  --fk-bg-control-hover: rgba(var(--fk-text-primary-rgb), 0.09);
+  --fk-bg-control-active: rgba(var(--fk-text-primary-rgb), 0.13);
+  --fk-border-subtle: rgba(var(--fk-text-primary-rgb), 0.11);
+  --fk-border: rgba(var(--fk-text-primary-rgb), 0.17);
+  --fk-border-strong: rgba(var(--fk-text-primary-rgb), 0.24);
+  --fk-border-control: rgba(var(--fk-text-primary-rgb), 0.1);
+  --fk-border-control-hover: rgba(var(--fk-accent-rgb), 0.32);
+  --fk-surface-backdrop-filter: blur(12px) saturate(1.24);
+  --fk-control-backdrop-filter: blur(6px) saturate(1.16);
+}
+
+[data-design='studio'][data-theme='dark'][data-style='transparent'] {
+  --fk-bg-surface: rgba(30, 30, 30, 0.38);
+  --fk-bg-raised: rgba(44, 44, 44, 0.52);
+}
+
+/* ── Icons: Studio's own drawings ──
+   An icon that has a Studio drawing carries it as a hidden nested svg
+   (see createIcon). Here Studio hides Frame's drawing and shows its own;
+   icons without one keep Frame's drawing. */
+[data-design='studio'] svg[data-fk-icon='studio'] > :not(.fk-icon-studio) {
+  display: none;
+}
+
+[data-design='studio'] svg[data-fk-icon='studio'] > .fk-icon-studio {
+  display: inline !important;
+  overflow: visible;
+}
+
+.fk-icon-studio--stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--fk-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fk-icon-studio--fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Components in Studio
+   Studio's own treatment of each component, measured against the pro
+   design tools it follows: plain rows instead of boxed ones, values in the
+   sans face with tabular figures, pill tabs, outlined secondary buttons,
+   hairline section rules. Only component tokens change here.
+   ═════════════════════════════════════════════════════════════ */
+
+[data-design='studio'] {
+  /* Values and readouts: the UI face with even-width figures, not mono. */
+  font-variant-numeric: tabular-nums;
+
+  /* ── Tag / micro-label voice: neutral, never blue ── */
+  --fk-tag-line-height: var(--fk-lh-tight);
+  --fk-tag-text-accent: var(--fk-text-secondary);
+
+  /* ── Button: 24px, light 450 labels, no press shrink ── */
+  --fk-button-pad-x-sm: 6px;
+  --fk-button-pad-x-md: 8px;
+  --fk-button-pad-x-lg: 12px;
+  --fk-button-gap-sm: 4px;
+  --fk-button-gap-md: 4px;
+  --fk-button-font-size-sm: var(--fk-fs-1);
+  --fk-button-font-size-md: var(--fk-fs-1);
+  --fk-button-press-scale: 1;
+  /* Secondary: transparent with a hairline, the quiet default action. */
+  --fk-button-secondary-bg: transparent;
+  --fk-button-secondary-bg-hover: var(--fk-bg-control);
+  --fk-button-secondary-bg-active: var(--fk-bg-control-hover);
+  --fk-button-secondary-border: var(--fk-border);
+  --fk-button-secondary-border-hover: var(--fk-border-strong);
+  --fk-button-ghost-text: var(--fk-text-primary);
+  --fk-button-ghost-bg-hover: var(--fk-bg-control);
+  --fk-button-ghost-bg-active: var(--fk-bg-control-hover);
+  --fk-button-bg-disabled: transparent;
+  --fk-button-border-disabled: var(--fk-border-subtle);
+
+  /* ── Fields: values in the UI face; units and prefixes muted ── */
+  --fk-input-pad-x-sm: 8px;
+  --fk-input-pad-x-md: 8px;
+  --fk-input-gap-sm: 6px;
+  --fk-input-gap-md: 6px;
+  --fk-input-font-family-mono: var(--fk-font-sans);
+  --fk-input-font-size-sm: var(--fk-fs-1);
+  --fk-input-font-size-md: var(--fk-fs-1);
+  --fk-search-field-icon-text-focus: var(--fk-text-primary);
+  --fk-affix-button-text-hover: var(--fk-text-primary);
+  --fk-number-input-divider: var(--fk-bg-app);
+  --fk-inline-rename-value-size: var(--fk-fs-1);
+  --fk-inline-rename-border-editing: var(--fk-accent);
+  --fk-textarea-font-size: var(--fk-fs-1);
+  --fk-textarea-font-size-mono: var(--fk-fs-1);
+
+  --fk-stepper-font-family: var(--fk-font-sans);
+  --fk-stepper-font-size-sm: var(--fk-fs-1);
+  --fk-stepper-font-size-md: var(--fk-fs-1);
+  --fk-stepper-font-size-lg: var(--fk-fs-1);
+  --fk-stepper-weight: var(--fk-fw-regular);
+  --fk-stepper-button-text-hover: var(--fk-text-primary);
+  --fk-stepper-suffix-text: var(--fk-text-tertiary);
+
+  /* ── Chip: soft fill, no outline ── */
+  --fk-chip-h-sm: 18px;
+  --fk-chip-h-md: 20px;
+  --fk-chip-radius: var(--fk-radius-sm);
+  --fk-chip-font-mono: var(--fk-font-sans);
+  --fk-chip-size: var(--fk-fs-1);
+  --fk-chip-weight: var(--fk-fw-regular);
+  --fk-chip-border: transparent;
+  --fk-chip-border-hover: transparent;
+
+  /* ── Tabs: pill tabs, the selected one filled ── */
+  --fk-tabs-h: var(--fk-control-h-md);
+  --fk-tabs-h-sm: var(--fk-control-h-sm);
+  --fk-tabs-pad-x: 8px;
+  --fk-tabs-pad-x-sm: 8px;
+  --fk-tabs-gap: 4px;
+  --fk-tabs-tab-weight: var(--fk-fw-regular);
+  --fk-tabs-tab-text: var(--fk-text-tertiary);
+  --fk-tabs-tab-text-hover: var(--fk-text-primary);
+  --fk-tabs-tab-bg-hover: transparent;
+  --fk-tabs-meta-font: var(--fk-font-sans);
+  --fk-tabs-meta-text-selected: var(--fk-text-secondary);
+  --fk-tabs-underline-indicator-width: 2px;
+  --fk-tabs-contained-shadow-selected: none;
+  --fk-tabs-underline-indicator: var(--fk-text-primary);
+  --fk-tabs-underline-text-selected: var(--fk-text-primary);
+  --fk-tabs-contained-pad: 0px;
+  --fk-tabs-contained-bg: transparent;
+  --fk-tabs-contained-border: transparent;
+  --fk-tabs-contained-tab-radius: var(--fk-radius-sm);
+  --fk-tabs-contained-bg-selected: var(--fk-bg-control);
+  --fk-tabs-soft-text-selected: var(--fk-text-primary);
+  --fk-tabs-soft-bg-selected: var(--fk-bg-control);
+
+  /* ── Segmented switch: grey track, white raised thumb ── */
+  --fk-segmented-h: var(--fk-control-h-md);
+  --fk-segmented-option-h: calc(var(--fk-control-h-md) - 4px);
+  --fk-segmented-option-h-sm: calc(var(--fk-control-h-sm) - 4px);
+  --fk-segmented-border: transparent;
+  --fk-segmented-radius: var(--fk-radius-sm);
+  --fk-segmented-thumb-radius: 4px;
+  --fk-segmented-option-radius: 4px;
+  --fk-segmented-option-text-selected: var(--fk-text-primary);
+  --fk-segmented-option-bg-hover: transparent;
+  --fk-segmented-option-text-hover: var(--fk-text-primary);
+
+  /* ── Toggle: a slimmer switch; rows are plain lines, not boxes ── */
+  --fk-toggle-w: 24px;
+  --fk-toggle-h: 14px;
+  --fk-toggle-thumb-size: 10px;
+  --fk-toggle-thumb-travel: 10px;
+  --fk-toggle-thumb-bg: #ffffff;
+  --fk-toggle-track-bg: var(--fk-gray-7);
+  --fk-toggle-track-border: transparent;
+  --fk-toggle-track-border-hover: transparent;
+  --fk-toggle-on-text: var(--fk-text-primary);
+  --fk-toggle-row-min-h: 32px;
+  --fk-toggle-row-pad-y: 4px;
+  --fk-toggle-row-pad-x: 0px;
+  --fk-toggle-row-bg: transparent;
+  --fk-toggle-row-bg-hover: transparent;
+  --fk-toggle-row-border: transparent;
+  --fk-toggle-row-border-hover: transparent;
+  --fk-toggle-row-label-weight: var(--fk-fw-regular);
+  --fk-toggle-row-compact-min-h: 24px;
+  --fk-toggle-row-compact-pad-x: 0px;
+  --fk-toggle-row-compact-bg-hover: transparent;
+  --fk-toggle-row-border-disabled: transparent;
+
+  /* ── Checkbox and radio: plain rows, 12px boxes ── */
+  --fk-checkbox-on-text: var(--fk-text-primary);
+  --fk-checkbox-box-size: 12px;
+  --fk-checkbox-mark-size: 10px;
+  --fk-checkbox-box-radius: 3px;
+  --fk-checkbox-box-bg: var(--fk-bg-app);
+  --fk-checkbox-box-border: var(--fk-gray-8);
+  --fk-checkbox-row-min-h: 28px;
+  --fk-checkbox-row-pad-y: 4px;
+  --fk-checkbox-row-pad-x: 0px;
+  --fk-checkbox-row-bg: transparent;
+  --fk-checkbox-row-border: transparent;
+  --fk-checkbox-row-bg-hover: transparent;
+  --fk-checkbox-row-border-hover: transparent;
+  --fk-checkbox-inline-bg: transparent;
+  --fk-checkbox-inline-border: transparent;
+  --fk-checkbox-inline-bg-hover: transparent;
+  --fk-checkbox-inline-border-on: transparent;
+  --fk-checkbox-inline-pad-start: 0px;
+  --fk-checkbox-border-disabled: transparent;
+  --fk-choice-label-weight: var(--fk-fw-regular);
+  --fk-radio-min-h: 28px;
+  --fk-radio-pad-x: 0px;
+  --fk-radio-text: var(--fk-text-primary);
+  --fk-radio-bg-hover: transparent;
+  --fk-radio-dot-border: var(--fk-gray-8);
+  --fk-radio-label-text-on: var(--fk-text-primary);
+  --fk-radio-group-bg: transparent;
+  --fk-radio-group-border: transparent;
+  --fk-radio-group-pad: 0px;
+
+  /* ── Layer rows: 32px, quiet hover, soft-blue selection ── */
+  --fk-layer-row-min-h: 32px;
+  --fk-layer-row-primary-min-h: 32px;
+  --fk-layer-row-primary-pad-start: 8px;
+  --fk-layer-row-primary-gap: 8px;
+  --fk-layer-row-radius: var(--fk-radius-sm);
+  --fk-layer-row-primary-radius: var(--fk-radius-sm);
+  --fk-layer-row-border-hover: transparent;
+  --fk-layer-row-bg-hover: var(--fk-bg-control);
+  --fk-layer-row-bg-selected: var(--fk-accent-subtle);
+  --fk-layer-row-text-selected: var(--fk-text-primary);
+  --fk-layer-row-icon-size: 16px;
+  --fk-layer-row-label-size: var(--fk-fs-1);
+  --fk-layer-row-label-weight: var(--fk-fw-regular);
+  --fk-layer-row-meta-font: var(--fk-font-sans);
+  --fk-layer-row-meta-size: var(--fk-fs-1);
+  --fk-layer-row-meta-weight: var(--fk-fw-regular);
+  --fk-layer-row-meta-tracking: var(--fk-tracking-ui);
+  --fk-layer-row-meta-transform: none;
+  --fk-layer-row-action-size: 24px;
+  --fk-layer-row-action-radius: var(--fk-radius-sm);
+  --fk-layer-row-action-bg-hover: var(--fk-bg-control-hover);
+  --fk-layer-row-action-border-hover: transparent;
+
+  /* ── Row actions ── */
+  --fk-row-info-radius: 4px;
+  --fk-row-add-radius: 4px;
+  --fk-row-add-text-open: var(--fk-text-primary);
+
+  /* ── Dropdown trigger and disclosure ── */
+  --fk-dropdown-trigger-pad-start: 8px;
+  --fk-dropdown-trigger-pad-end: 4px;
+  --fk-dropdown-trigger-bg-hover: var(--fk-bg-raised);
+  --fk-dropdown-chevron-color-open: var(--fk-text-primary);
+  --fk-dropdown-label-weight: var(--fk-fw-regular);
+  --fk-dropdown-option-pad-y: 4px;
+  --fk-disclosure-bg: transparent;
+  --fk-disclosure-border: transparent;
+  --fk-disclosure-trigger-h: 32px;
+  --fk-disclosure-trigger-pad-x: 0px;
+  --fk-disclosure-trigger-bg-hover: transparent;
+  --fk-disclosure-content-bg: transparent;
+  --fk-disclosure-content-pad: 0px;
+  --fk-disclosure-plain-label-size: var(--fk-fs-1);
+  --fk-disclosure-plain-label-weight: var(--fk-fw-strong, var(--fk-fw-semibold));
+  --fk-disclosure-plain-trigger-bg-hover: transparent;
+  --fk-disclosure-soft-bg: var(--fk-bg-control);
+  --fk-disclosure-soft-radius: var(--fk-radius-sm);
+
+  /* ── Tooltips: dark, compact, like the tools' own ── */
+  --fk-tooltip-bg: #1e1e1e;
+  --fk-tooltip-text: #ffffff;
+  --fk-tooltip-border: transparent;
+  --fk-tooltip-radius: var(--fk-radius-sm);
+  --fk-tooltip-pad-y: 4px;
+  --fk-tooltip-pad-x: 8px;
+  --fk-tooltip-size: var(--fk-fs-1);
+  --fk-hover-card-radius: var(--fk-radius-md);
+  --fk-hover-card-size: var(--fk-fs-1);
+
+  /* ── Sidebar panels: flush sections divided by hairlines ── */
+  --fk-sidebar-radius: var(--fk-radius-md);
+  --fk-sidebar-header-pad: 16px;
+  --fk-sidebar-title-size: var(--fk-fs-3);
+  --fk-sidebar-title-weight: var(--fk-fw-strong, var(--fk-fw-semibold));
+  --fk-sidebar-description-size: var(--fk-fs-1);
+  --fk-sidebar-section-pad: 16px;
+  --fk-sidebar-section-gap: 8px;
+  --fk-sidebar-section-content-gap: 8px;
+  --fk-sidebar-handle-text-active: var(--fk-text-primary);
+  --fk-sidebar-handle-bg-active: var(--fk-bg-control);
+}
+
+[data-design='studio'][data-density='comfortable'] {
+  --fk-toggle-row-min-h: 36px;
+  --fk-checkbox-row-min-h: 32px;
+  --fk-radio-min-h: 32px;
+  --fk-layer-row-min-h: 36px;
+  --fk-layer-row-primary-min-h: 36px;
+  --fk-layer-row-action-size: 28px;
+  --fk-disclosure-trigger-h: 36px;
+  --fk-chip-h-md: 24px;
+}
+
+/* ── Graphs, scopes and readouts: borderless soft wells ── */
+[data-design='studio'] {
+  --fk-camera-path-surface-border: transparent;
+  --fk-easing-graph-surface-border: transparent;
+  --fk-envelope-editor-surface-border: transparent;
+  --fk-focus-crop-surface-border: transparent;
+  --fk-histogram-scope-surface-border: transparent;
+  --fk-histogram-scope-axis-weight: var(--fk-fw-regular);
+  --fk-loop-composer-surface-border: transparent;
+  --fk-modulation-strip-surface-border: transparent;
+  --fk-orbit-dial-surface-border: transparent;
+  --fk-orbit-dial-readout-border: transparent;
+  --fk-perspective-grid-surface-border: transparent;
+  --fk-spring-response-surface-border: transparent;
+  --fk-tone-curve-surface-border: transparent;
+  --fk-value-graph-surface-border: transparent;
+  --fk-ruler-readout-border: transparent;
+  --fk-scrubber-meter-track-border: transparent;
+  --fk-color-balance-wheel-border: transparent;
+  --fk-node-canvas-border: transparent;
+  --fk-node-canvas-node-shadow: var(--fk-shadow-sm);
+  --fk-node-canvas-node-shadow-active: var(--fk-shadow-md);
+}
+
+/* ── Values and readouts: the UI face, even figures, regular weight ──
+   Frame sets values in its mono face; Studio keeps them in Inter with
+   tabular figures, like the tools it follows. Code stays mono. */
+[data-design='studio'] {
+  --fk-camera-path-label-font: var(--fk-font-sans);
+  --fk-combobox-input-font-mono: var(--fk-font-sans);
+  --fk-drag-value-value-font: var(--fk-font-sans);
+  --fk-drag-value-value-weight: var(--fk-fw-regular);
+  --fk-gradient-editor-meta-font: var(--fk-font-sans);
+  --fk-keyframe-lane-tick-font: var(--fk-font-sans);
+  --fk-loop-composer-field-value-font: var(--fk-font-sans);
+  --fk-modulation-strip-axis-font: var(--fk-font-sans);
+  --fk-node-row-meta-font: var(--fk-font-sans);
+  --fk-ruler-readout-value-font: var(--fk-font-sans);
+  --fk-ruler-readout-value-weight: var(--fk-fw-regular);
+  --fk-scrubber-value-font: var(--fk-font-sans);
+  --fk-scrubber-value-weight: var(--fk-fw-regular);
+  --fk-slider-value-font: var(--fk-font-sans);
+  --fk-slider-value-weight: var(--fk-fw-regular);
+  --fk-slider-value-color: var(--fk-text-secondary);
+  --fk-tone-curve-axis-font: var(--fk-font-sans);
+  --fk-video-timeline-mono: var(--fk-font-sans);
+  --fk-color-balance-value-weight: var(--fk-fw-regular);
+  --fk-orbit-dial-readout-label-tracking: var(--fk-tracking-ui);
+  --fk-orbit-dial-readout-label-weight: var(--fk-fw-regular);
+  --fk-orbit-dial-readout-value-weight: var(--fk-fw-regular);
+  --fk-perspective-grid-value-weight: var(--fk-fw-regular);
+  --fk-spring-response-value-weight: var(--fk-fw-regular);
+
+  /* Slider: a white thumb with a soft edge, like a physical knob. */
+  --fk-slider-thumb-bg: #ffffff;
+  --fk-slider-thumb-border: var(--fk-gray-7);
+  --fk-slider-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Inspector section titles: the one place a label speaks up. */
+[data-design='studio'] .fk-sidebar__section-header > .fk-tag {
+  color: var(--fk-text-primary);
+  font-weight: var(--fk-fw-strong, var(--fk-fw-semibold));
+}
+
+/* ── Toolbar: a rounded bar; the active tool is solid blue ── */
+[data-design='studio'] {
+  --fk-toolbar-radius: 9px;
+  --fk-toolbar-pad-md: 4px;
+  --fk-toolbar-pad-lg: 6px;
+  --fk-toolbar-border: var(--fk-border-subtle);
+  --fk-toolbar-button-bg-pressed: var(--fk-accent);
+  --fk-toolbar-button-text-pressed: var(--fk-text-on-accent);
+  --fk-toolbar-button-shadow-pressed: none;
+  --fk-toolbar-ghost-button-bg-pressed: var(--fk-accent);
+  --fk-toolbar-button-icon-lg: 18px;
+  --fk-toolbar-flyout-radius: var(--fk-radius-md);
+}
+
+/* ── Colour fields: hex in the UI face at regular weight ── */
+[data-design='studio'] {
+  --fk-color-input-font-weight: var(--fk-fw-regular);
+  --fk-color-input-tracking: var(--fk-tracking-ui);
+  --fk-color-input-swatch-size: 14px;
+}
+
+/* ── Context menu: regular-weight items, 11px shortcuts, even rules ── */
+[data-design='studio'] {
+  --fk-context-menu-item-weight: var(--fk-fw-regular);
+  --fk-context-menu-shortcut-size: var(--fk-fs-1);
+  --fk-context-menu-shortcut-weight: var(--fk-fw-regular);
+  --fk-context-menu-separator-margin-y: 4px;
+  --fk-context-menu-separator-margin-x: 0px;
+  --fk-context-menu-icon-size: var(--fk-icon-md);
+}
+
+/* ── Node canvas: plain cards, no kind stripe, a dot grid ── */
+[data-design='studio'] {
+  --fk-node-canvas-stripe-width: 0px;
+  --fk-node-canvas-node-radius: var(--fk-radius-md);
+  --fk-node-canvas-node-border: var(--fk-border-subtle);
+  --fk-node-canvas-node-border-hover: var(--fk-border-strong);
+  --fk-node-canvas-header-bg: transparent;
+  --fk-node-canvas-kind-size: var(--fk-fs-0);
+  --fk-node-canvas-radius: var(--fk-radius-md);
+  --fk-node-canvas-border: transparent;
+}
+
+/* ── Accessibility tuning (audit 2026-11-25) ──
+   Non-text indicators reach 3:1 against what surrounds them. */
+[data-design='studio']:not([data-theme='dark']) {
+  --fk-toggle-track-bg: var(--fk-gray-9); /* off track 3.4:1 on white */
+  --fk-checkbox-box-border: var(--fk-gray-9); /* 3.4:1 on white */
+  --fk-radio-dot-border: var(--fk-gray-9);
+}
+
+[data-design='studio'][data-theme='dark'] {
+  /* The dark blue fill is too deep for a ring on #2c2c2c panels: rings and
+     focus borders use the lighter accent text (4.1–5.9:1). */
+  --fk-focus-outline: 2px solid var(--fk-accent-text);
+  --fk-field-border-focus: var(--fk-accent-text);
+  --fk-checkbox-box-border: #7a7a7a; /* 3.9:1 on #1e1e1e */
+  --fk-radio-dot-border: #7a7a7a;
+  --fk-layer-row-action-danger-outline: #ef5a63;
+}
+
+[data-design='studio'][data-theme='dark']:not([data-accent]) {
+  --fk-toggle-on-bg: #3d8fe8; /* on track 3.5:1 on #383838, white thumb 3.3:1 */
+}
+
+/* ── Review fixes (2026-11-25) ── */
+[data-design='studio'] {
+  /* Hover reads on every control. */
+  --fk-toggle-track-border-hover: var(--fk-gray-8);
+  --fk-chip-border-hover: var(--fk-border);
+
+  /* No hairline box at rest: fills only, hairline on hover. */
+  --fk-drag-value-border: transparent;
+  --fk-drag-value-border-hover: var(--fk-field-border-hover, var(--fk-border-control-hover));
+  --fk-scrubber-border: transparent;
+  --fk-scrubber-border-hover: var(--fk-field-border-hover, var(--fk-border-control-hover));
+  --fk-loop-composer-mode-border: transparent;
+  --fk-loop-composer-switch-border: transparent;
+  --fk-direction-pad-border: transparent;
+  --fk-gradient-editor-workspace-border: transparent;
+  --fk-gradient-editor-workspace-shadow: none;
+  --fk-gradient-editor-track-border: transparent;
+
+  /* Heights follow the density ladder. */
+  --fk-scrubber-h-md: var(--fk-control-h-lg);
+  --fk-ruler-slider-h-md: var(--fk-control-h-lg);
+  --fk-gradient-editor-toolbar-h: var(--fk-control-h-lg);
+  --fk-disclosure-plain-trigger-h: var(--fk-disclosure-trigger-h, 36px);
+  --fk-disclosure-soft-trigger-h: var(--fk-disclosure-trigger-h, 36px);
+  --fk-loop-composer-button-h: calc(var(--fk-control-h-md) - 4px);
+  --fk-direction-pad-cell-md: var(--fk-control-h-lg);
+  --fk-video-timeline-tools-h: var(--fk-control-h-lg);
+  --fk-video-timeline-button-size: var(--fk-control-h-md);
+
+  /* Rounder corners only on floating surfaces. */
+  --fk-block-lane-radius: var(--fk-radius-sm);
+  --fk-direction-pad-radius: var(--fk-radius-sm);
+  --fk-drop-zone-radius: 8px;
+
+  /* Newer components. */
+  --fk-easing-picker-bg: var(--fk-bg-control);
+  --fk-easing-picker-border: transparent;
+  --fk-easing-picker-border-hover: var(--fk-field-border-hover, var(--fk-border-control-hover));
+  --fk-block-lane-shadow-dragging: var(--fk-shadow-md);
+  --fk-block-lane-ramp-handle-shadow: var(--fk-shadow-sm);
+}
+
+[data-design='studio'][data-density='comfortable'] {
+  --fk-chip-h-sm: 20px;
+}
+
+[data-design='studio'][data-theme='dark'] {
+  /* The thumb sits a step above the track, not below it. */
+  --fk-segmented-thumb-bg: var(--fk-gray-6);
+}
+
+/* Hover sharpens unchecked boxes; the segmented thumb is raised; compact
+   toolbars keep 24px buttons (Studio's icon-button floor). */
+[data-design='studio'] {
+  --fk-checkbox-box-border-hover: var(--fk-text-tertiary);
+  --fk-radio-dot-border-hover: var(--fk-text-tertiary);
+  --fk-segmented-thumb-shadow: var(--fk-shadow-sm);
+}
+
+[data-design='studio'] .fk-toolbar:not(.fk-toolbar--large) .fk-button {
+  --fk-button-height: var(--fk-control-h-md);
+}
+
+/* ── TreeSelect: rows follow Studio's menus; light weights ── */
+[data-design='studio'] {
+  --fk-tree-select-row-weight: var(--fk-fw-regular);
+  --fk-tree-select-search-weight: var(--fk-fw-regular);
+  --fk-tree-select-search-h: var(--fk-control-h-lg);
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Fidelity pass (2026-12-05)
+   Measured again against both tools' live code, light and dark:
+   menus highlight in solid blue, values sit left beside their
+   prefix, steppers keep their buttons at the end of the field,
+   layer rows are 24px, inspector sections read 8/16/12.
+   ═════════════════════════════════════════════════════════════ */
+[data-design='studio'] {
+  /* Menus: the pointer or keyboard position is solid blue with white text
+     (both tools); the current value keeps a quiet fill and blue text. */
+  --fk-menu-item-bg-active: var(--fk-accent);
+  --fk-menu-item-text-active: var(--fk-text-on-accent);
+  --fk-menu-item-text-muted-active: rgba(255, 255, 255, 0.78);
+  --fk-context-menu-separator-margin-y: 8px;
+
+  /* Fields: the value starts right after its prefix, never pushed right. */
+  --fk-input-value-align: start;
+
+  /* Stepper: value first, then its unit, then − and + at the end. */
+  --fk-stepper-columns: minmax(0, 1fr) auto auto auto;
+  --fk-stepper-value-column: 1;
+  --fk-stepper-suffix-column: 2;
+  --fk-stepper-decrement-column: 3;
+  --fk-stepper-increment-column: 4;
+  --fk-stepper-value-align: start;
+  --fk-stepper-value-pad-x: 8px;
+  --fk-stepper-suffix-pad-right: 2px;
+  --fk-stepper-flip-justify: start;
+  --fk-stepper-flip-pad-x: 8px;
+
+  /* Tabs: the selected one speaks up in the strong weight. */
+  --fk-tabs-tab-weight-selected: var(--fk-fw-strong);
+  --fk-tabs-tab-text: var(--fk-text-secondary);
+
+  /* Layer rows: one control high, like the tools' layer lists. */
+  --fk-layer-row-min-h: var(--fk-control-h-md);
+
+  /* Inspector sections: a 32px title line, rows 8 apart, 12 below. */
+  --fk-sidebar-section-pad: 8px 16px 12px;
+  --fk-sidebar-section-pad-compact: 4px 12px 8px;
+  --fk-sidebar-section-gap: 8px;
+  --fk-sidebar-section-gap-compact: 8px;
+  --fk-sidebar-section-content-gap: 8px;
+  --fk-sidebar-section-content-gap-compact: 8px;
+  --fk-sidebar-section-header-min-h: var(--fk-control-h-md);
+}
+
+/* Dark: menus, tooltips and popovers sit a step darker than the panels,
+   edged by a half-pixel inner light, as in the tools' dark themes. */
+[data-design='studio'][data-theme='dark'] {
+  --fk-menu-bg: var(--fk-gray-1);
+  --fk-menu-border: transparent;
+  --fk-menu-separator: var(--fk-gray-5);
+  --fk-menu-item-bg-hover: var(--fk-gray-3);
+  --fk-menu-shadow: 0 2px 5px rgba(0, 0, 0, 0.35), 0 10px 16px rgba(0, 0, 0, 0.35),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.08), inset 0 0 0.5px rgba(255, 255, 255, 0.35);
+
+  --fk-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0.5px rgba(0, 0, 0, 0.5),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.3), inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
+  --fk-shadow-md: 0 1px 3px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.3), inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --fk-shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.35), 0 10px 16px rgba(0, 0, 0, 0.35),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.35), inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --fk-tooltip-shadow: 0 5px 12px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.5),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.08), inset 0 0 0.5px rgba(255, 255, 255, 0.3);
+}
+
+/* Selected layers: the tools' soft blue-grey in dark. */
+[data-design='studio'][data-theme='dark']:not([data-accent]) {
+  --fk-layer-row-bg-selected: #394360;
+}
+
+[data-design='studio'][data-density='comfortable'] {
+  --fk-layer-row-min-h: var(--fk-control-h-md);
+  --fk-video-timeline-track-button-size: var(--fk-control-h-sm); /* 24, the comfortable icon-button size */
+}
+
+/* Re-check findings (2026-12-05): states that read too faintly. */
+[data-design='studio']:not([data-theme='dark']) {
+  --fk-toggle-track-border-hover: var(--fk-gray-10); /* darkens the #8c8c8c track */
+  --fk-easing-picker-bg: var(--fk-gray-4); /* reads on white panels */
+}
+
+[data-design='studio'][data-theme='dark'] {
+  --fk-ruler-slider-thumb-border: var(--fk-accent-text); /* 7:1 on #1e1e1e */
+}
+
+[data-design='studio'] {
+  --fk-spring-response-unit-transform: none;
+}
+
+/* Collapsible inspector sections title in the strong weight, as the
+   tools' section headers do. */
+[data-design='studio'] {
+  --fk-disclosure-label-weight: var(--fk-fw-strong);
+}
+
+/* Floating tool bars round like the tools' own (12px). */
+[data-design='studio'] {
+  --fk-toolbar-radius: var(--fk-radius-md);
+}
+
+/* Number inputs follow the Studio stepper (Arqe): the value first, then the
+   − and + cells together at the end, with no dividers. */
+[data-design='studio'] {
+  --fk-number-input-columns: minmax(0, 1fr) auto auto;
+  --fk-number-input-field-order: -1;
+  --fk-number-input-field-border-width: 0;
+}

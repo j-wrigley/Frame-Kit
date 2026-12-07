@@ -11,8 +11,8 @@ Frame Kit is designed to be adjusted without losing its visual language. Use the
 ## Preferred order
 
 1. **Component API and composition** — choose the documented `variant`, `size`, `density`, controlled value, and layout props that fit the task.
-2. **Theme, accent, and style** — use `data-theme`, an accent preset through `data-accent`, `applyAccent('#hex')`, or the base/transparent surface style through `data-style` and `applyFrameKitStyle()`. These keep the package's paired foreground contrast and surface treatment coherent.
-3. **Scoped semantic tokens** — change only semantic `--fk-*` values on a wrapper when a product surface needs a small, consistent adjustment.
+2. **Design, theme, accent, and style** — pick a whole design with `data-design` / `applyFrameKitDesign()` (Frame by default, or Studio; see [designs](./designs.md)), then use `data-theme`, an accent preset through `data-accent`, `applyAccent('#hex')`, or the base/transparent surface style through `data-style` and `applyFrameKitStyle()`. These keep the package's paired foreground contrast and surface treatment coherent.
+3. **Scoped tokens** — change semantic `--fk-*` values, or one component's `--fk-<component>-*` tokens (listed at the top of each component stylesheet), on a wrapper when a product surface needs a small, consistent adjustment. Component tokens are read with their defaults as fallbacks, so a wrapper override reaches every component inside it.
 4. **New variant or component** — when the adjustment carries a new interaction model or repeats across the product, make it a documented public extension instead of repeating local overrides.
 
 ```tsx

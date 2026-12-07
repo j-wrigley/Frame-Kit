@@ -3,6 +3,70 @@
    Inspector shells with panel, docked, and floating placement.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-sidebar-text: var(--fk-text-primary)
+   --fk-sidebar-bg: var(--fk-bg-raised)
+   --fk-sidebar-border-width: var(--fk-border-width)
+   --fk-sidebar-border: var(--fk-border-control)
+   --fk-sidebar-radius: var(--fk-radius-md)
+   --fk-sidebar-shadow: var(--fk-shadow-sm)
+   --fk-sidebar-shadow-floating: var(--fk-shadow-md)
+   --fk-sidebar-shadow-dragging: var(--fk-shadow-lg)
+   --fk-sidebar-divider: var(--fk-border-subtle)
+   --fk-sidebar-font: var(--fk-font-sans)
+   --fk-sidebar-header-gap: var(--fk-space-2)
+   --fk-sidebar-header-pad: var(--fk-space-4)
+   --fk-sidebar-header-pad-compact: var(--fk-space-3)
+   --fk-sidebar-identity-gap: var(--fk-space-1)
+   --fk-sidebar-eyebrow-text: var(--fk-text-tertiary)
+   --fk-sidebar-eyebrow-font: var(--fk-label-font)
+   --fk-sidebar-eyebrow-size: var(--fk-label-size)
+   --fk-sidebar-eyebrow-weight: var(--fk-label-weight)
+   --fk-sidebar-eyebrow-tracking: var(--fk-label-tracking)
+   --fk-sidebar-eyebrow-lh: var(--fk-lh-none)
+   --fk-sidebar-eyebrow-transform: var(--fk-label-transform)
+   --fk-sidebar-title-text: var(--fk-text-primary)
+   --fk-sidebar-title-size: var(--fk-fs-2)
+   --fk-sidebar-title-weight: var(--fk-fw-medium)
+   --fk-sidebar-title-lh: var(--fk-lh-normal)
+   --fk-sidebar-description-text: var(--fk-text-tertiary)
+   --fk-sidebar-description-size: var(--fk-fs-1)
+   --fk-sidebar-description-lh: var(--fk-lh-normal)
+   --fk-sidebar-actions-gap: var(--fk-space-1)
+   --fk-sidebar-handle-size: var(--fk-control-h-sm)
+   --fk-sidebar-handle-text: var(--fk-text-tertiary)
+   --fk-sidebar-handle-radius: var(--fk-radius-sm)
+   --fk-sidebar-handle-text-hover: var(--fk-text-primary)
+   --fk-sidebar-handle-bg-hover: var(--fk-bg-control-hover)
+   --fk-sidebar-handle-text-active: var(--fk-accent-text)
+   --fk-sidebar-handle-bg-active: var(--fk-accent-subtle)
+   --fk-sidebar-handle-inset: var(--fk-space-2)
+   --fk-sidebar-handle-inset-compact: 6px
+   --fk-sidebar-handle-floating-bg: var(--fk-bg-raised)
+   --fk-sidebar-handle-floating-border: var(--fk-border-subtle)
+   --fk-sidebar-handle-floating-shadow: var(--fk-shadow-sm)
+   --fk-sidebar-section-gap: var(--fk-space-3)
+   --fk-sidebar-section-pad: var(--fk-space-4)
+   --fk-sidebar-section-gap-compact: var(--fk-space-2)
+   --fk-sidebar-section-pad-compact: var(--fk-space-3)
+   --fk-sidebar-section-undivided-gap: var(--fk-space-2)
+   --fk-sidebar-section-undivided-break: var(--fk-space-3)
+   --fk-sidebar-section-header-gap: var(--fk-space-2)
+   --fk-sidebar-section-header-min-h: auto
+   --fk-sidebar-section-content-gap: var(--fk-space-3)
+   --fk-sidebar-section-content-gap-compact: var(--fk-space-2)
+   --fk-sidebar-footer-pad-top: var(--fk-space-3)
+   --fk-sidebar-footer-pad-x: var(--fk-space-4)
+   --fk-sidebar-footer-pad-bottom: var(--fk-space-4)
+   --fk-sidebar-footer-pad-top-compact: var(--fk-space-2)
+   --fk-sidebar-footer-pad-x-compact: var(--fk-space-3)
+   --fk-sidebar-footer-pad-bottom-compact: var(--fk-space-3)
+   --fk-sidebar-duration: var(--fk-duration-fast)
+   --fk-sidebar-ease: var(--fk-ease)
+ */
+
 .fk-sidebar {
   position: relative;
   display: flex;
@@ -12,8 +76,8 @@
   max-width: 100%;
   max-height: 100%;
   overflow: hidden;
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-raised);
+  color: var(--fk-sidebar-text, var(--fk-text-primary));
+  background: var(--fk-sidebar-bg, var(--fk-bg-raised));
   -webkit-backdrop-filter: var(--fk-surface-backdrop-filter);
   backdrop-filter: var(--fk-surface-backdrop-filter);
   isolation: isolate;
@@ -21,9 +85,9 @@
 
 .fk-sidebar--panel,
 .fk-sidebar--floating {
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-md);
-  box-shadow: var(--fk-shadow-sm);
+  border: var(--fk-sidebar-border-width, var(--fk-border-width)) solid var(--fk-sidebar-border, var(--fk-border-control));
+  border-radius: var(--fk-sidebar-radius, var(--fk-radius-md));
+  box-shadow: var(--fk-sidebar-shadow, var(--fk-shadow-sm));
 }
 
 .fk-sidebar--docked {
@@ -34,11 +98,11 @@
 }
 
 .fk-sidebar--docked.fk-sidebar--left {
-  border-right: 1px solid var(--fk-border-subtle);
+  border-right: var(--fk-sidebar-border-width, var(--fk-border-width)) solid var(--fk-sidebar-divider, var(--fk-border-subtle));
 }
 
 .fk-sidebar--docked.fk-sidebar--right {
-  border-left: 1px solid var(--fk-border-subtle);
+  border-left: var(--fk-sidebar-border-width, var(--fk-border-width)) solid var(--fk-sidebar-divider, var(--fk-border-subtle));
 }
 
 .fk-sidebar--floating {
@@ -46,7 +110,7 @@
   top: 0;
   left: 0;
   z-index: 2;
-  box-shadow: var(--fk-shadow-md);
+  box-shadow: var(--fk-sidebar-shadow-floating, var(--fk-shadow-md));
   transform: translate3d(var(--fk-sidebar-x, 16px), var(--fk-sidebar-y, 16px), 0);
   will-change: transform;
 }
@@ -57,59 +121,59 @@
 
 .fk-sidebar--floating[data-dragging] {
   z-index: 3;
-  box-shadow: var(--fk-shadow-lg);
+  box-shadow: var(--fk-sidebar-shadow-dragging, var(--fk-shadow-lg));
 }
 
 .fk-sidebar__header {
   display: flex;
   align-items: flex-start;
   min-width: 0;
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-4);
-  border-bottom: 1px solid var(--fk-border-subtle);
+  gap: var(--fk-sidebar-header-gap, var(--fk-space-2));
+  padding: var(--fk-sidebar-header-pad, var(--fk-space-4));
+  border-bottom: var(--fk-sidebar-border-width, var(--fk-border-width)) solid var(--fk-sidebar-divider, var(--fk-border-subtle));
 }
 
 .fk-sidebar--compact .fk-sidebar__header {
-  padding: var(--fk-space-3);
+  padding: var(--fk-sidebar-header-pad-compact, var(--fk-space-3));
 }
 
 .fk-sidebar__identity {
   display: grid;
   flex: 1 1 auto;
   min-width: 0;
-  gap: var(--fk-space-1);
+  gap: var(--fk-sidebar-identity-gap, var(--fk-space-1));
 }
 
 .fk-sidebar__eyebrow {
   overflow: hidden;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: var(--fk-tracking-label);
-  line-height: 1;
+  color: var(--fk-sidebar-eyebrow-text, var(--fk-text-tertiary));
+  font-family: var(--fk-sidebar-eyebrow-font, var(--fk-label-font, var(--fk-font-mono)));
+  font-size: var(--fk-sidebar-eyebrow-size, var(--fk-label-size, var(--fk-fs-0)));
+  font-weight: var(--fk-sidebar-eyebrow-weight, var(--fk-label-weight, var(--fk-fw-medium)));
+  letter-spacing: var(--fk-sidebar-eyebrow-tracking, var(--fk-label-tracking, var(--fk-tracking-label)));
+  line-height: var(--fk-sidebar-eyebrow-lh, var(--fk-lh-none));
   text-overflow: ellipsis;
-  text-transform: uppercase;
+  text-transform: var(--fk-sidebar-eyebrow-transform, var(--fk-label-transform, uppercase));
   white-space: nowrap;
 }
 
 .fk-sidebar__title {
   overflow: hidden;
-  color: var(--fk-text-primary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-2);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1.35;
+  color: var(--fk-sidebar-title-text, var(--fk-text-primary));
+  font-family: var(--fk-sidebar-font, var(--fk-font-sans));
+  font-size: var(--fk-sidebar-title-size, var(--fk-fs-2));
+  font-weight: var(--fk-sidebar-title-weight, var(--fk-fw-medium));
+  line-height: var(--fk-sidebar-title-lh, var(--fk-lh-normal));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .fk-sidebar__description {
   overflow: hidden;
-  color: var(--fk-text-tertiary);
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  line-height: 1.35;
+  color: var(--fk-sidebar-description-text, var(--fk-text-tertiary));
+  font-family: var(--fk-sidebar-font, var(--fk-font-sans));
+  font-size: var(--fk-sidebar-description-size, var(--fk-fs-1));
+  line-height: var(--fk-sidebar-description-lh, var(--fk-lh-normal));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -119,32 +183,32 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--fk-space-1);
+  gap: var(--fk-sidebar-actions-gap, var(--fk-space-1));
 }
 
 .fk-sidebar__drag-handle {
   display: inline-grid;
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: var(--fk-sidebar-handle-size, var(--fk-control-h-sm));
+  height: var(--fk-sidebar-handle-size, var(--fk-control-h-sm));
   margin: -4px 0 -4px -4px;
   padding: 0;
   place-items: center;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-sidebar-handle-text, var(--fk-text-tertiary));
   background: transparent;
   border: 0;
-  border-radius: var(--fk-radius-sm);
+  border-radius: var(--fk-sidebar-handle-radius, var(--fk-radius-sm));
   cursor: grab;
   touch-action: none;
   user-select: none;
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    background-color var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-sidebar-duration, var(--fk-duration-fast)) var(--fk-sidebar-ease, var(--fk-ease)),
+    background-color var(--fk-sidebar-duration, var(--fk-duration-fast)) var(--fk-sidebar-ease, var(--fk-ease));
 }
 
 .fk-sidebar__drag-handle:hover {
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control-hover);
+  color: var(--fk-sidebar-handle-text-hover, var(--fk-text-primary));
+  background: var(--fk-sidebar-handle-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-sidebar__drag-handle:focus-visible {
@@ -153,8 +217,8 @@
 }
 
 .fk-sidebar[data-dragging] .fk-sidebar__drag-handle {
-  color: var(--fk-accent-text);
-  background: var(--fk-accent-subtle);
+  color: var(--fk-sidebar-handle-text-active, var(--fk-accent-text));
+  background: var(--fk-sidebar-handle-bg-active, var(--fk-accent-subtle));
   cursor: grabbing;
 }
 
@@ -168,34 +232,34 @@
 
 .fk-sidebar__drag-handle--headerless {
   position: absolute;
-  top: var(--fk-space-2);
-  right: var(--fk-space-2);
+  top: var(--fk-sidebar-handle-inset, var(--fk-space-2));
+  right: var(--fk-sidebar-handle-inset, var(--fk-space-2));
   z-index: 1;
   margin: 0;
-  background: var(--fk-bg-raised);
-  border: 1px solid var(--fk-border-subtle);
-  box-shadow: var(--fk-shadow-sm);
+  background: var(--fk-sidebar-handle-floating-bg, var(--fk-bg-raised));
+  border: var(--fk-sidebar-border-width, var(--fk-border-width)) solid var(--fk-sidebar-handle-floating-border, var(--fk-border-subtle));
+  box-shadow: var(--fk-sidebar-handle-floating-shadow, var(--fk-shadow-sm));
 }
 
 .fk-sidebar--compact .fk-sidebar__drag-handle--headerless {
-  top: 6px;
-  right: 6px;
+  top: var(--fk-sidebar-handle-inset-compact, 6px);
+  right: var(--fk-sidebar-handle-inset-compact, 6px);
 }
 
 .fk-sidebar__section {
   display: grid;
   min-width: 0;
-  gap: var(--fk-space-3);
-  padding: var(--fk-space-4);
+  gap: var(--fk-sidebar-section-gap, var(--fk-space-3));
+  padding: var(--fk-sidebar-section-pad, var(--fk-space-4));
 }
 
 .fk-sidebar--compact .fk-sidebar__section {
-  gap: var(--fk-space-2);
-  padding: var(--fk-space-3);
+  gap: var(--fk-sidebar-section-gap-compact, var(--fk-space-2));
+  padding: var(--fk-sidebar-section-pad-compact, var(--fk-space-3));
 }
 
 .fk-sidebar__section + .fk-sidebar__section {
-  border-top: 1px solid var(--fk-border-subtle);
+  border-top: var(--fk-sidebar-border-width, var(--fk-border-width)) solid var(--fk-sidebar-divider, var(--fk-border-subtle));
 }
 
 /* Undivided neighbours: no rule, and the pair shares one small gap (the
@@ -207,14 +271,14 @@
 }
 
 .fk-sidebar__section--undivided:has(+ .fk-sidebar__section--undivided) {
-  padding-bottom: var(--fk-space-2);
+  padding-bottom: var(--fk-sidebar-section-undivided-gap, var(--fk-space-2));
 }
 
 /* A labelled undivided section starts a new group without a rule, so it keeps
    extra room above its label to read as a break, not as the next row. */
 .fk-sidebar__section--undivided
   + .fk-sidebar__section--undivided:has(> .fk-sidebar__section-header) {
-  padding-top: var(--fk-space-3);
+  padding-top: var(--fk-sidebar-section-undivided-break, var(--fk-space-3));
 }
 
 .fk-sidebar__section-header {
@@ -222,27 +286,30 @@
   align-items: center;
   justify-content: space-between;
   min-width: 0;
-  gap: var(--fk-space-2);
+  min-height: var(--fk-sidebar-section-header-min-h, auto);
+  gap: var(--fk-sidebar-section-header-gap, var(--fk-space-2));
 }
 
 .fk-sidebar__section-content {
   display: grid;
   min-width: 0;
-  gap: var(--fk-space-3);
+  gap: var(--fk-sidebar-section-content-gap, var(--fk-space-3));
 }
 
 .fk-sidebar--compact .fk-sidebar__section-content {
-  gap: var(--fk-space-2);
+  gap: var(--fk-sidebar-section-content-gap-compact, var(--fk-space-2));
 }
 
 .fk-sidebar__footer {
   flex: none;
-  padding: var(--fk-space-3) var(--fk-space-4) var(--fk-space-4);
-  border-top: 1px solid var(--fk-border-subtle);
+  padding: var(--fk-sidebar-footer-pad-top, var(--fk-space-3)) var(--fk-sidebar-footer-pad-x, var(--fk-space-4))
+    var(--fk-sidebar-footer-pad-bottom, var(--fk-space-4));
+  border-top: var(--fk-sidebar-border-width, var(--fk-border-width)) solid var(--fk-sidebar-divider, var(--fk-border-subtle));
 }
 
 .fk-sidebar--compact .fk-sidebar__footer {
-  padding: var(--fk-space-2) var(--fk-space-3) var(--fk-space-3);
+  padding: var(--fk-sidebar-footer-pad-top-compact, var(--fk-space-2)) var(--fk-sidebar-footer-pad-x-compact, var(--fk-space-3))
+    var(--fk-sidebar-footer-pad-bottom-compact, var(--fk-space-3));
 }
 
 .fk-sidebar__drag-instructions {
@@ -271,5 +338,79 @@
   .fk-sidebar__footer,
   .fk-sidebar__drag-handle--headerless {
     border-color: CanvasText;
+  }
+}
+
+/* Resize handle (`resizable`): an invisible strip on the edge facing the
+   workspace. A thin accent line shows on hover (after a short pause, so
+   passing over it doesn't flash) and while dragging. */
+.fk-sidebar__resize {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.fk-sidebar__resize[data-edge='end'] {
+  right: 0;
+}
+
+.fk-sidebar__resize[data-edge='start'] {
+  left: 0;
+}
+
+.fk-sidebar__resize::after {
+  position: absolute;
+  top: var(--fk-space-2);
+  bottom: var(--fk-space-2);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--fk-accent);
+  content: '';
+  opacity: 0;
+  transition: opacity var(--fk-duration-fast) var(--fk-ease);
+}
+
+.fk-sidebar__resize[data-edge='end']::after {
+  right: 1px;
+}
+
+.fk-sidebar__resize[data-edge='start']::after {
+  left: 1px;
+}
+
+.fk-sidebar__resize:hover::after {
+  opacity: 1;
+  transition-delay: 150ms;
+}
+
+.fk-sidebar__resize:focus-visible::after,
+.fk-sidebar[data-resizing] .fk-sidebar__resize::after {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+/* While resizing, nothing inside reacts to the passing pointer. */
+.fk-sidebar[data-resizing] {
+  user-select: none;
+}
+
+.fk-sidebar[data-resizing] > :not(.fk-sidebar__resize) {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-sidebar__resize::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .fk-sidebar__resize::after {
+    background: Highlight;
   }
 }

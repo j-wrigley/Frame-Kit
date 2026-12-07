@@ -11,6 +11,7 @@ export type PageId =
   | 'colors'
   | 'typography'
   | 'spacing'
+  | 'designs'
   | 'elevation'
   | 'motion'
   | 'icons'
@@ -37,6 +38,7 @@ export type PageId =
   | 'frames'
   | 'sidebar'
   | 'dropdowns'
+  | 'tree-select'
   | 'popover'
   | 'context-menu'
   | 'hover-cards-tooltips'
@@ -59,6 +61,8 @@ export type PageId =
   | 'axis-field'
   | 'direction-pad'
   | 'keyframe-lane'
+  | 'block-lane'
+  | 'easing-picker'
   | 'video-timeline'
   | 'gradient-editor'
   | 'histogram-scope'
@@ -115,6 +119,7 @@ export const NAV: NavSection[] = [
       { id: 'colors', label: 'Colors' },
       { id: 'typography', label: 'Typography' },
       { id: 'spacing', label: 'Spacing' },
+      { id: 'designs', label: 'Designs' },
       { id: 'elevation', label: 'Elevation' },
       { id: 'motion', label: 'Motion' },
       { id: 'icons', label: 'Icons' },
@@ -146,6 +151,7 @@ export const NAV: NavSection[] = [
       { id: 'frames', label: 'Frame' },
       { id: 'sidebar', label: 'Sidebar' },
       { id: 'dropdowns', label: 'Dropdowns' },
+      { id: 'tree-select', label: 'Tree select' },
       { id: 'popover', label: 'Popover' },
       { id: 'context-menu', label: 'Context menu' },
       { id: 'hover-cards-tooltips', label: 'Hover cards & tooltips' },
@@ -174,6 +180,8 @@ export const NAV: NavSection[] = [
       { id: 'axis-field', label: 'Axis field' },
       { id: 'direction-pad', label: 'Direction pad' },
       { id: 'keyframe-lane', label: 'Keyframe lane' },
+      { id: 'block-lane', label: 'Block lane' },
+      { id: 'easing-picker', label: 'Easing picker' },
       { id: 'video-timeline', label: 'Video timeline' },
       { id: 'gradient-editor', label: 'Gradient editor' },
       { id: 'histogram-scope', label: 'Histogram scope' },

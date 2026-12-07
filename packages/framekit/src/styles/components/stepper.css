@@ -3,56 +3,129 @@
    Compact bounded-value controls for tool surfaces.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-stepper-bg: var(--fk-field-bg)
+   --fk-stepper-bg-hover: var(--fk-field-bg-hover)
+   --fk-stepper-bg-focus: var(--fk-field-bg-focus)
+   --fk-stepper-bg-disabled: var(--fk-bg-control)
+   --fk-stepper-border: var(--fk-field-border)
+   --fk-stepper-border-hover: var(--fk-field-border-hover)
+   --fk-stepper-border-focus: var(--fk-field-border-focus)
+   --fk-stepper-radius: var(--fk-field-radius)
+   --fk-stepper-border-width: var(--fk-border-width)
+   --fk-stepper-duration: var(--fk-duration-fast)
+   --fk-stepper-ease: var(--fk-ease)
+   --fk-stepper-h-sm: var(--fk-control-h-sm)
+   --fk-stepper-h-md: var(--fk-control-h-md)
+   --fk-stepper-h-lg: var(--fk-control-h-lg)
+   --fk-stepper-button-w-sm: var(--fk-stepper-h-sm)
+   --fk-stepper-button-w-md: var(--fk-stepper-h-md)
+   --fk-stepper-button-w-lg: var(--fk-stepper-h-lg)
+   --fk-stepper-icon-sm: var(--fk-icon-xs)
+   --fk-stepper-icon-md: var(--fk-icon-md)
+   --fk-stepper-value-pad-x: var(--fk-space-1)
+   --fk-stepper-value-align: center
+   --fk-stepper-columns: button 1fr auto button  (sizes in plain units or auto;
+     the buttons size themselves)
+   --fk-stepper-value-column: 2
+   --fk-stepper-decrement-column: 1
+   --fk-stepper-increment-column: 4
+   --fk-stepper-suffix-column: 3
+   --fk-stepper-flip-justify: center  (the stepped-value animation)
+   --fk-stepper-flip-pad-x: 0
+   --fk-stepper-button-text: var(--fk-text-tertiary)
+   --fk-stepper-button-text-hover: var(--fk-accent-text)
+   --fk-stepper-button-bg-hover: var(--fk-bg-control-hover)
+   --fk-stepper-button-text-disabled: var(--fk-text-disabled)
+   --fk-stepper-font-family: var(--fk-font-mono)
+   --fk-stepper-font-family-sans: var(--fk-font-sans)
+   --fk-stepper-font-size-sm: var(--fk-fs-0)
+   --fk-stepper-font-size-md: var(--fk-fs-1)
+   --fk-stepper-font-size-lg: var(--fk-fs-2)
+   --fk-stepper-weight: var(--fk-fw-medium)
+   --fk-stepper-tracking: 0
+   --fk-stepper-text: var(--fk-text-primary)
+   --fk-stepper-placeholder: var(--fk-text-tertiary)
+   --fk-stepper-text-disabled: var(--fk-text-disabled)
+   --fk-stepper-flip-time: 160ms
+   --fk-stepper-flip-easing: cubic-bezier(0.2, 0.75, 0.2, 1)
+   --fk-stepper-suffix-text: var(--fk-accent-text)
+   --fk-stepper-suffix-pad-right: var(--fk-space-1)
+   --fk-stepper-suffix-font: var(--fk-label-font)
+   --fk-stepper-suffix-size: var(--fk-label-size)
+   --fk-stepper-suffix-weight: var(--fk-label-weight)
+   --fk-stepper-suffix-tracking: var(--fk-label-tracking)
+   --fk-stepper-suffix-transform: var(--fk-label-transform)
+   --fk-stepper-suffix-line-height: var(--fk-lh-none)
+   --fk-stepper-suffix-font-sans: var(--fk-font-sans)
+   --fk-stepper-suffix-size-sans: var(--fk-fs-1)
+   --fk-stepper-suffix-weight-sans: var(--fk-fw-regular)
+   --fk-stepper-suffix-tracking-sans: 0
+ */
+
 .fk-stepper {
-  --fk-stepper-height: 30px;
-  --fk-stepper-button-width: 30px;
-  --fk-stepper-font: var(--fk-font-mono);
-  --fk-stepper-font-size: var(--fk-fs-1);
-  --fk-stepper-flip-duration: 160ms;
-  --fk-stepper-flip-ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --fk-stepper-height: var(--fk-stepper-h-md, var(--fk-control-h-md));
+  --fk-stepper-button-width: var(--fk-stepper-button-w-md, var(--fk-stepper-h-md, var(--fk-control-h-md)));
+  --fk-stepper-font: var(--fk-stepper-font-family, var(--fk-font-mono));
+  --fk-stepper-font-size: var(--fk-stepper-font-size-md, var(--fk-fs-1));
+  --fk-stepper-flip-duration: var(--fk-stepper-flip-time, 160ms);
+  --fk-stepper-flip-ease: var(--fk-stepper-flip-easing, cubic-bezier(0.2, 0.75, 0.2, 1));
 
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: var(--fk-stepper-button-width) minmax(0, 1fr) auto var(
-      --fk-stepper-button-width
-    );
+  grid-template-columns: var(
+    --fk-stepper-columns,
+    var(--fk-stepper-button-width) minmax(0, 1fr) auto var(--fk-stepper-button-width)
+  );
   align-items: center;
   width: 100%;
   min-width: 0;
   height: var(--fk-stepper-height);
   overflow: hidden;
-  color: var(--fk-text-primary);
-  background: var(--fk-bg-control);
-  border: 1px solid var(--fk-border-control);
-  border-radius: var(--fk-radius-sm);
+  color: var(--fk-stepper-text, var(--fk-text-primary));
+  background: var(--fk-stepper-bg, var(--fk-field-bg, var(--fk-bg-control)));
+  border: var(--fk-stepper-border-width, var(--fk-border-width)) solid var(--fk-stepper-border, var(--fk-field-border, var(--fk-border-control)));
+  border-radius: var(--fk-stepper-radius, var(--fk-field-radius, var(--fk-radius-sm)));
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease);
+    background var(--fk-stepper-duration, var(--fk-duration-fast)) var(--fk-stepper-ease, var(--fk-ease)),
+    border-color var(--fk-stepper-duration, var(--fk-duration-fast)) var(--fk-stepper-ease, var(--fk-ease));
 }
 
 .fk-stepper--sm {
-  --fk-stepper-height: 24px;
-  --fk-stepper-button-width: 24px;
-  --fk-stepper-font-size: var(--fk-fs-0);
+  --fk-stepper-height: var(--fk-stepper-h-sm, var(--fk-control-h-sm));
+  --fk-stepper-button-width: var(--fk-stepper-button-w-sm, var(--fk-stepper-h-sm, var(--fk-control-h-sm)));
+  --fk-stepper-font-size: var(--fk-stepper-font-size-sm, var(--fk-fs-0));
 }
 
 .fk-stepper--lg {
-  --fk-stepper-height: 34px;
-  --fk-stepper-button-width: 34px;
-  --fk-stepper-font-size: var(--fk-fs-2);
+  --fk-stepper-height: var(--fk-stepper-h-lg, var(--fk-control-h-lg));
+  --fk-stepper-button-width: var(--fk-stepper-button-w-lg, var(--fk-stepper-h-lg, var(--fk-control-h-lg)));
+  --fk-stepper-font-size: var(--fk-stepper-font-size-lg, var(--fk-fs-2));
 }
 
 .fk-stepper--sans {
-  --fk-stepper-font: var(--fk-font-sans);
+  --fk-stepper-font: var(--fk-stepper-font-family-sans, var(--fk-font-sans));
 }
 
-.fk-stepper:hover:not(.fk-stepper--disabled),
-.fk-stepper:focus-within {
-  border-color: var(--fk-border-control-hover);
+.fk-stepper:hover:not(.fk-stepper--disabled) {
+  border-color: var(--fk-stepper-border-hover, var(--fk-field-border-hover, var(--fk-border-control-hover)));
+}
+
+/* Hover fill at base specificity; disabled steppers never take it. */
+.fk-stepper:where(:hover:not(.fk-stepper--disabled)) {
+  background: var(--fk-stepper-bg-hover, var(--fk-field-bg-hover, var(--fk-bg-control)));
+}
+
+/* The second selector lets focus outrank hover while both apply. */
+.fk-stepper:focus-within,
+.fk-stepper:hover:focus-within {
+  border-color: var(--fk-stepper-border-focus, var(--fk-field-border-focus, var(--fk-border-control-hover)));
 }
 
 .fk-stepper:focus-within {
-  background: var(--fk-bg-control);
+  background: var(--fk-stepper-bg-focus, var(--fk-field-bg-focus, var(--fk-bg-control)));
 }
 
 .fk-stepper__button {
@@ -61,26 +134,28 @@
   width: var(--fk-stepper-button-width);
   height: var(--fk-stepper-height);
   padding: 0;
-  color: var(--fk-text-tertiary);
+  color: var(--fk-stepper-button-text, var(--fk-text-tertiary));
   cursor: pointer;
   background: transparent;
   border: 0;
   transition:
-    color var(--fk-duration-fast) var(--fk-ease),
-    background var(--fk-duration-fast) var(--fk-ease);
+    color var(--fk-stepper-duration, var(--fk-duration-fast)) var(--fk-stepper-ease, var(--fk-ease)),
+    background var(--fk-stepper-duration, var(--fk-duration-fast)) var(--fk-stepper-ease, var(--fk-ease));
 }
 
 .fk-stepper__button--decrement {
-  grid-column: 1;
+  grid-column: var(--fk-stepper-decrement-column, 1);
+  grid-row: 1;
 }
 
 .fk-stepper__button--increment {
-  grid-column: 4;
+  grid-column: var(--fk-stepper-increment-column, 4);
+  grid-row: 1;
 }
 
 .fk-stepper__button:hover:not(:disabled) {
-  color: var(--fk-accent-text);
-  background: var(--fk-bg-control-hover);
+  color: var(--fk-stepper-button-text-hover, var(--fk-accent-text));
+  background: var(--fk-stepper-button-bg-hover, var(--fk-bg-control-hover));
 }
 
 .fk-stepper__button:focus-visible {
@@ -91,29 +166,29 @@
 }
 
 .fk-stepper__button:disabled {
-  color: var(--fk-text-disabled);
+  color: var(--fk-stepper-button-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
 .fk-stepper__button svg {
-  width: 14px;
-  height: 14px;
+  width: var(--fk-stepper-icon-md, var(--fk-icon-md));
+  height: var(--fk-stepper-icon-md, var(--fk-icon-md));
 }
 
 .fk-stepper--sm .fk-stepper__button svg {
-  width: 12px;
-  height: 12px;
+  width: var(--fk-stepper-icon-sm, var(--fk-icon-xs));
+  height: var(--fk-stepper-icon-sm, var(--fk-icon-xs));
 }
 
 .fk-stepper__value {
   position: relative;
   min-width: 0;
   width: 100%;
-  height: calc(var(--fk-stepper-height) - 2px);
-  padding: 0 var(--fk-space-1);
+  height: calc(var(--fk-stepper-height) - 2 * var(--fk-stepper-border-width, var(--fk-border-width)));
+  padding: 0 var(--fk-stepper-value-pad-x, var(--fk-space-1));
   overflow: hidden;
-  color: var(--fk-text-primary);
-  text-align: center;
+  color: var(--fk-stepper-text, var(--fk-text-primary));
+  text-align: var(--fk-stepper-value-align, center);
   text-overflow: ellipsis;
   white-space: nowrap;
   appearance: none;
@@ -122,15 +197,15 @@
   border-radius: 0;
   font-family: var(--fk-stepper-font);
   font-size: var(--fk-stepper-font-size);
-  font-weight: var(--fk-fw-medium);
+  font-weight: var(--fk-stepper-weight, var(--fk-fw-medium));
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  line-height: calc(var(--fk-stepper-height) - 2px);
+  letter-spacing: var(--fk-stepper-tracking, 0);
+  line-height: calc(var(--fk-stepper-height) - 2 * var(--fk-stepper-border-width, var(--fk-border-width)));
 }
 
 .fk-stepper__value-slot {
   position: relative;
-  grid-column: 2;
+  grid-column: var(--fk-stepper-value-column, 2);
   grid-row: 1;
   align-self: stretch;
   min-width: 0;
@@ -160,13 +235,14 @@
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
-  color: var(--fk-text-primary);
+  place-items: center var(--fk-stepper-flip-justify, center);
+  padding-inline: var(--fk-stepper-flip-pad-x, 0);
+  color: var(--fk-stepper-text, var(--fk-text-primary));
   font-family: var(--fk-stepper-font);
   font-size: var(--fk-stepper-font-size);
-  font-weight: var(--fk-fw-medium);
+  font-weight: var(--fk-stepper-weight, var(--fk-fw-medium));
   font-variant-numeric: tabular-nums;
-  line-height: calc(var(--fk-stepper-height) - 2px);
+  line-height: calc(var(--fk-stepper-height) - 2 * var(--fk-stepper-border-width, var(--fk-border-width)));
   backface-visibility: hidden;
 }
 
@@ -236,47 +312,48 @@ input.fk-stepper__value:focus {
 }
 
 input.fk-stepper__value::placeholder {
-  color: var(--fk-text-tertiary);
+  color: var(--fk-stepper-placeholder, var(--fk-text-tertiary));
   opacity: 1;
 }
 
 .fk-stepper__suffix {
-  grid-column: 3;
+  grid-column: var(--fk-stepper-suffix-column, 3);
+  grid-row: 1;
   min-width: 0;
-  padding-right: var(--fk-space-1);
+  padding-right: var(--fk-stepper-suffix-pad-right, var(--fk-space-1));
   overflow: hidden;
-  color: var(--fk-accent-text);
-  font-family: var(--fk-font-mono);
-  font-size: var(--fk-fs-0);
-  font-weight: var(--fk-fw-medium);
-  letter-spacing: var(--fk-tracking-label);
-  line-height: 1;
+  color: var(--fk-stepper-suffix-text, var(--fk-accent-text));
+  font-family: var(--fk-stepper-suffix-font, var(--fk-label-font, var(--fk-font-mono)));
+  font-size: var(--fk-stepper-suffix-size, var(--fk-label-size, var(--fk-fs-0)));
+  font-weight: var(--fk-stepper-suffix-weight, var(--fk-label-weight, var(--fk-fw-medium)));
+  letter-spacing: var(--fk-stepper-suffix-tracking, var(--fk-label-tracking, var(--fk-tracking-label)));
+  line-height: var(--fk-stepper-suffix-line-height, var(--fk-lh-none));
   text-overflow: ellipsis;
-  text-transform: uppercase;
+  text-transform: var(--fk-stepper-suffix-transform, var(--fk-label-transform, uppercase));
   white-space: nowrap;
 }
 
 .fk-stepper--sans .fk-stepper__suffix {
-  font-family: var(--fk-font-sans);
-  font-size: var(--fk-fs-1);
-  font-weight: var(--fk-fw-regular);
-  letter-spacing: 0;
+  font-family: var(--fk-stepper-suffix-font-sans, var(--fk-font-sans));
+  font-size: var(--fk-stepper-suffix-size-sans, var(--fk-fs-1));
+  font-weight: var(--fk-stepper-suffix-weight-sans, var(--fk-fw-regular));
+  letter-spacing: var(--fk-stepper-suffix-tracking-sans, 0);
   text-transform: none;
 }
 
 .fk-stepper--disabled {
-  color: var(--fk-text-disabled);
-  background: var(--fk-bg-control);
+  color: var(--fk-stepper-text-disabled, var(--fk-text-disabled));
+  background: var(--fk-stepper-bg-disabled, var(--fk-bg-control));
 }
 
 .fk-stepper--disabled .fk-stepper__value,
 .fk-stepper--disabled .fk-stepper__suffix {
-  color: var(--fk-text-disabled);
+  color: var(--fk-stepper-text-disabled, var(--fk-text-disabled));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fk-stepper[data-flipping] .fk-stepper__value {
-    color: var(--fk-text-primary);
+    color: var(--fk-stepper-text, var(--fk-text-primary));
     caret-color: auto;
   }
 

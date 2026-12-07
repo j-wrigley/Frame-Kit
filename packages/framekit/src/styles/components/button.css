@@ -3,13 +3,78 @@
    The command button. Token-pure; works in light and dark.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-button-h-sm: var(--fk-control-h-sm)
+   --fk-button-h-md: var(--fk-control-h-md)
+   --fk-button-h-lg: var(--fk-control-h-lg)
+   --fk-button-pad-x-sm: var(--fk-space-2)
+   --fk-button-pad-x-md: 10px
+   --fk-button-pad-x-lg: var(--fk-space-3)
+   --fk-button-gap-sm: var(--fk-space-1)
+   --fk-button-gap-md: 6px
+   --fk-button-icon-sm: var(--fk-icon-sm)
+   --fk-button-icon-md: var(--fk-icon-md)
+   --fk-button-icon-lg: var(--fk-icon-lg)
+   --fk-button-font-size-sm: var(--fk-fs-1)
+   --fk-button-font-size-md: var(--fk-fs-2)
+   --fk-button-radius: var(--fk-radius-sm)
+   --fk-button-border-width: var(--fk-border-width)
+   --fk-button-font-family: var(--fk-font-sans)
+   --fk-button-weight: var(--fk-fw-control)
+   --fk-button-line-height: var(--fk-lh-none)
+   --fk-button-label-line-height: var(--fk-lh-snug)
+   --fk-button-duration: var(--fk-duration-fast)
+   --fk-button-ease: var(--fk-ease)
+   --fk-button-press-ease: cubic-bezier(0.2, 0.8, 0.2, 1)
+   --fk-button-press-scale: 0.985
+   --fk-button-secondary-bg: var(--fk-bg-control)
+   --fk-button-secondary-bg-hover: var(--fk-bg-control-hover)
+   --fk-button-secondary-bg-active: var(--fk-bg-control-active)
+   --fk-button-secondary-border: var(--fk-border-control)
+   --fk-button-secondary-border-hover: color-mix(
+    in srgb,
+    var(--fk-border-control) 70%,
+    var(--fk-border-control-hover)
+  )
+   --fk-button-secondary-text: var(--fk-text-primary)
+   --fk-button-secondary-text-hover: var(--fk-text-primary)
+   --fk-button-primary-bg: var(--fk-accent)
+   --fk-button-primary-bg-hover: var(--fk-accent-hover)
+   --fk-button-primary-bg-active: var(--fk-accent-active)
+   --fk-button-primary-border: transparent
+   --fk-button-primary-border-hover: transparent
+   --fk-button-primary-text: var(--fk-text-on-accent)
+   --fk-button-primary-text-hover: var(--fk-text-on-accent)
+   --fk-button-ghost-bg: transparent
+   --fk-button-ghost-bg-hover: var(--fk-bg-control-hover)
+   --fk-button-ghost-bg-active: var(--fk-bg-control-active)
+   --fk-button-ghost-border: transparent
+   --fk-button-ghost-border-hover: transparent
+   --fk-button-ghost-text: var(--fk-text-secondary)
+   --fk-button-ghost-text-hover: var(--fk-text-primary)
+   --fk-button-danger-bg: var(--fk-danger)
+   --fk-button-danger-bg-hover: var(--fk-danger-hover)
+   --fk-button-danger-bg-active: var(--fk-danger-active)
+   --fk-button-danger-border: transparent
+   --fk-button-danger-border-hover: transparent
+   --fk-button-danger-text: var(--fk-text-on-danger)
+   --fk-button-danger-text-hover: var(--fk-text-on-danger)
+   --fk-button-bg-disabled: var(--fk-bg-control)
+   --fk-button-border-disabled: var(--fk-border-control)
+   --fk-button-text-disabled: var(--fk-text-disabled)
+   --fk-button-ghost-bg-disabled: transparent
+   --fk-button-ghost-border-disabled: transparent
+ */
+
 .fk-button {
-  --fk-button-height: 30px;
-  --fk-button-pad: 10px;
-  --fk-button-font: var(--fk-fs-2);
-  --fk-button-gap: 6px;
-  --fk-button-icon: 14px;
-  --fk-button-hover-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fk-button-height: var(--fk-button-h-md, var(--fk-control-h-md));
+  --fk-button-pad: var(--fk-button-pad-x-md, 10px);
+  --fk-button-font: var(--fk-button-font-size-md, var(--fk-fs-2));
+  --fk-button-gap: var(--fk-button-gap-md, 6px);
+  --fk-button-icon: var(--fk-button-icon-md, var(--fk-icon-md));
+  --fk-button-hover-ease: var(--fk-button-press-ease, cubic-bezier(0.2, 0.8, 0.2, 1));
 
   position: relative;
   display: inline-flex;
@@ -18,21 +83,21 @@
   gap: var(--fk-button-gap);
   height: var(--fk-button-height);
   padding: 0 var(--fk-button-pad);
-  border: 1px solid transparent;
-  border-radius: var(--fk-radius-sm);
-  font-family: var(--fk-font-sans);
+  border: var(--fk-button-border-width, var(--fk-border-width)) solid transparent;
+  border-radius: var(--fk-button-radius, var(--fk-radius-sm));
+  font-family: var(--fk-button-font-family, var(--fk-font-sans));
   font-size: var(--fk-button-font);
-  font-weight: var(--fk-fw-medium);
-  line-height: 1;
+  font-weight: var(--fk-button-weight, var(--fk-fw-control, var(--fk-fw-medium)));
+  line-height: var(--fk-button-line-height, var(--fk-lh-none));
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
   transform-origin: center;
   transition:
-    background var(--fk-duration-fast) var(--fk-ease),
-    border-color var(--fk-duration-fast) var(--fk-ease),
-    color var(--fk-duration-fast) var(--fk-ease),
-    transform var(--fk-duration-fast) var(--fk-button-hover-ease);
+    background var(--fk-button-duration, var(--fk-duration-fast)) var(--fk-button-ease, var(--fk-ease)),
+    border-color var(--fk-button-duration, var(--fk-duration-fast)) var(--fk-button-ease, var(--fk-ease)),
+    color var(--fk-button-duration, var(--fk-duration-fast)) var(--fk-button-ease, var(--fk-ease)),
+    transform var(--fk-button-duration, var(--fk-duration-fast)) var(--fk-button-hover-ease);
 }
 
 .fk-button__content {
@@ -41,15 +106,15 @@
   gap: var(--fk-button-gap);
   min-width: 0;
   transition:
-    opacity var(--fk-duration-fast) var(--fk-ease),
-    transform var(--fk-duration-fast) var(--fk-button-hover-ease);
+    opacity var(--fk-button-duration, var(--fk-duration-fast)) var(--fk-button-ease, var(--fk-ease)),
+    transform var(--fk-button-duration, var(--fk-duration-fast)) var(--fk-button-hover-ease);
 }
 
 .fk-button__label {
   /* Slightly looser than the button's line-height: 1 so descenders (g, y, p)
      aren't clipped by the ellipsis overflow. Geometry is unchanged — the label
      is centered in a fixed-height button. */
-  line-height: 1.25;
+  line-height: var(--fk-button-label-line-height, var(--fk-lh-snug));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -68,17 +133,17 @@
 /* ── Sizes ── */
 
 .fk-button--sm {
-  --fk-button-height: 24px;
-  --fk-button-pad: var(--fk-space-2);
-  --fk-button-font: var(--fk-fs-1);
-  --fk-button-gap: var(--fk-space-1);
-  --fk-button-icon: 13px;
+  --fk-button-height: var(--fk-button-h-sm, var(--fk-control-h-sm));
+  --fk-button-pad: var(--fk-button-pad-x-sm, var(--fk-space-2));
+  --fk-button-font: var(--fk-button-font-size-sm, var(--fk-fs-1));
+  --fk-button-gap: var(--fk-button-gap-sm, var(--fk-space-1));
+  --fk-button-icon: var(--fk-button-icon-sm, var(--fk-icon-sm));
 }
 
 .fk-button--lg {
-  --fk-button-height: 34px;
-  --fk-button-pad: var(--fk-space-3);
-  --fk-button-icon: 15px;
+  --fk-button-height: var(--fk-button-h-lg, var(--fk-control-h-lg));
+  --fk-button-pad: var(--fk-button-pad-x-lg, var(--fk-space-3));
+  --fk-button-icon: var(--fk-button-icon-lg, var(--fk-icon-lg));
 }
 
 .fk-button--full {
@@ -94,85 +159,98 @@
 /* ── Variant: secondary (default) ── */
 
 .fk-button--secondary {
-  background: var(--fk-bg-control);
-  border-color: var(--fk-border-control);
-  color: var(--fk-text-primary);
+  background: var(--fk-button-secondary-bg, var(--fk-bg-control));
+  border-color: var(--fk-button-secondary-border, var(--fk-border-control));
+  color: var(--fk-button-secondary-text, var(--fk-text-primary));
 }
 
 .fk-button--secondary:hover {
-  background: var(--fk-bg-control-hover);
-  border-color: color-mix(in srgb, var(--fk-border-control) 70%, var(--fk-border-control-hover));
+  background: var(--fk-button-secondary-bg-hover, var(--fk-bg-control-hover));
+  border-color: var(--fk-button-secondary-border-hover, color-mix(
+    in srgb,
+    var(--fk-border-control) 70%,
+    var(--fk-border-control-hover)
+  ));
+  color: var(--fk-button-secondary-text-hover, var(--fk-text-primary));
 }
 
 .fk-button--secondary:active {
-  background: var(--fk-bg-control-active);
+  background: var(--fk-button-secondary-bg-active, var(--fk-bg-control-active));
 }
 
 /* ── Variant: primary ── */
 
 .fk-button--primary {
-  background: var(--fk-accent);
-  color: var(--fk-text-on-accent);
+  background: var(--fk-button-primary-bg, var(--fk-accent));
+  border-color: var(--fk-button-primary-border, transparent);
+  color: var(--fk-button-primary-text, var(--fk-text-on-accent));
 }
 
 .fk-button--primary:hover {
-  background: var(--fk-accent-hover);
+  background: var(--fk-button-primary-bg-hover, var(--fk-accent-hover));
+  border-color: var(--fk-button-primary-border-hover, transparent);
+  color: var(--fk-button-primary-text-hover, var(--fk-text-on-accent));
 }
 
 .fk-button--primary:active {
-  background: var(--fk-accent-active);
+  background: var(--fk-button-primary-bg-active, var(--fk-accent-active));
 }
 
 /* ── Variant: ghost ── */
 
 .fk-button--ghost {
-  background: transparent;
-  color: var(--fk-text-secondary);
+  background: var(--fk-button-ghost-bg, transparent);
+  border-color: var(--fk-button-ghost-border, transparent);
+  color: var(--fk-button-ghost-text, var(--fk-text-secondary));
 }
 
 .fk-button--ghost:hover {
-  background: var(--fk-bg-control-hover);
-  color: var(--fk-text-primary);
+  background: var(--fk-button-ghost-bg-hover, var(--fk-bg-control-hover));
+  border-color: var(--fk-button-ghost-border-hover, transparent);
+  color: var(--fk-button-ghost-text-hover, var(--fk-text-primary));
 }
 
 .fk-button--ghost:active {
-  background: var(--fk-bg-control-active);
+  background: var(--fk-button-ghost-bg-active, var(--fk-bg-control-active));
 }
 
 /* ── Variant: danger ── */
 
 .fk-button--danger {
-  background: var(--fk-danger);
-  color: var(--fk-text-on-danger);
+  background: var(--fk-button-danger-bg, var(--fk-danger));
+  border-color: var(--fk-button-danger-border, transparent);
+  color: var(--fk-button-danger-text, var(--fk-text-on-danger));
 }
 
 .fk-button--danger:hover {
-  background: var(--fk-danger-hover);
+  background: var(--fk-button-danger-bg-hover, var(--fk-danger-hover));
+  border-color: var(--fk-button-danger-border-hover, transparent);
+  color: var(--fk-button-danger-text-hover, var(--fk-text-on-danger));
 }
 
 .fk-button--danger:active {
-  background: var(--fk-danger-active);
+  background: var(--fk-button-danger-bg-active, var(--fk-danger-active));
 }
 
 /* Hover remains deliberately flat: variants provide the acknowledgement
    through their colour and border tokens, without visual elevation. */
 .fk-button:not(:disabled):not([data-loading]):active {
-  transform: scale(0.985);
-  transition-duration: var(--fk-duration-fast);
+  transform: scale(var(--fk-button-press-scale, 0.985));
+  transition-duration: var(--fk-button-duration, var(--fk-duration-fast));
 }
 
 /* ── Disabled (real disable only — loading keeps its colors) ── */
 
 .fk-button:disabled:not([data-loading]) {
-  background: var(--fk-bg-control);
-  border-color: var(--fk-border-control);
-  color: var(--fk-text-disabled);
+  background: var(--fk-button-bg-disabled, var(--fk-bg-control));
+  border-color: var(--fk-button-border-disabled, var(--fk-border-control));
+  color: var(--fk-button-text-disabled, var(--fk-text-disabled));
   cursor: not-allowed;
 }
 
 .fk-button--ghost:disabled:not([data-loading]) {
-  background: transparent;
-  border-color: transparent;
+  background: var(--fk-button-ghost-bg-disabled, transparent);
+  border-color: var(--fk-button-ghost-border-disabled, transparent);
 }
 
 /* ── Loading ── */
@@ -187,7 +265,7 @@
    the accessibility tree — the button keeps its accessible name while loading. */
 .fk-button[data-loading] .fk-button__content {
   opacity: 0;
-  transform: scale(0.985);
+  transform: scale(var(--fk-button-press-scale, 0.985));
 }
 
 .fk-button .fk-button__loader {
@@ -198,7 +276,7 @@
   left: 50%;
   z-index: 2;
   transform: translate(-50%, -50%);
-  animation: fk-button-loader-in var(--fk-duration-fast) var(--fk-button-hover-ease) both;
+  animation: fk-button-loader-in var(--fk-button-duration, var(--fk-duration-fast)) var(--fk-button-hover-ease) both;
 }
 
 @keyframes fk-button-loader-in {

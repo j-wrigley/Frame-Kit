@@ -3,6 +3,32 @@
    Tonal transfer editing with a quiet histogram backdrop.
    ───────────────────────────────────────────────────────────── */
 
+/* Tokens (set any of these, on the root or a wrapper, to restyle this
+   component; a design sets them under [data-design]). Each is read with
+   its default as a var() fallback, so it resolves where it is used:
+   --fk-tone-curve-surface-bg: var(--fk-bg-control)
+   --fk-tone-curve-surface-border: var(--fk-border-control)
+   --fk-tone-curve-surface-border-width: var(--fk-border-width)
+   --fk-tone-curve-histogram-color: var(--fk-text-tertiary)
+   --fk-tone-curve-guide-color: var(--fk-text-tertiary)
+   --fk-tone-curve-curve-color: var(--fk-accent)
+   --fk-tone-curve-curve-width: 1.5
+   --fk-tone-curve-curve-shadow-width: 3
+   --fk-tone-curve-point-bg: var(--fk-bg-raised)
+   --fk-tone-curve-point-bg-active: var(--fk-accent)
+   --fk-tone-curve-point-border: var(--fk-accent)
+   --fk-tone-curve-point-border-width: 1.5
+   --fk-tone-curve-point-center: var(--fk-accent)
+   --fk-tone-curve-point-center-active: var(--fk-bg-raised)
+   --fk-tone-curve-focus-color: var(--fk-accent)
+   --fk-tone-curve-focus-width: 2
+   --fk-tone-curve-axis-color: var(--fk-text-tertiary)
+   --fk-tone-curve-axis-font: var(--fk-font-mono)
+   --fk-tone-curve-axis-size: 7px
+   --fk-tone-curve-axis-weight: var(--fk-fw-medium)
+   --fk-tone-curve-disabled-opacity: 0.55
+ */
+
 .fk-tone-curve {
   width: 100%;
   min-width: 0;
@@ -24,19 +50,19 @@
 }
 
 .fk-tone-curve__surface {
-  fill: var(--fk-bg-control);
-  stroke: var(--fk-border-control);
-  stroke-width: 1;
+  fill: var(--fk-tone-curve-surface-bg, var(--fk-bg-control));
+  stroke: var(--fk-tone-curve-surface-border, var(--fk-border-control));
+  stroke-width: var(--fk-tone-curve-surface-border-width, var(--fk-border-width));
 }
 
 .fk-tone-curve__histogram rect {
-  fill: var(--fk-text-tertiary);
+  fill: var(--fk-tone-curve-histogram-color, var(--fk-text-tertiary));
   fill-opacity: 0.13;
 }
 
 .fk-tone-curve__grid path {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-tone-curve-guide-color, var(--fk-text-tertiary));
   stroke-dasharray: 2 4;
   stroke-opacity: 0.25;
   stroke-width: 0.75;
@@ -44,7 +70,7 @@
 
 .fk-tone-curve__identity {
   fill: none;
-  stroke: var(--fk-text-tertiary);
+  stroke: var(--fk-tone-curve-guide-color, var(--fk-text-tertiary));
   stroke-dasharray: 2 5;
   stroke-opacity: 0.34;
   stroke-width: 1;
@@ -60,20 +86,20 @@
 
 .fk-tone-curve__curve-shadow {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-tone-curve-curve-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-opacity: 0.12;
-  stroke-width: 3;
+  stroke-width: var(--fk-tone-curve-curve-shadow-width, 3);
   pointer-events: none;
 }
 
 .fk-tone-curve__curve {
   fill: none;
-  stroke: var(--fk-accent);
+  stroke: var(--fk-tone-curve-curve-color, var(--fk-accent));
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.5;
+  stroke-width: var(--fk-tone-curve-curve-width, 1.5);
   pointer-events: none;
 }
 
@@ -92,38 +118,38 @@
 .fk-tone-curve__point-focus {
   fill: none;
   stroke: transparent;
-  stroke-width: 2;
+  stroke-width: var(--fk-tone-curve-focus-width, 2);
 }
 .fk-tone-curve__point-outer {
-  fill: var(--fk-bg-raised);
-  stroke: var(--fk-accent);
-  stroke-width: 1.5;
+  fill: var(--fk-tone-curve-point-bg, var(--fk-bg-raised));
+  stroke: var(--fk-tone-curve-point-border, var(--fk-accent));
+  stroke-width: var(--fk-tone-curve-point-border-width, 1.5);
 }
 .fk-tone-curve__point-center {
-  fill: var(--fk-accent);
+  fill: var(--fk-tone-curve-point-center, var(--fk-accent));
   pointer-events: none;
 }
 
 .fk-tone-curve__point[data-active] .fk-tone-curve__point-outer,
 .fk-tone-curve__point[data-dragging] .fk-tone-curve__point-outer {
-  fill: var(--fk-accent);
+  fill: var(--fk-tone-curve-point-bg-active, var(--fk-accent));
 }
 .fk-tone-curve__point[data-active] .fk-tone-curve__point-center,
 .fk-tone-curve__point[data-dragging] .fk-tone-curve__point-center {
-  fill: var(--fk-bg-raised);
+  fill: var(--fk-tone-curve-point-center-active, var(--fk-bg-raised));
 }
 .fk-tone-curve__point:focus-visible .fk-tone-curve__point-focus {
-  stroke: var(--fk-accent);
+  stroke: var(--fk-tone-curve-focus-color, var(--fk-accent));
 }
 .fk-tone-curve__canvas[data-disabled] {
-  opacity: 0.55;
+  opacity: var(--fk-tone-curve-disabled-opacity, 0.55);
 }
 
 .fk-tone-curve__axis text {
-  fill: var(--fk-text-tertiary);
-  font-family: var(--fk-font-mono);
-  font-size: 7px;
-  font-weight: var(--fk-fw-medium);
+  fill: var(--fk-tone-curve-axis-color, var(--fk-text-tertiary));
+  font-family: var(--fk-tone-curve-axis-font, var(--fk-font-mono));
+  font-size: var(--fk-tone-curve-axis-size, 7px);
+  font-weight: var(--fk-tone-curve-axis-weight, var(--fk-fw-medium));
 }
 .fk-tone-curve__axis text:last-child {
   text-anchor: end;
